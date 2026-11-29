@@ -102,7 +102,8 @@ def search_results(products):
 def request_add_to_cart(product_url_id: str, qty: int = 1):
     """Call this function when the user asks to add an item to their cart or wants to buy an item.
     Do not just tell them it's added; you MUST call this function so the system can confirm it.
-    Provide the exact product_url_id from the search results, and how many they want (qty).
+    Provide the exact product_url_id from the search results, and the exact number the user
+    asked for (qty), even if it is above the stock count: the system checks the stock.
     """
     pass
 
@@ -248,6 +249,13 @@ SYSTEM_INSTRUCTION = (
     "Always use the provided tools to search for products when the user asks about them. "
     "If quoting a price, mention the VND currency clearly. "
     "If a user wants to buy something, or add to cart, YOU MUST use the request_add_to_cart tool! "
+    # L-82: the search results show stock_count, and the model sometimes
+    # lowered the quantity to it without a word. The server only sees the number
+    # it is sent, so the model must send the customer's own number; the server
+    # then refuses it with "Only N left in stock" and the model tells the customer.
+    "Pass the exact quantity the user asked for, even if it is more than the stock you saw; "
+    "never lower it yourself. If the tool says there is not enough stock, tell the user "
+    "how many are left and ask whether they want that many instead. "
     "If they ask to checkout, use the request_checkout tool."
 )
 
