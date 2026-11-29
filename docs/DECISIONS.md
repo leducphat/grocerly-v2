@@ -2700,6 +2700,27 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Trợ lý dùng Gemini gói miễn phí, chung quota với host. Trước mỗi buổi thử một câu; hai buổi cùng ngày cách nhau ít nhất một giờ.
 - Đề cương và báo cáo đã sửa ngày 22/11/2026 cho khớp việc bỏ vòng đo lại (mục 5.3 thành "Các lỗi phát hiện và chỉnh sửa").
 
+## D-066 · L-82 sửa bằng lời dặn Gemini giữ đúng số khách xin, đo bằng `ai_eval`
+
+- **Ngày:** 29/11/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn 29/11/2026)
+
+**Bối cảnh.** L-82: kết quả tìm gửi cho Gemini có `stock_count`, nên có lúc Gemini tự hạ số khách xin xuống bằng tồn kho rồi mới gọi `request_add_to_cart`, không nói gì với khách. Máy chủ chỉ thấy con số Gemini gửi, con số đó không vượt kho nên được cho qua. SRS §6.1 đã có ràng buộc "khách hỏi nhiều hơn thì AI nói kho còn bao nhiêu" từ L-14, nên đây là lệch đặc tả. Thấy ở câu G4 của `ai_eval` ngày 28/11/2026.
+
+**Phương án đã cân nhắc**
+1. *Dặn Gemini trong `SYSTEM_INSTRUCTION` và câu tả tham số `qty`:* luôn gửi đúng số khách xin, kể cả khi lớn hơn tồn kho; kho không đủ thì báo khách số còn lại. Phép kiểm tồn kho sẵn có (L-14, L-18) sẽ từ chối và trả "Only N left in stock" cho Gemini. Sửa đúng gốc lỗi, nhưng không có test pytest nào kiểm được, chỉ đo được bằng Gemini thật.
+2. *Máy chủ thêm câu "kho chỉ còn N" vào câu xác nhận khi đề nghị lấy hết số còn trong kho.* Test được bằng Gemini giả lập. Nhưng máy chủ không biết khách đã xin bao nhiêu: khách xin đúng 8 cũng bị nhắc, khách xin 10 vẫn nhận một nút 8.
+3. *Bỏ `stock_count` khỏi kết quả tìm gửi cho Gemini.* Gemini không còn số để hạ, nhưng cũng mất khả năng trả lời "còn hàng không", và câu từ chối của máy chủ vẫn phải nói con số đó.
+
+**Quyết định.** Phương án 1. Thêm một câu vào `SYSTEM_INSTRUCTION`, sửa câu tả `qty` trong docstring của `request_add_to_cart`. Không đổi phép kiểm ở máy chủ.
+
+**Lý do.** Chỉ Gemini biết khách đã nói con số nào, nên muốn giữ con số đó thì phải dặn Gemini. Đây là ngoại lệ so với D-048, nơi mọi tiêu chí được đặt ở máy chủ để test được. Ngoại lệ chấp nhận được vì lớp an toàn vẫn nằm ở máy chủ: số Gemini gửi không bao giờ vượt kho, và nút xác nhận luôn ghi số lượng với thành tiền. Lời dặn chỉ quyết định khách có được báo hay không.
+
+**Hệ quả.**
+- Không có test `xfail` hay test pytest cho L-82. Bằng chứng là câu G4 của `ai_eval`: ba lần chạy riêng G4 và hai lượt đủ 30 câu ngày 29/11/2026 đều đạt, trợ lý trả lời kiểu "kho chỉ còn 8 chai, bạn có muốn lấy 8 không". Hai lượt đủ 30 câu đều 29/30, một đề nghị sai (B3 "một chục", trượt từ lượt đầu tiên); không nhóm nào tụt so với trước.
+- Gemini đổi phiên bản thì hành vi có thể đổi lại, như chính lỗi này đã xuất hiện giữa hai ngày đo mà code không đổi. Chạy lại `ai_eval` sau mỗi lần đổi model hay đổi lời dặn.
+- Câu từ chối "Only N left in stock" của máy chủ giữ nguyên tiếng Anh vì chỉ Gemini đọc; Gemini viết lại cho khách theo ngôn ngữ của khách.
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

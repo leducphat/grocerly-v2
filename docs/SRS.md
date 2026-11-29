@@ -379,7 +379,10 @@ có mã AC-x.y để test dẫn tới.
   nói rõ là hết hàng, thay vì im lặng hoặc đề nghị thêm.
 - **UC-17:** AI chỉ đề nghị số lượng từ 1 tới số còn trong kho; khách hỏi nhiều hơn
   thì AI nói kho còn bao nhiêu. Câu báo sau khi khách bấm xác nhận nói đúng số lượng
-  giỏ hàng đang giữ, không lặp lại số AI đã đề nghị (L-14, D-035).
+  giỏ hàng đang giữ, không lặp lại số AI đã đề nghị (L-14, D-035). AI không tự hạ số
+  khách xin xuống bằng số còn trong kho rồi đề nghị con số đó: máy chủ chỉ thấy số AI
+  gửi lên, nên phần này dựa vào lời dặn Gemini, không có test tự động; đo bằng câu G4
+  của bộ đánh giá AI (L-82, D-066).
 - **UC-17:** số AI đề nghị được tính thêm vào số đã có trong giỏ, nên tổng sau khi thêm
   không vượt tồn kho. Mỗi lần AI đề nghị chỉ xác nhận được một lần (L-18, D-044).
 - **UC-16, UC-17:** khách nhờ "tìm rồi thêm vào giỏ" trong cùng một câu thì AI tìm,
