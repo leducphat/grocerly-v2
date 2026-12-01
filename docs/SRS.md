@@ -383,6 +383,14 @@ có mã AC-x.y để test dẫn tới.
   khách xin xuống bằng số còn trong kho rồi đề nghị con số đó: máy chủ chỉ thấy số AI
   gửi lên, nên phần này dựa vào lời dặn Gemini, không có test tự động; đo bằng câu G4
   của bộ đánh giá AI (L-82, D-066).
+- **UC-17:** số lượng AI đề nghị là số đơn vị cửa hàng bán (hộp, chai, túi, kg ghi ở
+  tên hàng). "Một chục", "một tá" là 10, 12 đơn vị khách gọi: "một chục hộp trứng" là
+  10 hộp, dù mỗi hộp 10 quả. Khách đếm theo đơn vị khác đơn vị bán ("5 quả chuối" khi
+  chuối bán theo kg) thì AI không đề nghị một con số đoán: nói hàng bán theo đơn vị nào
+  và hỏi khách muốn bao nhiêu đơn vị. Lời dặn Gemini bảo không tự quy đổi; Gemini có lúc
+  vẫn đổi "hai chục quả trứng" ra 2 hộp khi tên hàng ghi "hộp 10 quả", phép đổi đúng nên
+  không tính là sai. Phần này dựa vào lời dặn Gemini; đo bằng câu B3 của bộ đánh giá AI
+  và các câu kiểm thêm ở D-069 (L-84).
 - **UC-17:** số AI đề nghị được tính thêm vào số đã có trong giỏ, nên tổng sau khi thêm
   không vượt tồn kho. Mỗi lần AI đề nghị chỉ xác nhận được một lần (L-18, D-044).
 - **UC-16, UC-17:** khách nhờ "tìm rồi thêm vào giỏ" trong cùng một câu thì AI tìm,
@@ -396,6 +404,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-16:** AI tìm bằng chữ chính của tên hàng, không thêm chữ chung như "thịt",
   "rau", "trái", vì cửa hàng chỉ ra sản phẩm có đủ mọi chữ của câu tìm. Hỏi "có bán
   bò không" thì AI tìm "bò" và ra "Đùi bò 150g" (L-42, D-049).
+- **UC-16:** khách hỏi cửa hàng có loại hàng nào ("Shop có trái cây gì?") thì AI tìm
+  bằng tên loại hàng đó. Không tên sản phẩm nào khớp thì công cụ tìm trả về sản phẩm
+  còn hàng thuộc danh mục có tên chứa đủ mọi chữ của câu tìm, nên tìm "trái cây" ra
+  "Dưa hấu đỏ" của danh mục Trái cây. Có tên sản phẩm khớp thì chỉ trả các sản phẩm
+  đó, như trước. Danh mục đã bị xóa không được tính (L-83, D-068).
 - **UC-17:** khách sửa số lượng ngay sau câu hỏi xác nhận ("chỉ lấy 10 thôi") thì AI
   vẫn biết đó là sản phẩm nào: kết quả tìm của tin nhắn trước đi kèm câu hỏi xác
   nhận, như với danh sách chọn ở AC-17.3 (L-38).
@@ -549,6 +562,7 @@ chí ở bên nào thì sửa bên kia trong cùng lượt (D-061).
 
 - **AC-16.1** Trợ lý không bao giờ đưa ra sản phẩm đã bị gỡ bán, đã bị xóa, hoặc đã hết hàng.
 - **AC-16.2** API công khai /api/v1/products/ dùng đúng điều kiện lọc như trang cửa hàng.
+- **AC-16.3** Khách hỏi theo một danh mục của cửa hàng ("có trái cây gì") thì trợ lý kể ra sản phẩm còn hàng thuộc danh mục đó, hoặc nói là không có, chứ không trả câu xin lỗi vì chưa làm xong yêu cầu.
 
 **UC-18 Nhờ AI dẫn tới thanh toán**
 
@@ -683,6 +697,16 @@ Ghi nhận thêm ở KLTN, khi đối chiếu đặc tả với mã nguồn (D-0
 6. Quản lý người dùng dùng trang mặc định của Django admin: ô mật khẩu là chuỗi đã
    băm, nên quản trị viên không đặt mật khẩu hộ nhân viên; quản trị viên tự bỏ quyền
    hay tự khóa được chính mình, và xóa hẳn được một tài khoản (L-70).
+
+Ghi nhận thêm sau lượt rà giao diện từ phía người dùng ngày 30/11/2026 (D-070):
+
+7. Giao diện còn một số chỗ thừa hưởng từ theme gốc chưa hoàn thiện: vài nút, liên
+   kết và nhãn chưa có tác dụng hoặc chưa đúng nghĩa, bố cục trên màn hình nhỏ chưa
+   tối ưu ở một số trang, trang nhân viên và trang quản trị còn thiếu vài tiện ích
+   như tìm kiếm, lọc.
+8. Đơn hàng được tạo từ bước nhập thông tin giao hàng, trước khi khách chọn cách
+   thanh toán, nên đơn khách bỏ dở vẫn nằm trong lịch sử đơn của khách và trong số
+   đơn ở trang nhân viên (L-87).
 
 ---
 

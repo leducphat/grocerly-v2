@@ -127,7 +127,7 @@ Trợ lý được cấp **4 công cụ (function calling)**:
 
 | Công cụ | Nhiệm vụ |
 |---|---|
-| `search_products(query)` | Tìm sản phẩm còn hàng khớp từ khóa, trả tối đa 5 kết quả |
+| `search_products(query)` | Tìm sản phẩm còn hàng có tên chứa đủ mọi chữ của từ khóa; không ra gì thì tìm theo tên danh mục (L-83, D-068). Trả tối đa 5 kết quả |
 | `get_bestsellers()` | Trả sản phẩm nổi bật khi khách hỏi "nên mua gì" |
 | `request_add_to_cart(product_url_id, qty)` | Kích hoạt luồng thêm vào giỏ |
 | `request_checkout()` | Kích hoạt luồng dẫn tới trang thanh toán |
