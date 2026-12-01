@@ -3,7 +3,7 @@
 > **⚠️ BẢN NHÁP — chưa ký.** Soạn ngày 10/09/2026 để trao đổi với GVHD. Phần
 > chức năng (§2) đã đối chiếu với mã nguồn; phần metric và KPI (§5) có mục chất
 > lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026; số đo
-> trợ lý AI cập nhật 29/11/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
+> trợ lý AI cập nhật 01/12/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
 > metric thời gian ngày 29/11/2026, D-067). Bản trình
 > ký là file Word soạn từ file này, viết lại cho GVHD đọc, không dùng mã tra cứu của
 > repo.
@@ -200,7 +200,7 @@ trình GVHD.
 
 | KPI | Cách đo | Ngưỡng | Số đo |
 |---|---|---|---|
-| Trợ lý AI đề nghị đúng sản phẩm và số lượng | 30 câu mẫu trên một danh mục 14 sản phẩm cố định, Gemini thật, `python ai_eval/run_eval.py` (D-062); tính trên mọi lượt chạy trong kỳ | ≥ 85% câu đúng, và ≤ 2/30 câu có đề nghị sai | 12/11/2026: 28/30 (93,3%) ở cả hai lượt, 1/30 đề nghị sai. 28/11/2026: 28/30 ở cả hai lượt, 2/30 đề nghị sai (L-82). 29/11/2026, sau khi sửa L-82: 29/30 (96,7%) ở cả hai lượt, 1/30 đề nghị sai |
+| Trợ lý AI đề nghị đúng sản phẩm và số lượng | 30 câu mẫu trên một danh mục 14 sản phẩm cố định, Gemini thật, `python ai_eval/run_eval.py` (D-062); tính trên mọi lượt chạy trong kỳ | ≥ 85% câu đúng, và ≤ 2/30 câu có đề nghị sai | 12/11/2026: 28/30 (93,3%) ở cả hai lượt, 1/30 đề nghị sai. 28/11/2026: 28/30 ở cả hai lượt, 2/30 đề nghị sai (L-82). 29/11/2026, sau khi sửa L-82: 29/30 (96,7%) ở cả hai lượt, 1/30 đề nghị sai. 30/11/2026, sau khi sửa L-83: 29/30, 1/30 đề nghị sai. Cùng ngày, khi sửa L-84: 29/30 (1/30 đề nghị sai) và 30/30 với lời dặn đầu tiên, 26/28 (92,9%) với lời dặn giữ lại, 0 đề nghị sai. 01/12/2026: 30/30 (100%), 0 đề nghị sai |
 | Người thử tự đặt xong đơn | Mỗi người thử làm một tác vụ mua hàng có trợ lý AI, không được ai chỉ; đơn tạo ra trong database là xong | ≥ 60% số người thử | Chưa đo |
 | Thời gian từ lúc tìm sản phẩm tới lúc đặt hàng | Bấm giờ trong cùng tác vụ trên, từ khi mở trang tới khi thấy trang đặt hàng thành công; lấy trung vị | ≤ 5 phút | Chưa đo |
 
@@ -211,13 +211,19 @@ mỗi lần một khác, và số đo đi qua cả việc chuyển sang model d�
 quá tải (D-060), y như trên host. Ngoài bộ cố định, 12 câu hợp với danh mục thật của
 host cũng được thử ngày 12/11/2026, chỉ chat, không bấm xác nhận: 12/12.
 
-Sáu lượt tới ngày 29/11/2026 đều đạt cả hai ngưỡng. Hai lượt ngày 28/11 chạm đúng
+Mười một lượt tới ngày 01/12/2026 đều đạt cả hai ngưỡng. Hai lượt ngày 28/11 chạm đúng
 trần 2/30 đề nghị sai: ngoài câu "một chục" trượt từ lượt đầu, Gemini tự hạ 10 chai
 xuống 8 chai (số còn trong kho) mà không báo khách (L-82), dù code không đổi từ ngày
 12/11. Lỗi được sửa bằng lời dặn Gemini (D-066), và hai lượt ngày 29/11 trở lại một
-đề nghị sai. File kết quả của hai lượt ngày 28/11 không đưa vào repo; số đo của chúng
-ghi ở L-82 trong `ISSUES.md`. Các lượt còn lại có file trong
-`grocerly/ai_eval/results/`.
+đề nghị sai. Câu "một chục" được sửa ngày 30/11 cũng bằng lời dặn Gemini (L-84,
+D-069). Lời dặn đầu tiên có một ví dụ con số, và Gemini chép phép đổi đó sang câu
+"20 hộp trứng", thành một đề nghị sai mới; lời dặn giữ lại không có ví dụ nào, và
+hai lượt chạy với nó không còn đề nghị sai. Lượt 26/28 có hai câu Gemini không trả
+lời nên mẫu số là 28. Hai lượt tối 30/11 Gemini quá tải không tính: một lượt chỉ
+trả lời 14/30 câu (13 câu đúng, không đề nghị sai), một lượt không trả lời câu nào.
+File kết quả của hai lượt ngày 28/11 và của lượt không trả lời câu nào không đưa vào
+repo; số đo hai lượt 28/11 ghi ở L-82 trong `ISSUES.md`. Các lượt còn lại có file
+trong `grocerly/ai_eval/results/`.
 
 KPI thứ hai lấy ngưỡng theo Mức 3 của TC2.7 (tác vụ thành công ≥ 60%), vì buổi thực
 nghiệm có khoảng 3-5 người, mỗi người lệch một là 20-33%. Ngưỡng 5 phút của KPI thứ

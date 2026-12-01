@@ -2791,6 +2791,7 @@ Chọn cách 3. Bộ 30 câu giữ nguyên. Các câu mới (N1 - N8, cùng B3 v
 - KPI trợ lý ở bản cam kết tính trên mọi lượt trong kỳ, nên bảy lượt trước khi sửa vẫn giữ B3 trượt, và hai lượt chạy với cách 1 (29/30 với E1 trượt, rồi 30/30) cũng không bỏ; lượt sau khi sửa ghi thêm, không thay.
 - Đánh đổi đo được: hết nút sai, nhưng Gemini có lúc hỏi lại cả khi không cần. Lượt `ai_eval` với cách 3 được 26/28, 0 đề nghị sai; B2 "hai cái bắp cải" (bán theo kg) và B4 "một tá hộp sữa" (ghi 1L) bị hỏi lại; câu kiểm "nửa tá hộp trứng" bị hỏi lại một trong hai lần. Chọn vậy vì nút sai làm khách mua nhầm, còn hỏi lại chỉ tốn thêm một lượt chat.
 - Mỗi câu chỉ đo hai lần cho mỗi cách viết; mẫu nhỏ, nên Gemini đổi phiên bản thì phải chạy lại `ai_eval` (như D-066).
+- Lượt `ai_eval` đủ 30 câu tối 01/12/2026, lần đầu Gemini trả lời đủ cả 30 câu sau khi sửa: 30/30, 0 đề nghị sai. Lần này B2 và B4 được đề nghị đúng chứ không bị hỏi lại, nên việc hỏi lại thừa không xảy ra ở mọi lượt.
 
 ## D-070 · Lượt rà giao diện 30/11/2026: sửa mười lỗi theo thứ tự người dùng gặp, phần còn lại ghi hạn chế
 
