@@ -16,7 +16,8 @@ class UserManager(DjangoUserManager):
             return self.get(email__iexact=email)
         except self.model.MultipleObjectsReturned:
             # Two accounts whose emails differ only in capitals, from before L-85 or
-            # from `manage.py createsuperuser`: each one signs in with its own email.
+            # from two sign-ups at the same moment (the check is in the forms, not
+            # in the database, D-071): each one signs in with its own email.
             return self.get(email=email)
 
 

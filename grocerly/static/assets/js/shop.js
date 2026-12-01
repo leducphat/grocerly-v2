@@ -68,24 +68,19 @@
             });
         });
         //Qty Up-Down
+        // Read the box on every click: the customer may have typed a number since
+        // the page loaded (review of PR #33). The server still checks the quantity.
         $('.detail-qty').each(function() {
-            var qtyval = parseInt($(this).find(".qty-val").val(), 10);
+            var box = $(this).find('.qty-val');
 
-            $('.qty-up').on('click', function(event) {
+            $(this).find('.qty-up').on('click', function(event) {
                 event.preventDefault();
-                qtyval = qtyval + 1;
-                $(this).prev().val(qtyval);
+                box.val((parseInt(box.val(), 10) || 0) + 1);
             });
 
-            $(".qty-down").on("click", function(event) {
+            $(this).find('.qty-down').on('click', function(event) {
                 event.preventDefault();
-                qtyval = qtyval - 1;
-                if (qtyval > 1) {
-                    $(this).next().val(qtyval);
-                } else {
-                    qtyval = 1;
-                    $(this).next().val(qtyval);
-                }
+                box.val(Math.max((parseInt(box.val(), 10) || 1) - 1, 1));
             });
         });
 
