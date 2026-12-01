@@ -5223,6 +5223,19 @@ table .product-thumbnail img {
     bottom: -4px;
 }
 
+/* The quantity box is type="number" (L-86); the theme draws its own arrows, so
+   the browser's are hidden. */
+.detail-qty input[type=number] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.detail-qty input[type=number]::-webkit-inner-spin-button,
+.detail-qty input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
 .attr-detail .select-box select {
     height: 40px;
     width: 100%;

@@ -1259,6 +1259,9 @@ msgstr "Tình trạng:"
 msgid "Stay home & get your daily"
 msgstr "Ở nhà & nhận nhu yếu phẩm hàng ngày"
 
+msgid "Stock"
+msgstr "Tồn kho"
+
 msgid "Stock quantity"
 msgstr "Số lượng trong kho"
 
@@ -1385,6 +1388,9 @@ msgstr ""
 "Cửa hàng chỉ dùng những cookie cần để chạy: một cookie giữ phiên đăng nhập và"
 " giỏ hàng, một cookie nhớ ngôn ngữ bạn chọn, một cookie bảo vệ các form khỏi "
 "yêu cầu gửi từ trang khác. Không có cookie quảng cáo hay theo dõi."
+
+msgid "The quantity must be a whole number from 1 up."
+msgstr "Số lượng phải là số nguyên từ 1 trở lên."
 
 msgid "There is <span class=\"text-brand\">%(counter)s</span> product in your cart"
 msgid_plural ""

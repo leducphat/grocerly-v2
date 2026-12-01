@@ -16,6 +16,13 @@ class SoftDeleteAdminMixin:
     - Provides bulk actions to soft-delete and restore.
     """
 
+    # The edit page only shows the two fields. As boxes, ticking "Is deleted" changed
+    # the flag without soft_delete(), so a vendor went away and their products
+    # stayed on sale; and saving the page of a deleted vendor sent `deleted_at` back
+    # without its microseconds, after which restore() found none of their products
+    # (L-89). Deleting and restoring go through the two actions below.
+    readonly_fields = ('is_deleted', 'deleted_at')
+
     def get_queryset(self, request):
         """Show ALL objects in admin, including soft-deleted ones."""
         return self.model.all_objects.get_queryset()

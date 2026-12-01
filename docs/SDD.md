@@ -65,7 +65,13 @@
   sản phẩm phải tự lọc: wishlist đi qua `wishlist_of()`. Xóa nhà cung cấp thì sản
   phẩm của họ bị xóa mềm theo, kể cả hai lệnh xóa hàng loạt trong Django admin:
   `SoftDeleteAdminMixin` gọi `soft_delete()` từng dòng thay cho một câu `UPDATE`
-  (L-36).
+  (L-36). Trang sửa của Django admin chỉ hiện hai cờ ở dạng chỉ đọc, nên bật và tắt
+  chúng chỉ đi qua hai action của trang danh sách (L-89).
+- **Email của tài khoản:** cột `userauths_user.email` là `unique` nhưng database so
+  chính xác từng chữ. Ứng dụng coi email không phân biệt chữ hoa: các form tạo hay sửa
+  tài khoản lưu email chữ thường và chặn email trùng chỉ khác chữ hoa
+  (`CaseInsensitiveEmailMixin`), còn `User.objects.get_by_natural_key`, hàm mà Django
+  dùng để tìm tài khoản khi đăng nhập, so bằng `email__iexact` (L-85, D-071).
 - **Trạng thái sản phẩm:** `draft | disabled | in_review | rejected | published`.
 - **Dữ liệu từ form:** mọi form ghi vào database đi qua một Django Form, kể cả form gửi
   bằng AJAX; độ dài mỗi ô lấy từ `max_length` của cột, vì SQLite trong test không kiểm

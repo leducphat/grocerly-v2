@@ -233,6 +233,8 @@ có mã AC-x.y để test dẫn tới.
   xuống đúng bằng tồn kho và báo cho khách biết đã hạ (D-024).
 - **UC-06:** số lượng của một dòng giỏ từ 1 trở lên. Sửa số lượng thành 0, số âm hay
   chữ thì máy chủ bỏ qua và dòng giữ số cũ; muốn bỏ hàng khỏi giỏ thì dùng nút xóa (L-79).
+  Thêm vào giỏ với số lượng như vậy, hay số lẻ, thì máy chủ từ chối, giỏ giữ nguyên và
+  khách được báo số lượng phải là số nguyên từ 1 trở lên (L-86).
 - **UC-06:** thêm một sản phẩm đã có trong giỏ thì số lượng được cộng vào số đang có,
   vẫn trong giới hạn tồn kho ở trên; đặt lại số lượng là việc của trang giỏ hàng. Nút
   thêm bị khóa trong lúc chờ máy chủ trả lời, nên bấm đúp chỉ tính một lần (L-18, D-044).
@@ -279,6 +281,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-02:** đăng nhập không được, vì sai mật khẩu, email chưa đăng ký hay để trống, đều
   ra một câu chung "Email hoặc mật khẩu không đúng", không in lại email vừa gõ; ô email
   giữ chữ đã gõ (L-52).
+- **UC-01, UC-02, UC-22:** email không phân biệt chữ hoa, chữ thường, nên mỗi hộp thư chỉ
+  có một tài khoản. Đăng ký, hay quản trị viên thêm người dùng, lưu email ở dạng chữ
+  thường, bỏ khoảng trắng hai đầu; email đã có tài khoản thì gõ khác chữ hoa vẫn bị báo
+  đã tồn tại. Đăng nhập gõ khác chữ hoa hay thừa dấu cách vẫn vào đúng tài khoản, kể cả
+  tài khoản tạo trước lần sửa này còn lưu email có chữ hoa (L-85).
 - **UC-08:** form liên hệ bắt buộc họ tên, email đúng định dạng và nội dung; số điện thoại
   và tiêu đề không bắt buộc (L-50).
 - **UC-09:** thông tin giao hàng bắt buộc họ tên, email đúng định dạng và địa chỉ; địa chỉ
@@ -304,6 +311,10 @@ có mã AC-x.y để test dẫn tới.
   (L-28, D-041).
 - **FR-A-02:** xóa mềm một nhà cung cấp thì sản phẩm của họ ẩn theo, dù xóa từng nhà
   cung cấp hay chọn nhiều rồi xóa hàng loạt trong Django admin (L-36, D-041).
+- **UC-21, UC-23, UC-24, UC-31:** trong Django admin, xóa mềm và khôi phục chỉ đi qua hai
+  action của trang danh sách. Trang sửa của danh mục, nhà cung cấp, sản phẩm và mã giảm
+  giá chỉ hiện cờ đã xóa và thời điểm xóa, không sửa được, nên lưu trang sửa của một nhà
+  cung cấp đã xóa không làm hỏng việc khôi phục hàng của họ (L-89).
 - **UC-20:** **không có thao tác xóa đơn hàng** — lịch sử giao dịch phải được giữ
   lại; đơn đã `Delivered` hoặc `Cancelled` không đổi được trạng thái. Máy chủ chỉ
   nhận đúng bốn trạng thái `Processing`, `Shipped`, `Delivered`, `Cancelled`; giá

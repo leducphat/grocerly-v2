@@ -2814,6 +2814,27 @@ Chọn cách 3. Bộ 30 câu giữ nguyên. Các câu mới (N1 - N8, cùng B3 v
 - Sửa L-90 thì phần "ô mật khẩu là chuỗi đã băm" của D-059 và SRS §8 mục 6 phải viết lại.
 - L-93 đổi tên tab ở trang tài khoản khách, nên phải chụp lại ảnh đó ở mục 3.7 của báo cáo.
 
+## D-071 · L-85: tìm tài khoản theo email không phân biệt chữ hoa bằng manager của `User`, form lưu email chữ thường; không thêm ràng buộc trong database
+
+- **Ngày:** 01/12/2026
+- **Trạng thái:** Đề xuất, chờ sinh viên duyệt. Sinh viên giao hai điều kiện: kiểm dữ liệu trên host trước khi sửa, và tài khoản cũ lưu email có chữ hoa vẫn đăng nhập được; cách sửa dưới đây do AI chọn
+
+**Bối cảnh.** `User.email` là `unique`, nhưng database so chính xác từng chữ, form đăng ký không chuẩn hóa email và đăng nhập so đúng chuỗi khách gõ. Vì vậy đăng ký bằng email có tên miền viết hoa trả 500, "An@x.com" và "an@x.com" thành hai tài khoản, và gõ khác chữ hoa lúc đăng nhập thì bị báo sai (L-85). Truy vấn chỉ đọc trên database của host ngày 01/12/2026: 7 tài khoản, không email nào có chữ hoa, không cặp nào trùng nhau chỉ khác chữ hoa.
+
+**Phương án đã cân nhắc**
+1. *Chỉ đổi email sang chữ thường ở `login_view` và form đăng ký.* Đơn giản nhất, nhưng tài khoản cũ đã lưu email có chữ hoa sẽ không đăng nhập được nữa, trái điều kiện của sinh viên; trang đăng nhập của Django admin vẫn so chính xác.
+2. *Viết lại `get_by_natural_key` trong manager của `User` để so email không phân biệt chữ hoa, và thêm một mixin cho các form lưu email.* Mọi chỗ đăng nhập của Django (trang của site, trang admin) đi qua hàm này, nên sửa một chỗ là đủ. Django ghi manager vào migration, nên có thêm `userauths/0003`, nhưng migration đó không có lệnh SQL nào.
+3. *Thêm một backend đăng nhập riêng trong `AUTHENTICATION_BACKENDS`.* Cũng sửa được ở một chỗ, nhưng mọi phiên đang đăng nhập trên host lưu tên backend cũ và bị đăng xuất sau lần deploy, nếu không giữ cả hai backend.
+4. *Thêm ràng buộc `unique` trên `Lower("email")` trong database, kèm migration đổi email cũ sang chữ thường.* Chặn trùng ở mức database, kể cả `createsuperuser`, nhưng là đổi schema và đổi dữ liệu trên host, trong khi host không có cặp trùng nào và mọi form tạo hay sửa email đã chặn.
+
+**Quyết định.** Phương án 2. Form đăng ký và hai form người dùng của trang quản trị dùng chung `CaseInsensitiveEmailMixin`: email mới lưu ở dạng chữ thường, bỏ khoảng trắng, và bị từ chối nếu tài khoản khác đã có nó ở chữ hoa khác; email không đổi ở trang sửa thì để nguyên. Nếu vẫn có hai tài khoản chỉ khác chữ hoa, `get_by_natural_key` trả tài khoản có email khớp đúng từng chữ, nên mỗi tài khoản đăng nhập bằng đúng email đã lưu và không trang nào trả 500.
+
+**Lý do.** Đáp ứng cả hai điều kiện mà không đụng dữ liệu trên host. Cách làm theo đúng chỗ Django dành cho việc này: `UserCreationForm` của Django tự xét `username` không phân biệt chữ hoa bằng cách y hệt mixin. Ràng buộc trong database chặt hơn nhưng không chặn thêm được trường hợp nào người dùng gặp, mà lại đổi schema và dữ liệu trên host ngay trước buổi thực nghiệm.
+
+**Hệ quả.**
+- `manage.py createsuperuser` vẫn tạo được email trùng chỉ khác chữ hoa, vì lệnh này không qua form. Chỉ quản trị viên dùng lệnh này, và đăng nhập vẫn không lỗi.
+- `email__iexact` không dùng được chỉ mục `unique` của cột email, nên mỗi lần đăng nhập đọc cả bảng người dùng. Với vài chục tài khoản thì không đáng kể; nếu bảng lớn thì cần chỉ mục trên `Lower("email")`.
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

@@ -61,7 +61,7 @@ Hành vi chi tiết của từng chức năng là acceptance criteria của use 
 
 | Mã | Chức năng | UC | Hiện trạng |
 |---|---|---|---|
-| CN-01 | Đăng ký tài khoản bằng email | UC-01 | Lệch (L-85) |
+| CN-01 | Đăng ký tài khoản bằng email | UC-01 | Có |
 | CN-02 | Đăng nhập | UC-02 | Có |
 | CN-03 | Quên mật khẩu — đặt lại qua email | UC-27 | Có |
 | CN-31 | Đăng xuất (tách khỏi CN-02 ngày 06/11/2026, D-058) | UC-10 | Có |
@@ -69,7 +69,7 @@ Hành vi chi tiết của từng chức năng là acceptance criteria của use 
 | CN-05 | Xem chi tiết sản phẩm: giá, mô tả, ảnh, đánh giá, sản phẩm liên quan | UC-04 | Có |
 | CN-06 | Tìm sản phẩm theo tên; lọc theo danh mục, nhà cung cấp, khoảng giá | UC-05 | Có |
 | CN-07 | Xem danh sách và trang chi tiết nhà cung cấp | UC-28 | Có |
-| CN-08 | Giỏ hàng: thêm, cập nhật số lượng, xóa; không cho vượt tồn kho | UC-06 | Lệch (L-86) |
+| CN-08 | Giỏ hàng: thêm, cập nhật số lượng, xóa; không cho vượt tồn kho | UC-06 | Có |
 | CN-09 | Đổi ngôn ngữ vi ↔ en | UC-07 | Có |
 | CN-10 | Gửi liên hệ tới ban quản trị | UC-08 | Có |
 | CN-11 | Thanh toán: nhập thông tin giao hàng, áp mã giảm giá, chọn COD hoặc VNPay | UC-09 | Có |
@@ -110,7 +110,7 @@ doanh số thật.*
 | CN-26 | Quản lý danh mục: thêm, sửa, xóa mềm và khôi phục | UC-23 | Có |
 | CN-27 | Quản lý toàn bộ sản phẩm: đổi trạng thái hiển thị, xóa mềm và khôi phục | UC-24 | Có |
 | CN-28 | Tra cứu toàn bộ đơn hàng, lọc theo trạng thái thanh toán và giao hàng | UC-25 | Có |
-| CN-29 | Quản lý nhà cung cấp: thêm, sửa, xóa mềm và khôi phục | UC-31 | Lệch (L-89) |
+| CN-29 | Quản lý nhà cung cấp: thêm, sửa, xóa mềm và khôi phục | UC-31 | Có |
 | CN-30 | Xem hộp thư liên hệ | UC-32 | Có |
 
 **Tổng: 32 chức năng**, mỗi chức năng ứng với đúng một use case. Trước ngày 06/11/2026
@@ -122,7 +122,7 @@ làm CN-10, CN-11, CN-15, CN-21, CN-23 thành `Lệch` (L-45, L-49, L-50, L-51, 
 local cùng ngày, cả năm về `Có`, chưa thử trên host. Lỗi còn mở không làm chức năng nào lệch
 đặc tả: L-24 chưa xảy ra khi host chạy một worker; L-47, L-55 → L-58 là chữ lẫn ngôn ngữ và
 nội dung mẫu của theme (P-46). CN-19 và CN-28 về `Có` sau khi sửa L-41 và L-40 (P-43); CN-03
-về `Có` sau khi sửa L-43 (P-44). Ngày 13/11/2026 CN-08 thành `Lệch (L-72)`: giỏ hàng vẫn nhận và giữ sản phẩm đã gỡ bán, thấy khi vẽ lược đồ tuần tự; còn 31/32 `Có`. Ngày 15/11/2026 CN-19 thành `Lệch (L-74)`: trợ lý vẫn mời thanh toán khi giỏ chỉ còn hàng vừa hết, cũng thấy khi vẽ lược đồ tuần tự; còn 30/32 `Có`. Cùng ngày, vẽ lược đồ phần nhân viên làm CN-21 thành `Lệch (L-75)` (ô tồn kho trên dòng nhận số âm) và CN-20 thành `Lệch (L-76)` (doanh thu theo tháng không xét năm); còn 28/32 `Có`. Ngày 17/11/2026 sửa cả bốn lỗi, deploy qua PR #29 cùng ngày, bốn chức năng về `Có`, lại 32/32 `Có`. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy bốn lỗi mới: CN-06 thành `Lệch (L-77)` (trang tìm kiếm trả 500 khi URL thiếu `q`), CN-13 thành `Lệch (L-78)` (xóa khỏi danh sách yêu thích mà trang không vẽ lại), CN-25 thành `Lệch (L-80)` (bật quyền nhân viên bắt gõ `bio`); còn 29/32 `Có`. L-79 (cập nhật giỏ nhận số lượng 0) không làm CN-08 lệch, vì đặc tả không có điều nào về số lượng tối thiểu và ô trên trang đã chặn. Ngày 19/11/2026 sửa cả bốn lỗi (P-51), SRS §6.1 thêm ràng buộc số lượng tối thiểu của dòng giỏ; CN-06, CN-13, CN-25 về `Có`, lại 32/32 `Có`. Ngày 01/12/2026, lượt rà giao diện ngày 30/11/2026 làm năm chức năng thành `Lệch`: CN-01 (L-85, đăng ký bằng email có tên miền viết hoa trả 500), CN-04 (L-92, số sản phẩm cạnh danh mục về 0 khi cuộn trang), CN-08 (L-86, thêm vào giỏ nhận số lượng 0), CN-25 (L-90, mật khẩu tạo trong trang quản trị lưu ở dạng gốc, trái NFR-03), CN-29 (L-89, khôi phục nhà cung cấp không đưa hàng về sau khi sửa form); còn 27/32 `Có`. L-87, L-88, L-91, L-93 và L-94 không trái tiêu chí nào của SRS nên không đổi cột này. Cùng ngày sửa L-92 ở local (P-56 cụm 1, chưa deploy), CN-04 về `Có`; còn 28/32 `Có`. Cũng ngày đó sửa cụm 2 ở local (L-87, L-88, L-90; chưa deploy): L-90 xong nên CN-25 về `Có`, còn 29/32 `Có`; L-87 và L-88 vốn không làm chức năng nào lệch.
+về `Có` sau khi sửa L-43 (P-44). Ngày 13/11/2026 CN-08 thành `Lệch (L-72)`: giỏ hàng vẫn nhận và giữ sản phẩm đã gỡ bán, thấy khi vẽ lược đồ tuần tự; còn 31/32 `Có`. Ngày 15/11/2026 CN-19 thành `Lệch (L-74)`: trợ lý vẫn mời thanh toán khi giỏ chỉ còn hàng vừa hết, cũng thấy khi vẽ lược đồ tuần tự; còn 30/32 `Có`. Cùng ngày, vẽ lược đồ phần nhân viên làm CN-21 thành `Lệch (L-75)` (ô tồn kho trên dòng nhận số âm) và CN-20 thành `Lệch (L-76)` (doanh thu theo tháng không xét năm); còn 28/32 `Có`. Ngày 17/11/2026 sửa cả bốn lỗi, deploy qua PR #29 cùng ngày, bốn chức năng về `Có`, lại 32/32 `Có`. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy bốn lỗi mới: CN-06 thành `Lệch (L-77)` (trang tìm kiếm trả 500 khi URL thiếu `q`), CN-13 thành `Lệch (L-78)` (xóa khỏi danh sách yêu thích mà trang không vẽ lại), CN-25 thành `Lệch (L-80)` (bật quyền nhân viên bắt gõ `bio`); còn 29/32 `Có`. L-79 (cập nhật giỏ nhận số lượng 0) không làm CN-08 lệch, vì đặc tả không có điều nào về số lượng tối thiểu và ô trên trang đã chặn. Ngày 19/11/2026 sửa cả bốn lỗi (P-51), SRS §6.1 thêm ràng buộc số lượng tối thiểu của dòng giỏ; CN-06, CN-13, CN-25 về `Có`, lại 32/32 `Có`. Ngày 01/12/2026, lượt rà giao diện ngày 30/11/2026 làm năm chức năng thành `Lệch`: CN-01 (L-85, đăng ký bằng email có tên miền viết hoa trả 500), CN-04 (L-92, số sản phẩm cạnh danh mục về 0 khi cuộn trang), CN-08 (L-86, thêm vào giỏ nhận số lượng 0), CN-25 (L-90, mật khẩu tạo trong trang quản trị lưu ở dạng gốc, trái NFR-03), CN-29 (L-89, khôi phục nhà cung cấp không đưa hàng về sau khi sửa form); còn 27/32 `Có`. L-87, L-88, L-91, L-93 và L-94 không trái tiêu chí nào của SRS nên không đổi cột này. Cùng ngày sửa L-92 ở local (P-56 cụm 1, chưa deploy), CN-04 về `Có`; còn 28/32 `Có`. Cũng ngày đó sửa cụm 2 ở local (L-87, L-88, L-90; chưa deploy): L-90 xong nên CN-25 về `Có`, còn 29/32 `Có`; L-87 và L-88 vốn không làm chức năng nào lệch. Cùng ngày sửa cụm 3 ở local (L-86, L-89, L-91, L-85; chưa deploy): CN-01, CN-08, CN-29 về `Có`, lại 32/32 `Có`; L-91 vốn không làm chức năng nào lệch.
 CN-14 trước đây có thêm "đặt địa chỉ mặc định"; chức năng đó không có giao diện
 nên đã bỏ khỏi cam kết (L-33, D-047). Các chức
 năng CN-03, 07, 23, 29, 30, 32 có trong mã nguồn nhưng đặc tả TLCN chưa có use case;
@@ -243,7 +243,7 @@ GitHub cùng ngày.
 | TC2.1 | Use case có acceptance criteria | `SRS.md` §6.2, §6.3 | ≥ 80% | 32/32 (100%), 91 tiêu chí |
 | TC2.1 | Loại sơ đồ thiết kế, khớp mã nguồn | Báo cáo KLTN chương 3; hội đồng đối chiếu 5 điểm | ≥ 3 loại, khớp ≥ 80% | 4 loại: lớp, tuần tự (cho cả 32 use case), kiến trúc tổng thể, triển khai. Use case và trạng thái đơn hàng có vẽ nhưng không tính |
 | TC2.1 | Yêu cầu phi chức năng có ràng buộc định lượng | `SRS.md` §5 | ≥ 3 | 3, cả ba đạt khi đo trên host ngày 05/11/2026 |
-| TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp. Ngày 30/11/2026 lượt rà giao diện thấy năm chỗ lệch mới (L-85, L-86, L-89, L-90, L-92): 27/32 khớp, dưới ngưỡng, sửa ở P-56. Ngày 01/12/2026 sửa L-92 ở local (cụm 1 của P-56, chưa deploy): 28/32 khớp, vừa chạm ngưỡng. Cùng ngày sửa L-90 ở local (cụm 2): 29/32 khớp |
+| TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp. Ngày 30/11/2026 lượt rà giao diện thấy năm chỗ lệch mới (L-85, L-86, L-89, L-90, L-92): 27/32 khớp, dưới ngưỡng, sửa ở P-56. Ngày 01/12/2026 sửa L-92 ở local (cụm 1 của P-56, chưa deploy): 28/32 khớp, vừa chạm ngưỡng. Cùng ngày sửa L-90 ở local (cụm 2): 29/32 khớp. Cùng ngày sửa L-85, L-86, L-89 ở local (cụm 3): 32/32 khớp; cả ba cụm chưa lên host |
 | TC2.2 | Lỗi chặn khi demo | Ghi nhận của hội đồng | ≤ 1 | Chưa demo |
 | TC2.2 | Môi trường sản phẩm | URL công khai | Staging công khai | `grocerly-v2.onrender.com`, chạy từ 15/10/2026 |
 | TC2.2 | Thời gian tải trang chính | Như NFR-02 (`SRS.md` §5): năm trang chính, mỗi trang 20 request `curl` nối tiếp khi host đang thức, thời gian tới khi nhận xong mã HTML, lấy phân vị 95 | ≤ 3 giây ở cả năm trang | 29/11/2026: đạt cả năm. Chậm nhất là trang chủ, 1,02 giây; nhanh nhất là trang danh mục, 0,38 giây. 100 request, không lỗi |

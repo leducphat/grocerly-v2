@@ -3,6 +3,7 @@ from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django.utils.translation import gettext_lazy as _
 
+from userauths.forms import CaseInsensitiveEmailMixin
 from userauths.models import User, Profile, ContactUs
 
 
@@ -12,9 +13,10 @@ from userauths.models import User, Profile, ContactUs
 # UserAdmin shows the password read-only, with a separate page to set a new one,
 # and hashes what it is given. Its forms are written for a User that signs in
 # with a username; the two forms below point them at this User, which signs in
-# with an email (USERNAME_FIELD), the same way the sign-up form does.
+# with an email (USERNAME_FIELD), the same way the sign-up form does, and keep
+# one account per mailbox whatever the capitals (L-85).
 
-class AdminUserCreationForm(UserCreationForm):
+class AdminUserCreationForm(CaseInsensitiveEmailMixin, UserCreationForm):
     """Add-user page: email, name and the password typed twice, as on sign-up."""
 
     class Meta(UserCreationForm.Meta):
@@ -22,7 +24,7 @@ class AdminUserCreationForm(UserCreationForm):
         fields = ("email", "username")
 
 
-class AdminUserChangeForm(UserChangeForm):
+class AdminUserChangeForm(CaseInsensitiveEmailMixin, UserChangeForm):
     """Change-user page: every field, the password shown read-only."""
 
     class Meta(UserChangeForm.Meta):

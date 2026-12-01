@@ -524,6 +524,16 @@ def test_stock_box_on_the_list_accepts_zero(staff_client, stocked_product):
     assert stocked_product.stock_count == 0
 
 
+def test_stock_box_on_the_list_has_a_label_naming_it(staff_client, stocked_product):
+    """L-91: the box had no label, and on a phone or a tablet too little room to show
+    the whole number. The room is checked on screenshots at 375 and 768 px."""
+    page = staff_client.get(reverse("useradmin:dashboard-products")).content.decode()
+
+    box = re.search(rf'<input[^>]*stock-input-{stocked_product.p_id}[^>]*>', page).group(0)
+    box_id = re.search(r'id="([^"]+)"', box).group(1)
+    assert re.search(rf'<label[^>]*for="{box_id}"[^>]*>\s*Tồn kho\s*</label>', page)
+
+
 # ---------- the reviews page only lists (AC-29.1) ----------
 
 

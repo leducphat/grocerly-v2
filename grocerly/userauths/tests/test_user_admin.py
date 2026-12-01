@@ -115,3 +115,41 @@ def test_admin_sets_a_new_password_on_its_own_page(superuser_client, customer):
 
     customer.refresh_from_db()
     assert customer.check_password(NEW_PASSWORD)  # check_password reads the hash
+
+
+# ---------- one account per mailbox, whatever the capitals (L-85) ----------
+
+
+def test_add_user_page_rejects_an_email_taken_in_other_capitals(superuser_client, django_user_model, customer):
+    superuser_client.post(
+        reverse("admin:userauths_user_add"),
+        {"email": "KhachHang@Example.com", "username": "khachhang2",
+         "password1": NEW_PASSWORD, "password2": NEW_PASSWORD},
+    )
+
+    assert django_user_model.objects.filter(email__iexact=customer.email).count() == 1
+
+
+def test_change_user_page_rejects_the_email_of_another_account_in_other_capitals(admin_user_form, customer, superuser):
+    form = admin_user_form(instance=superuser, data={"email": "KhachHang@example.com"})
+
+    assert "email" in form.errors
+
+
+def test_change_user_page_keeps_the_email_of_the_account_itself(admin_user_form, customer):
+    # The only account with this email in other capitals is the one being edited.
+    form = admin_user_form(instance=customer, data={"email": "KhachHang@example.com"})
+
+    assert "email" not in form.errors
+
+
+def test_change_user_page_saves_an_account_without_touching_its_email(admin_user_form, django_user_model, password):
+    # Two accounts differing only in capitals, from before L-85: the admin can still
+    # edit one of them, to lock it say, and its email stays as it was saved.
+    upper = django_user_model.objects.create_user(email="An@example.com", username="an1", password=password)
+    django_user_model.objects.create_user(email="an@example.com", username="an2", password=password)
+
+    form = admin_user_form(instance=upper, data={"email": "An@example.com"})
+
+    assert "email" not in form.errors
+    assert form.cleaned_data["email"] == "An@example.com"

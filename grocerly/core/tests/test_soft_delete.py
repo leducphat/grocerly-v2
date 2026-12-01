@@ -187,6 +187,78 @@ def test_django_admin_bulk_delete_of_a_vendor_hides_their_products(superuser_cli
     assert not Product.objects.filter(pk=vendor_product.pk).exists()
 
 
+# ---------- The edit page of the Django admin (AC-31.1, L-89) ----------
+
+
+def vendor_form(vendor, **extra):
+    """What Save on the vendor's edit page in the Django admin sends. Before L-89 the
+    page also had a box for `is_deleted` and one for `deleted_at`, split into a
+    date and a time to the second, as `extra` adds them."""
+    data = {
+        field: getattr(vendor, field)
+        for field in ("v_id", "name", "description", "address", "contact", "chat_resp_time",
+                      "shipping_on_time", "authentic_rating", "days_return", "warranty_period")
+    }
+    data["user"] = vendor.user_id
+    data.update(extra)
+    return data
+
+
+@pytest.fixture
+def owned_vendor(vendor, customer):
+    """`vendor` with an account set, so its admin form can be saved: the field is required."""
+    vendor.user = customer
+    vendor.save()
+    return vendor
+
+
+def test_django_admin_edit_page_has_no_box_for_the_soft_delete_fields(superuser_client, row):
+    """The two boxes changed the flag without soft_delete() or restore(), so a vendor
+    went away while their products stayed on sale. Deleting and restoring now only go
+    through the actions of the list; the edit page still shows both values."""
+    url = reverse(f"admin:core_{row._meta.model_name}_change", args=[row.pk])
+
+    adminform = superuser_client.get(url).context["adminform"]
+
+    assert "is_deleted" not in adminform.form.fields
+    assert "deleted_at" not in adminform.form.fields
+    assert {"is_deleted", "deleted_at"} <= set(adminform.readonly_fields)
+
+
+def test_ticking_deleted_on_the_vendor_edit_page_does_not_hide_the_vendor(
+    superuser_client, owned_vendor, vendor_product
+):
+    url = reverse("admin:core_vendor_change", args=[owned_vendor.pk])
+
+    superuser_client.post(url, vendor_form(owned_vendor, is_deleted="on"))
+
+    assert Vendor.objects.filter(pk=owned_vendor.pk).exists()
+    assert Product.objects.filter(pk=vendor_product.pk).exists()
+
+
+def test_saving_the_edit_page_of_a_deleted_vendor_keeps_restore_working(
+    superuser_client, owned_vendor, vendor_product
+):
+    # The page sent deleted_at back without its microseconds, so Vendor.restore(),
+    # which finds the products by that exact value, found none.
+    owned_vendor.delete()
+    deleted_at = timezone.localtime(owned_vendor.deleted_at)
+    superuser_client.post(
+        reverse("admin:core_vendor_change", args=[owned_vendor.pk]),
+        vendor_form(owned_vendor, description="Mô tả mới", is_deleted="on",
+                    deleted_at_0=deleted_at.strftime("%Y-%m-%d"),
+                    deleted_at_1=deleted_at.strftime("%H:%M:%S")),
+    )
+
+    superuser_client.post(
+        reverse("admin:core_vendor_changelist"),
+        {"action": "restore_selected", "_selected_action": [owned_vendor.pk]},
+    )
+
+    assert Vendor.objects.get(pk=owned_vendor.pk).description == "Mô tả mới"
+    assert Product.objects.filter(pk=vendor_product.pk).exists()
+
+
 # ---------- What customers see ----------
 
 

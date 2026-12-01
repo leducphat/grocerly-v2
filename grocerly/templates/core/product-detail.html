@@ -79,7 +79,7 @@
                                             <div class="detail-extralink mb-50">
                                                 <div class="detail-qty border radius">
                                                     <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
-                                                    <input type="text" class="qty-val product-quantity-{{ p.id }}" value="1" min="1">
+                                                    <input type="number" class="qty-val product-quantity-{{ p.id }}" value="1" min="1" step="1" aria-label="{% trans 'Quantity' %}">
                                                     <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
                                                 </div>
                                                 <input type="hidden" class="product-id-{{ p.id }}" value="{{ p.id }}">

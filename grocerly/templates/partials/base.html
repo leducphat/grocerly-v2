@@ -649,6 +649,13 @@
             $(".mini-cart-items").html(html);
         }
 
+        // A refused add-to-cart answers with the reason, such as a quantity below 1
+        // (L-86) or a product no longer on sale; anything else is the network.
+        function cartErrorText(xhr) {
+            const answer = xhr.responseJSON;
+            return (answer && answer.error) || CHAT_TEXT.networkError;
+        }
+
         // Every number of cart lines on the page carries this class: the two
         // header badges and the "Items" line at the foot of both mini carts (L-94).
         function updateMiniCartCount(count) {
@@ -691,8 +698,8 @@
                         this_val.text(CART_TEXT.outOfStock);
                     }
                 },
-                error: function(){
-                    alert(CHAT_TEXT.networkError);
+                error: function(xhr){
+                    alert(cartErrorText(xhr));
                 },
                 complete: function(){
                     this_val.prop("disabled", false);
@@ -1139,9 +1146,9 @@
                     chatHistory.push({role: 'assistant', content: botReply});
                     sessionStorage.setItem('grocerlyChatHistory', JSON.stringify(chatHistory));
                 },
-                error: function() {
+                error: function(xhr) {
                     buttons.forEach(b => { b.disabled = false; });
-                    appendMessage('bot', CHAT_TEXT.networkError);
+                    appendMessage('bot', cartErrorText(xhr));
                 }
             });
         }

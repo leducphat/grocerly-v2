@@ -395,6 +395,18 @@ def _refresh_cart(request):
     return cart_total_amount
 
 
+def _quantity_sent(request):
+    """The quantity a cart request carries, or 0 when it is not a whole number.
+
+    int() and not safe_int(): safe_int drops the minus sign, so "-3" became 3, reads
+    "2.5" as 2 and anything else as 1 (L-79, L-86). The caller refuses below 1.
+    """
+    try:
+        return int(request.POST.get('qty'))
+    except (TypeError, ValueError):
+        return 0
+
+
 # The cart and wishlist routes only take POST, which the CSRF check covers: on GET a
 # link planted on another site could change them for a signed-in customer (L-19).
 @require_POST
@@ -408,11 +420,16 @@ def add_to_cart(request):
     if product is None:
         return JsonResponse({'error': _("Product not found.")}, status=404)
 
+    # A line holds 1 or more (SRS 6.1). The box on the product page took 0, which
+    # left a line of 0 in the cart and let a COD order of 0 VND through (L-86).
+    qty = _quantity_sent(request)
+    if qty < 1:
+        return JsonResponse({'error': _("The quantity must be a whole number from 1 up.")}, status=400)
+
     # The request only says which product and how many of it; everything the cart
     # line shows is read from the database.
     product_id = str(product.id)
     cart_data = request.session.get('cart_data_obj', {})
-    qty = safe_int(request.POST.get('qty'))
 
     # This route adds to the line; setting a quantity is update_cart's job (L-18).
     if product_id in cart_data:
@@ -522,12 +539,8 @@ def _cart_table_response(cart_data, cart_total_amount):
 @require_POST
 def update_cart(request):
     product_id = str(request.POST['id'])
-    # int() and not safe_int(): safe_int drops the minus sign, so "-3" became 3.
     # A quantity below 1 is ignored and the line keeps its old quantity (L-79).
-    try:
-        product_qty = int(request.POST['qty'])
-    except (TypeError, ValueError):
-        product_qty = 0
+    product_qty = _quantity_sent(request)
 
     if product_qty >= 1 and 'cart_data_obj' in request.session:
         if product_id in request.session['cart_data_obj']:

@@ -2,6 +2,7 @@
 Session cart tests (UC-06, CN-08): add, update quantity, remove, cart page total.
 """
 
+import re
 from decimal import Decimal
 
 import pytest
@@ -205,13 +206,37 @@ def test_add_to_cart_answers_the_total_the_customer_asked_for(client, product, a
     assert response.json()["wanted_qty"] == 13
 
 
-def test_minus_sign_in_quantity_cannot_lower_a_line(client, product, add_to_cart):
-    # safe_int drops the sign, so "-2" reads as 2 and a line can only grow here.
+# ---------- quantity sent with "Add to cart" (SRS 6.1, L-86) ----------
+
+
+@pytest.mark.parametrize("qty", ["0", "-5", "2.5", "abc", ""])
+def test_add_to_cart_refuses_quantity_that_is_not_a_whole_number_from_one(client, product, add_to_cart, qty):
+    """A cart line holds 1 or more. The box of the product page took 0, and the
+    cart then held a line of 0 that went on to a COD order of 0 VND. safe_int read
+    "-5" as 5, "2.5" as 2 and anything else as 1 (L-86)."""
+    response = add_to_cart(client, product, qty=qty)
+
+    assert response.status_code == 400
+    assert response.json()["error"]
+    assert cart_lines(client) == {}
+
+
+@pytest.mark.parametrize("qty", ["0", "-2"])
+def test_add_to_cart_with_quantity_below_one_leaves_the_line_as_it_was(client, product, add_to_cart, qty):
+    # "-2" used to add 2 to the line, because safe_int drops the minus sign.
     add_to_cart(client, product, qty=3)
 
-    add_to_cart(client, product, qty=-2)
+    add_to_cart(client, product, qty=qty)
 
-    assert cart_lines(client)[str(product.id)]["qty"] == 5
+    assert cart_lines(client)[str(product.id)]["qty"] == 3
+
+
+def test_quantity_box_of_product_page_takes_whole_numbers_from_one(client, product):
+    page = client.get(reverse("core:product-detail", args=[product.p_id])).content.decode()
+
+    box = re.search(rf'<input[^>]*product-quantity-{product.id}[^>]*>', page).group(0)
+    assert 'type="number"' in box
+    assert 'min="1"' in box
 
 
 def test_update_cart_sets_the_quantity_instead_of_adding(client, product, add_to_cart):

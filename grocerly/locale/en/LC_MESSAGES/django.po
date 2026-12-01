@@ -1188,6 +1188,9 @@ msgstr ""
 msgid "Stay home & get your daily"
 msgstr ""
 
+msgid "Stock"
+msgstr ""
+
 msgid "Stock quantity"
 msgstr ""
 
@@ -1293,6 +1296,9 @@ msgid ""
 "holds your cart, one remembers the language you chose, and one protects the "
 "forms against requests from other sites. There are no advertising or tracking"
 " cookies."
+msgstr ""
+
+msgid "The quantity must be a whole number from 1 up."
 msgstr ""
 
 msgid "There is <span class=\"text-brand\">%(counter)s</span> product in your cart"
