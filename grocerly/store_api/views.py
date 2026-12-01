@@ -67,20 +67,35 @@ def search_products(query: str) -> list[dict]:
     A product is found only if its title holds every word of the query, so use
     just the main words of the product name and leave out general words such as
     "thịt", "rau" or "trái" (e.g. "beef" -> "bò", not "thịt bò").
+    If the user asks what kind of products the store has (e.g. "Shop có trái cây
+    gì?"), search the name of that kind ("trái cây"): when no title matches, the
+    products of a category whose name holds every word of the query are returned.
     Returns a list of matching products.
     """
     # Gemini reads this docstring as the tool description. The search below
-    # only matches words in the title, so an English query found nothing (L-31),
+    # matches words in the title, so an English query found nothing (L-31),
     # and neither did a query with one word too many (L-42, D-049).
     return search_results(find_products(query))
 
 
 def find_products(query):
-    """Buyable products whose title holds every word of `query`, at most 5."""
-    products = buyable_products()
-    for word in query.split():
-        products = products.filter(title__icontains=word)
-    return list(products[:5])
+    """Buyable products whose title holds every word of `query`, at most 5.
+
+    If no title matches, the products of a category whose name holds every
+    word: "trái cây" is in no title, but it is a category (L-83, D-068).
+    """
+    words = query.split()
+    by_title = buyable_products()
+    for word in words:
+        by_title = by_title.filter(title__icontains=word)
+    if by_title.exists():
+        return list(by_title[:5])
+
+    # Category.objects leaves out soft-deleted categories.
+    categories = Category.objects.all()
+    for word in words:
+        categories = categories.filter(title__icontains=word)
+    return list(buyable_products().filter(category__in=categories)[:5])
 
 
 def search_results(products):
