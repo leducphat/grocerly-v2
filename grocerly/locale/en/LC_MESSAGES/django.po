@@ -846,6 +846,9 @@ msgstr ""
 msgid "Out of Stock"
 msgstr ""
 
+msgid "Overview"
+msgstr ""
+
 msgid "Pages"
 msgstr ""
 

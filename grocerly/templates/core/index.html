@@ -96,7 +96,11 @@
                                                     <div class="add-cart">
                                                         <input type="hidden" value="1" class="product-quantity-{{ p.id }}">
                                                         <input type="hidden" class="product-id-{{ p.id }}" value="{{ p.id }}">
-                                                        <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                        {% if p.stock_count > 0 %}
+                                                            <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                        {% else %}
+                                                            <span class="stock-status out-stock mb-0 text-nowrap">{% trans "Out of Stock" %}</span>
+                                                        {% endif %}
                                                     </div>
                                                 </div>
                                             </div>
@@ -157,7 +161,11 @@
                                                     <div class="add-cart">
                                                         <input type="hidden" value="1" class="product-quantity-{{ p.id }}">
                                                         <input type="hidden" class="product-id-{{ p.id }}" value="{{ p.id }}">
-                                                        <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                        {% if p.stock_count > 0 %}
+                                                            <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                        {% else %}
+                                                            <span class="stock-status out-stock mb-0 text-nowrap">{% trans "Out of Stock" %}</span>
+                                                        {% endif %}
                                                     </div>
                                                 </div>
                                             </div>
@@ -210,7 +218,11 @@
                                                 <div class="add-cart">
                                                     <input type="hidden" value="1" class="product-quantity-{{ p.id }}">
                                                     <input type="hidden" class="product-id-{{ p.id }}" value="{{ p.id }}">
-                                                    <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                    {% if p.stock_count > 0 %}
+                                                        <button class="add add-to-cart-btn" data-index="{{ p.id }}" style="border: none;"><i class="fi-rs-shopping-cart mr-5"></i>{% trans "Add" %}</button>
+                                                    {% else %}
+                                                        <span class="stock-status out-stock mb-0 text-nowrap">{% trans "Out of Stock" %}</span>
+                                                    {% endif %}
                                                 </div>
                                             </div>
                                         </div>

@@ -94,6 +94,24 @@ def test_delete_from_cart_removes_line(client, product, add_to_cart):
     assert cart_lines(client) == {}
 
 
+# L-94: the cart page redraws the mini cart in the header from the `cart` the server
+# sends back; before, it only had the cart table and the mini cart kept old lines.
+def test_changing_a_quantity_sends_back_the_lines_for_the_mini_cart(client, product, add_to_cart):
+    add_to_cart(client, product, qty=1)
+
+    response = client.post(reverse("core:update-cart"), {"id": product.id, "qty": 4})
+
+    assert response.json()["cart"][str(product.id)]["qty"] == 4
+
+
+def test_removing_a_line_sends_back_a_mini_cart_without_it(client, product, add_to_cart):
+    add_to_cart(client, product, qty=1)
+
+    response = client.post(reverse("core:delete-from-cart"), {"id": product.id})
+
+    assert response.json()["cart"] == {}
+
+
 def test_cart_page_with_empty_cart_redirects_home(client):
     response = client.get(reverse("core:cart"))
 

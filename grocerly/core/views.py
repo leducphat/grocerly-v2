@@ -500,6 +500,13 @@ def delete_item_from_cart(request):
     cart_total_amount = _refresh_cart(request)
     cart_data = request.session.get('cart_data_obj', {})
 
+    return _cart_table_response(cart_data, cart_total_amount)
+
+
+def _cart_table_response(cart_data, cart_total_amount):
+    """What the cart page gets back after a line is changed or removed: `data` is
+    the new cart table, `cart` the lines themselves, which the page needs to redraw
+    the mini cart in the header (L-94)."""
     context = render_to_string("core/async/cart-list.html", {
         'cart_data': cart_data,
         'totalcartitems': len(cart_data),
@@ -507,6 +514,7 @@ def delete_item_from_cart(request):
     })
     return JsonResponse({
         'data': context,
+        'cart': cart_data,
         'totalcartitems': len(cart_data),
     })
 
@@ -529,16 +537,7 @@ def update_cart(request):
 
     cart_total_amount = _refresh_cart(request)
     cart_data = request.session.get('cart_data_obj', {})
-
-    context = render_to_string("core/async/cart-list.html", {
-        'cart_data': cart_data,
-        'totalcartitems': len(cart_data),
-        'cart_total_amount': cart_total_amount,
-    })
-    return JsonResponse({
-        'data': context,
-        'totalcartitems': len(cart_data),
-    })
+    return _cart_table_response(cart_data, cart_total_amount)
 
 
 # ======================== Checkout + Payment ========================

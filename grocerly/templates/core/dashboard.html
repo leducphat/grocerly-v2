@@ -22,7 +22,7 @@
                                             <a class="nav-link active" id="profile-tab" data-bs-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false"><i class="fi-rs-user mr-10"></i>{% trans "Profile" %}</a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link" id="dashboard-tab" data-bs-toggle="tab" href="#dashboard" role="tab" aria-controls="dashboard" aria-selected="false"><i class="fi-rs-settings-sliders mr-10"></i>{% trans "Dashboard" %}</a>
+                                            <a class="nav-link" id="dashboard-tab" data-bs-toggle="tab" href="#dashboard" role="tab" aria-controls="dashboard" aria-selected="false"><i class="fi-rs-settings-sliders mr-10"></i>{% trans "Overview" %}</a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link" id="orders-tab" data-bs-toggle="tab" href="#orders" role="tab" aria-controls="orders" aria-selected="false"><i class="fi-rs-shopping-bag mr-10"></i>{% trans "Orders" %}</a>
@@ -69,15 +69,6 @@
                                                     <div class="mb-3">
                                                         <input class="form-control" type="text" value="{% trans 'Address' %}: {{ user_profile.address|default:'' }}" readonly>
                                                     </div>
-                                                    {% if user_profile.verified %}
-                                                    <div class="p-4 border rounded">
-                                                        <span>{% trans "Verified" %}</span> <span><i class="fas fa-check-circle"></i></span>
-                                                    </div>
-                                                    {% else %}
-                                                    <div class="p-4 border rounded">
-                                                        <span>{% trans "Not verified" %}</span> <span><i class="fas fa-x"></i></span>
-                                                    </div>
-                                                    {% endif %}
                                                     <div class="p-4 border rounded">
                                                        <a href="{% url 'userauths:profile-update' %}" class="btn btn-success">{% trans "Edit Profile" %}</a>
                                                     </div>

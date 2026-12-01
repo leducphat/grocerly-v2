@@ -7074,7 +7074,9 @@ h6.post-title {
 .header-top-ptb-1 #news-flash {
     min-width: 400px;
     font-size: 14px;
-    line-height: 10px;
+    /* Was 10px, less than the 14px text: each line spilled out of its box and the
+       accents of the next line showed under the current one (L-93). */
+    line-height: 20px;
     font-weight: 600;
 }
 

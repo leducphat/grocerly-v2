@@ -578,10 +578,11 @@
     }
 
     /*---- CounterUp ----*/
-    $(".count").counterUp({
-        delay: 10,
-        time: 2000
-    });
+    // Not started any more (L-92). The only .count elements of the site are the
+    // product counts next to each category. The theme's counting animation ran
+    // again every time they scrolled into view, two runs collided, counterup.js
+    // threw a TypeError and the counts stayed at 0. The server already writes
+    // the right number, so it is simply left as it is.
 
     // Isotope active
     $(".grid").imagesLoaded(function() {

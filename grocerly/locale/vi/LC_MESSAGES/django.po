@@ -891,6 +891,9 @@ msgstr "trên 5.0"
 msgid "Out of Stock"
 msgstr "Hết hàng"
 
+msgid "Overview"
+msgstr "Tổng quan"
+
 msgid "Pages"
 msgstr "Trang"
 

@@ -22,7 +22,10 @@ remove_wishlist sends it back after a product is taken off the list.
     <td class="text-right" data-title="{% trans 'Action' %}">
         <input type="hidden" value="1" class="product-quantity-{{ item.product.id }}">
         <input type="hidden" class="product-id-{{ item.product.id }}" value="{{ item.product.id }}">
-        <button class="btn btn-sm add-to-cart-btn" data-index="{{ item.product.id }}">{% trans "Add to cart" %}</button>
+        {# Sold out: the Stock Status column already says so, the button is left out (L-94). #}
+        {% if item.product.stock_count > 0 %}
+            <button class="btn btn-sm add-to-cart-btn" data-index="{{ item.product.id }}">{% trans "Add to cart" %}</button>
+        {% endif %}
     </td>
     <td class="action text-center" data-title="{% trans 'Remove' %}">
         <button style="border: none; background: none;" data-wishlist-product="{{ item.id }}" class="text-body delete-wishlist-product" title="{% trans 'Remove' %}"><i class="fi-rs-trash"></i></button>
