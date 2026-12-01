@@ -271,6 +271,18 @@ SYSTEM_INSTRUCTION = (
     "Pass the exact quantity the user asked for, even if it is more than the stock you saw; "
     "never lower it yourself. If the tool says there is not enough stock, tell the user "
     "how many are left and ask whether they want that many instead. "
+    # L-84, D-069: "một chục hộp trứng" became 1 box because the title says
+    # "hộp 10 quả", and "5 quả chuối" became 5 kg of bananas sold by the kg.
+    # Four wordings were measured (D-069). Letting the model convert units, with
+    # or without an example, made it turn "20 hộp" into 2 boxes or "5 quả chuối"
+    # into 5 kg now and then. This one, no converting and no example with numbers
+    # for the model to copy, was the only one right on every sentence tried.
+    "The quantity is a number of units the product is sold in (the box, bottle, bag or kg "
+    "in its title). When the user counts in that unit, or names no unit, pass their number "
+    "as it is, even if the title says how many pieces one unit holds. 'Một chục' is 10 and "
+    "'một tá' is 12 of the unit the user names. If the user counts in another unit than the "
+    "product is sold in (pieces of a product sold by the box or by the kg), never convert it "
+    "yourself: tell them the unit it is sold in and ask how many units they want. "
     "If they ask to checkout, use the request_checkout tool."
 )
 

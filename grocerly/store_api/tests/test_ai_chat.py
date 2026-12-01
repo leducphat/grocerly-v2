@@ -177,6 +177,13 @@ def test_search_tool_tells_gemini_it_can_search_a_category_name():
     assert "category" in views.search_products.__doc__
 
 
+def test_system_instruction_tells_gemini_the_quantity_counts_units_sold():
+    # L-84, D-069: "một chục hộp trứng" became 1 box of 10 eggs, "5 quả chuối"
+    # became 5 kg. Only the real Gemini shows whether it follows this: case B3
+    # of ai_eval and the extra sentences of D-069.
+    assert "units the product is sold in" in views.SYSTEM_INSTRUCTION
+
+
 def test_bestsellers_tool_does_not_return_deleted_product(product):
     product.featured = True
     product.save()
