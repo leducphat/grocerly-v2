@@ -233,6 +233,8 @@ có mã AC-x.y để test dẫn tới.
   xuống đúng bằng tồn kho và báo cho khách biết đã hạ (D-024).
 - **UC-06:** số lượng của một dòng giỏ từ 1 trở lên. Sửa số lượng thành 0, số âm hay
   chữ thì máy chủ bỏ qua và dòng giữ số cũ; muốn bỏ hàng khỏi giỏ thì dùng nút xóa (L-79).
+  Thêm vào giỏ với số lượng như vậy, hay số lẻ, thì máy chủ từ chối, giỏ giữ nguyên và
+  khách được báo số lượng phải là số nguyên từ 1 trở lên (L-86).
 - **UC-06:** thêm một sản phẩm đã có trong giỏ thì số lượng được cộng vào số đang có,
   vẫn trong giới hạn tồn kho ở trên; đặt lại số lượng là việc của trang giỏ hàng. Nút
   thêm bị khóa trong lúc chờ máy chủ trả lời, nên bấm đúp chỉ tính một lần (L-18, D-044).
@@ -279,6 +281,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-02:** đăng nhập không được, vì sai mật khẩu, email chưa đăng ký hay để trống, đều
   ra một câu chung "Email hoặc mật khẩu không đúng", không in lại email vừa gõ; ô email
   giữ chữ đã gõ (L-52).
+- **UC-01, UC-02, UC-22:** email không phân biệt chữ hoa, chữ thường, nên mỗi hộp thư chỉ
+  có một tài khoản. Đăng ký, hay quản trị viên thêm người dùng, lưu email ở dạng chữ
+  thường, bỏ khoảng trắng hai đầu; email đã có tài khoản thì gõ khác chữ hoa vẫn bị báo
+  đã tồn tại. Đăng nhập gõ khác chữ hoa hay thừa dấu cách vẫn vào đúng tài khoản, kể cả
+  tài khoản tạo trước lần sửa này còn lưu email có chữ hoa (L-85).
 - **UC-08:** form liên hệ bắt buộc họ tên, email đúng định dạng và nội dung; số điện thoại
   và tiêu đề không bắt buộc (L-50).
 - **UC-09:** thông tin giao hàng bắt buộc họ tên, email đúng định dạng và địa chỉ; địa chỉ
@@ -304,6 +311,10 @@ có mã AC-x.y để test dẫn tới.
   (L-28, D-041).
 - **FR-A-02:** xóa mềm một nhà cung cấp thì sản phẩm của họ ẩn theo, dù xóa từng nhà
   cung cấp hay chọn nhiều rồi xóa hàng loạt trong Django admin (L-36, D-041).
+- **UC-21, UC-23, UC-24, UC-31:** trong Django admin, xóa mềm và khôi phục chỉ đi qua hai
+  action của trang danh sách. Trang sửa của danh mục, nhà cung cấp, sản phẩm và mã giảm
+  giá chỉ hiện cờ đã xóa và thời điểm xóa, không sửa được, nên lưu trang sửa của một nhà
+  cung cấp đã xóa không làm hỏng việc khôi phục hàng của họ (L-89).
 - **UC-20:** **không có thao tác xóa đơn hàng** — lịch sử giao dịch phải được giữ
   lại; đơn đã `Delivered` hoặc `Cancelled` không đổi được trạng thái. Máy chủ chỉ
   nhận đúng bốn trạng thái `Processing`, `Shipped`, `Delivered`, `Cancelled`; giá
@@ -326,6 +337,15 @@ có mã AC-x.y để test dẫn tới.
 - **UC-09, UC-20:** các bước thanh toán của khách chỉ ghi phương thức thanh toán,
   không đổi trạng thái giao hàng của đơn. Đơn đã `Shipped` mà khách bấm đặt COD
   lần nữa thì vẫn là `Shipped` (L-12, D-033).
+- **UC-09:** khách bấm đặt COD là đơn đã đặt xong. Từ đó trang thanh toán của đơn, ô
+  nhập mã giảm giá và lối sang VNPay đều đưa khách tới trang đặt hàng thành công; giá
+  đơn và phương thức thanh toán giữ nguyên, và lần thanh toán sau của khách tạo đơn
+  mới chứ không ghi vào đơn đó. Trang đặt hàng thành công không có link quay lại các
+  bước thanh toán (L-88).
+- **UC-20:** trang danh sách đơn và trang chi tiết đơn của nhân viên ghi phương thức
+  thanh toán của từng đơn. Đơn thanh toán trực tuyến mà VNPay chưa xác nhận là đơn
+  khách chưa đặt xong: máy chủ từ chối chuyển nó sang `Shipped`, tồn kho giữ nguyên;
+  nhân viên vẫn hủy được đơn đó (L-87, D-070).
 - **UC-13, UC-20:** trạng thái đơn hiện theo ngôn ngữ đang chọn, không in giá trị
   lưu trong database: `processing` là Đang xử lý / Processing, `shipped` là Đang
   giao hàng / Shipping, `delivered` là Đã giao / Delivered, `cancelled` là Đã hủy /
@@ -364,6 +384,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-22:** tài khoản nhân viên được tạo bằng cách: người đó tự đăng ký như khách, quản trị
   viên bật quyền nhân viên (`is_staff`) trong trang quản trị. Khóa tài khoản là bỏ cờ "đang
   hoạt động". Không có gửi email hàng loạt (L-70, D-059).
+- **UC-22:** trang quản trị không hiện và không nhận mật khẩu ở dạng chữ. Ở trang sửa người
+  dùng, ô mật khẩu chỉ ghi thông tin của chuỗi băm, không sửa được; đặt mật khẩu mới qua
+  một trang riêng, gõ hai lần. Trang thêm người dùng hỏi email, tên người dùng và mật khẩu
+  gõ hai lần. Mật khẩu ở cả hai trang phải qua bộ kiểm mật khẩu của Django và được lưu ở
+  dạng băm như NFR-03 (a) (L-90, D-059).
 - **UC-25:** Admin không được xóa vĩnh viễn đơn hàng, để phục vụ đối soát kế toán.
   Trong Django admin, cả đơn lẫn dòng đơn đều không có nút xóa hay lệnh xóa hàng
   loạt, và yêu cầu xóa gửi thẳng bị từ chối (L-40). Trang đơn và dòng đơn trong Django admin
@@ -383,6 +408,14 @@ có mã AC-x.y để test dẫn tới.
   khách xin xuống bằng số còn trong kho rồi đề nghị con số đó: máy chủ chỉ thấy số AI
   gửi lên, nên phần này dựa vào lời dặn Gemini, không có test tự động; đo bằng câu G4
   của bộ đánh giá AI (L-82, D-066).
+- **UC-17:** số lượng AI đề nghị là số đơn vị cửa hàng bán (hộp, chai, túi, kg ghi ở
+  tên hàng). "Một chục", "một tá" là 10, 12 đơn vị khách gọi: "một chục hộp trứng" là
+  10 hộp, dù mỗi hộp 10 quả. Khách đếm theo đơn vị khác đơn vị bán ("5 quả chuối" khi
+  chuối bán theo kg) thì AI không đề nghị một con số đoán: nói hàng bán theo đơn vị nào
+  và hỏi khách muốn bao nhiêu đơn vị. Lời dặn Gemini bảo không tự quy đổi; Gemini có lúc
+  vẫn đổi "hai chục quả trứng" ra 2 hộp khi tên hàng ghi "hộp 10 quả", phép đổi đúng nên
+  không tính là sai. Phần này dựa vào lời dặn Gemini; đo bằng câu B3 của bộ đánh giá AI
+  và các câu kiểm thêm ở D-069 (L-84).
 - **UC-17:** số AI đề nghị được tính thêm vào số đã có trong giỏ, nên tổng sau khi thêm
   không vượt tồn kho. Mỗi lần AI đề nghị chỉ xác nhận được một lần (L-18, D-044).
 - **UC-16, UC-17:** khách nhờ "tìm rồi thêm vào giỏ" trong cùng một câu thì AI tìm,
@@ -396,6 +429,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-16:** AI tìm bằng chữ chính của tên hàng, không thêm chữ chung như "thịt",
   "rau", "trái", vì cửa hàng chỉ ra sản phẩm có đủ mọi chữ của câu tìm. Hỏi "có bán
   bò không" thì AI tìm "bò" và ra "Đùi bò 150g" (L-42, D-049).
+- **UC-16:** khách hỏi cửa hàng có loại hàng nào ("Shop có trái cây gì?") thì AI tìm
+  bằng tên loại hàng đó. Không tên sản phẩm nào khớp thì công cụ tìm trả về sản phẩm
+  còn hàng thuộc danh mục có tên chứa đủ mọi chữ của câu tìm, nên tìm "trái cây" ra
+  "Dưa hấu đỏ" của danh mục Trái cây. Có tên sản phẩm khớp thì chỉ trả các sản phẩm
+  đó, như trước. Danh mục đã bị xóa không được tính (L-83, D-068).
 - **UC-17:** khách sửa số lượng ngay sau câu hỏi xác nhận ("chỉ lấy 10 thôi") thì AI
   vẫn biết đó là sản phẩm nào: kết quả tìm của tin nhắn trước đi kèm câu hỏi xác
   nhận, như với danh sách chọn ở AC-17.3 (L-38).
@@ -549,6 +587,7 @@ chí ở bên nào thì sửa bên kia trong cùng lượt (D-061).
 
 - **AC-16.1** Trợ lý không bao giờ đưa ra sản phẩm đã bị gỡ bán, đã bị xóa, hoặc đã hết hàng.
 - **AC-16.2** API công khai /api/v1/products/ dùng đúng điều kiện lọc như trang cửa hàng.
+- **AC-16.3** Khách hỏi theo một danh mục của cửa hàng ("có trái cây gì") thì trợ lý kể ra sản phẩm còn hàng thuộc danh mục đó, hoặc nói là không có, chứ không trả câu xin lỗi vì chưa làm xong yêu cầu.
 
 **UC-18 Nhờ AI dẫn tới thanh toán**
 
@@ -680,9 +719,20 @@ Ghi nhận thêm ở KLTN, khi đối chiếu đặc tả với mã nguồn (D-0
 
 5. Mã giảm giá không có hạn dùng, không giới hạn số lượt dùng và không chặn hai mã
    trùng chữ (L-68).
-6. Quản lý người dùng dùng trang mặc định của Django admin: ô mật khẩu là chuỗi đã
-   băm, nên quản trị viên không đặt mật khẩu hộ nhân viên; quản trị viên tự bỏ quyền
-   hay tự khóa được chính mình, và xóa hẳn được một tài khoản (L-70).
+6. Quản lý người dùng dùng trang quản lý người dùng có sẵn của Django: quản trị viên
+   tự bỏ quyền hay tự khóa được chính mình, và xóa hẳn được một tài khoản (L-70).
+   Câu "quản trị viên không đặt mật khẩu hộ nhân viên" đã bỏ: từ L-90 việc này làm
+   được ở trang đặt mật khẩu riêng.
+
+Ghi nhận thêm sau lượt rà giao diện từ phía người dùng ngày 30/11/2026 (D-070):
+
+7. Giao diện còn một số chỗ thừa hưởng từ theme gốc chưa hoàn thiện: vài nút, liên
+   kết và nhãn chưa có tác dụng hoặc chưa đúng nghĩa, bố cục trên màn hình nhỏ chưa
+   tối ưu ở một số trang, trang nhân viên và trang quản trị còn thiếu vài tiện ích
+   như tìm kiếm, lọc.
+8. Đơn hàng được tạo từ bước nhập thông tin giao hàng, trước khi khách chọn cách
+   thanh toán, nên đơn khách bỏ dở vẫn nằm trong lịch sử đơn của khách và trong số
+   đơn ở trang nhân viên (L-87).
 
 ---
 

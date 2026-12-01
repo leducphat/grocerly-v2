@@ -260,6 +260,66 @@ def test_cancelling_order_paid_through_vnpay_keeps_it_paid(
     assert order_with_item.paid_status is True
 
 
+# ---------- VNPay orders the customer has not paid (UC-20, L-87) ----------
+# Checkout creates the order, as `online`, when the customer saves the shipping
+# form, before any payment method is chosen. A COD order is marked `cod` by the
+# COD button, so an `online` order not paid yet is one the customer has not
+# finished. It looked like a real order on the staff pages and could be shipped.
+
+
+def test_unpaid_vnpay_order_cannot_be_shipped(staff_client, order_with_item, product):
+    order_with_item.payment_method = "online"
+    order_with_item.save()
+
+    response = change_status(staff_client, order_with_item, "shipped")
+
+    order_with_item.refresh_from_db()
+    product.refresh_from_db()
+    assert order_with_item.product_status == "processing"
+    assert product.stock_count == 10  # nothing left the shelf
+    page = staff_client.get(response.url).content.decode()
+    assert "chưa được thanh toán qua VNPay" in page  # the staff is told why
+
+
+def test_vnpay_order_paid_can_be_shipped(staff_client, order_with_item, product):
+    order_with_item.payment_method = "online"
+    order_with_item.paid_status = True
+    order_with_item.save()
+
+    change_status(staff_client, order_with_item, "shipped")
+
+    order_with_item.refresh_from_db()
+    product.refresh_from_db()
+    assert order_with_item.product_status == "shipped"
+    assert product.stock_count == 7
+
+
+def test_unpaid_vnpay_order_can_still_be_cancelled(staff_client, order_with_item):
+    order_with_item.payment_method = "online"
+    order_with_item.save()
+
+    change_status(staff_client, order_with_item, "cancelled")
+
+    order_with_item.refresh_from_db()
+    assert order_with_item.product_status == "cancelled"
+
+
+def test_order_list_shows_the_payment_method_of_each_order(staff_client, order_with_item, customer):
+    CartOrder.objects.create(user=customer, price=50000, full_name="Trần Thị B")  # online
+
+    page = staff_client.get(reverse("useradmin:orders")).content.decode()
+
+    assert "Phương thức thanh toán" in page
+    assert "Thanh toán khi nhận hàng" in page  # order_with_item is COD
+    assert "Trực tuyến" in page
+
+
+def test_order_detail_shows_the_payment_method(staff_client, order_with_item):
+    response = staff_client.get(reverse("useradmin:order_detail", args=[order_with_item.oid]))
+
+    assert "Phương thức thanh toán: Thanh toán khi nhận hàng" in response.content.decode()
+
+
 # ---------- Status labels on the staff pages (D-033) ----------
 
 

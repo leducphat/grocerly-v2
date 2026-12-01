@@ -395,6 +395,18 @@ def _refresh_cart(request):
     return cart_total_amount
 
 
+def _quantity_sent(request):
+    """The quantity a cart request carries, or 0 when it is not a whole number.
+
+    int() and not safe_int(): safe_int drops the minus sign, so "-3" became 3, reads
+    "2.5" as 2 and anything else as 1 (L-79, L-86). The caller refuses below 1.
+    """
+    try:
+        return int(request.POST.get('qty'))
+    except (TypeError, ValueError):
+        return 0
+
+
 # The cart and wishlist routes only take POST, which the CSRF check covers: on GET a
 # link planted on another site could change them for a signed-in customer (L-19).
 @require_POST
@@ -408,11 +420,16 @@ def add_to_cart(request):
     if product is None:
         return JsonResponse({'error': _("Product not found.")}, status=404)
 
+    # A line holds 1 or more (SRS 6.1). The box on the product page took 0, which
+    # left a line of 0 in the cart and let a COD order of 0 VND through (L-86).
+    qty = _quantity_sent(request)
+    if qty < 1:
+        return JsonResponse({'error': _("The quantity must be a whole number from 1 up.")}, status=400)
+
     # The request only says which product and how many of it; everything the cart
     # line shows is read from the database.
     product_id = str(product.id)
     cart_data = request.session.get('cart_data_obj', {})
-    qty = safe_int(request.POST.get('qty'))
 
     # This route adds to the line; setting a quantity is update_cart's job (L-18).
     if product_id in cart_data:
@@ -500,6 +517,13 @@ def delete_item_from_cart(request):
     cart_total_amount = _refresh_cart(request)
     cart_data = request.session.get('cart_data_obj', {})
 
+    return _cart_table_response(cart_data, cart_total_amount)
+
+
+def _cart_table_response(cart_data, cart_total_amount):
+    """What the cart page gets back after a line is changed or removed: `data` is
+    the new cart table, `cart` the lines themselves, which the page needs to redraw
+    the mini cart in the header (L-94)."""
     context = render_to_string("core/async/cart-list.html", {
         'cart_data': cart_data,
         'totalcartitems': len(cart_data),
@@ -507,6 +531,7 @@ def delete_item_from_cart(request):
     })
     return JsonResponse({
         'data': context,
+        'cart': cart_data,
         'totalcartitems': len(cart_data),
     })
 
@@ -514,12 +539,8 @@ def delete_item_from_cart(request):
 @require_POST
 def update_cart(request):
     product_id = str(request.POST['id'])
-    # int() and not safe_int(): safe_int drops the minus sign, so "-3" became 3.
     # A quantity below 1 is ignored and the line keeps its old quantity (L-79).
-    try:
-        product_qty = int(request.POST['qty'])
-    except (TypeError, ValueError):
-        product_qty = 0
+    product_qty = _quantity_sent(request)
 
     if product_qty >= 1 and 'cart_data_obj' in request.session:
         if product_id in request.session['cart_data_obj']:
@@ -529,16 +550,7 @@ def update_cart(request):
 
     cart_total_amount = _refresh_cart(request)
     cart_data = request.session.get('cart_data_obj', {})
-
-    context = render_to_string("core/async/cart-list.html", {
-        'cart_data': cart_data,
-        'totalcartitems': len(cart_data),
-        'cart_total_amount': cart_total_amount,
-    })
-    return JsonResponse({
-        'data': context,
-        'totalcartitems': len(cart_data),
-    })
+    return _cart_table_response(cart_data, cart_total_amount)
 
 
 # ======================== Checkout + Payment ========================
@@ -552,12 +564,15 @@ def _get_pending_order_from_session(request):
     # A checkout still in progress is an unpaid order the staff has not handled
     # yet. The session keeps the oid after the staff ships or cancels the order;
     # without the status condition the next checkout would be written into it.
+    # A COD order is placed, not in progress (L-88): the oid leaves the session
+    # only when the order-placed page opens, so it can still be here.
     if request.user.is_authenticated:
         return CartOrder.objects.filter(
             oid=pending_oid,
             user=request.user,
             paid_status=False,
             product_status='processing',
+            payment_method='online',
         ).first()
 
     return None
@@ -715,6 +730,12 @@ def vnpay_payment(request, oid):
 
     if order.paid_status:
         messages.info(request, _("This order has already been paid."))
+        return redirect("core:payment-completed", order.oid)
+
+    # L-88: a COD order is already placed. Without this check the line below turned
+    # it into an unpaid online order while the staff may already be packing it.
+    if order.payment_method == 'cod':
+        messages.info(request, _("This order has already been placed."))
         return redirect("core:payment-completed", order.oid)
 
     # Only the payment method is written here. The delivery status belongs to the
@@ -878,6 +899,12 @@ def checkout(request, oid):
 
     if order.paid_status:
         messages.info(request, _("This order has already been paid."))
+        return redirect("core:payment-completed", order.oid)
+
+    # L-88: a COD order stays unpaid until delivery, so the check above lets it
+    # through. It is placed all the same: no coupon, no second payment method.
+    if order.payment_method == 'cod':
+        messages.info(request, _("This order has already been placed."))
         return redirect("core:payment-completed", order.oid)
 
     if request.method == "POST":

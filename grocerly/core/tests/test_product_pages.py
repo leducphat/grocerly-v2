@@ -202,3 +202,36 @@ def test_product_on_sale_still_shows_its_old_price_and_discount(client, priced_p
     assert 'class="old-price' in html
     assert "30.000 ₫" in html
     assert "-16%" in html
+
+
+# --- L-94: a sold-out product offers no Add button -------------------------------------
+
+# The pages whose product cards have an Add button; the cards of the search and tag
+# pages have none.
+ADD_BUTTON_PAGES = [("core:index", [], {}), ("core:product-list", [], {}),
+                    "vendor-detail", "product-detail", "filter"]
+
+
+def add_button(product):
+    return f'add-to-cart-btn" data-index="{product.id}"'
+
+
+@pytest.mark.parametrize("page", ADD_BUTTON_PAGES, ids=lambda p: p if isinstance(p, str) else p[0])
+def test_sold_out_product_shows_a_label_instead_of_the_add_button(client, complete_product, page):
+    """L-94, UC-06: the cart drops a product with nothing left (L-7), yet its card kept
+    an Add button that turned into a tick while the cart stayed the same."""
+    complete_product.stock_count = 0
+    complete_product.save()
+
+    html = price_page(client, page, complete_product)
+
+    assert complete_product.title in html
+    assert add_button(complete_product) not in html
+    assert 'class="stock-status out-stock' in html
+
+
+@pytest.mark.parametrize("page", ADD_BUTTON_PAGES, ids=lambda p: p if isinstance(p, str) else p[0])
+def test_product_in_stock_keeps_its_add_button(client, complete_product, page):
+    html = price_page(client, page, complete_product)
+
+    assert add_button(complete_product) in html

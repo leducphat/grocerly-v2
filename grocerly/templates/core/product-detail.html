@@ -79,12 +79,16 @@
                                             <div class="detail-extralink mb-50">
                                                 <div class="detail-qty border radius">
                                                     <a href="#" class="qty-down"><i class="fi-rs-angle-small-down"></i></a>
-                                                    <input type="text" class="qty-val product-quantity-{{ p.id }}" value="1" min="1">
+                                                    <input type="number" class="qty-val product-quantity-{{ p.id }}" value="1" min="1" step="1" aria-label="{% trans 'Quantity' %}">
                                                     <a href="#" class="qty-up"><i class="fi-rs-angle-small-up"></i></a>
                                                 </div>
                                                 <input type="hidden" class="product-id-{{ p.id }}" value="{{ p.id }}">
                                                 <div class="product-extra-link2">
-                                                    <button type="button" class="button button-add-to-cart add-to-cart-btn" data-index="{{ p.id }}"><i class="fi-rs-shopping-cart"></i>{% trans "Add to cart" %}</button>
+                                                    {% if p.stock_count > 0 %}
+                                                        <button type="button" class="button button-add-to-cart add-to-cart-btn" data-index="{{ p.id }}"><i class="fi-rs-shopping-cart"></i>{% trans "Add to cart" %}</button>
+                                                    {% else %}
+                                                        <span class="stock-status out-stock mb-0 text-nowrap">{% trans "Out of Stock" %}</span>
+                                                    {% endif %}
                                                     <a aria-label="{% trans 'Add to wishlist' %}" class="action-btn hover-up add-to-wishlist" href="#" data-product-id="{{ p.id }}">
                                                         {% if p.id in wishlist_product_ids %}
                                                         <i class="fi-rs-heart text-danger"></i>

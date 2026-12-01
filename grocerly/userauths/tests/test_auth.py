@@ -205,3 +205,71 @@ def test_failed_sign_in_keeps_the_email_in_its_box(client, customer):
     _, page = sign_in_attempt(client, customer.email, "sai-mat-khau")
 
     assert f'value="{customer.email}"' in page
+
+
+# ---------- capitals and spaces in the email (SRS 6.1, L-85) ----------
+#
+# One mailbox, one account, whatever the capitals. Sign-up used to save the email
+# with its domain in lower case and then sign in with the email as typed, so
+# "an@Example.com" found no account and the page answered 500 although the
+# account had been made. "An@x.com" and "an@x.com" also made two accounts.
+
+
+def test_sign_up_with_capitals_in_the_email_signs_in(client, password):
+    response = client.post(reverse("userauths:sign-up"), sign_up_data("An@Example.com", password))
+
+    assert response.status_code == 302
+    assert response.url == reverse("core:index")
+    assert is_signed_in(client)
+
+
+def test_sign_up_stores_the_email_in_lower_case_without_spaces(client, password):
+    client.post(reverse("userauths:sign-up"), sign_up_data("  Moi.Khach@Example.COM ", password))
+
+    assert User.objects.get().email == "moi.khach@example.com"
+
+
+def test_sign_up_with_an_email_taken_in_other_capitals_is_rejected(client, customer, password):
+    # customer.email is "khachhang@example.com"
+    response = client.post(reverse("userauths:sign-up"), sign_up_data("KhachHang@Example.com", password))
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["email"]
+    assert User.objects.filter(email__iexact=customer.email).count() == 1
+    assert not is_signed_in(client)
+
+
+@pytest.mark.parametrize("typed", ["KHACHHANG@EXAMPLE.COM", "  KhachHang@example.com  "])
+def test_sign_in_ignores_capitals_and_spaces_in_the_email(client, customer, password, typed):
+    response = client.post(reverse("userauths:sign-in"), {"email": typed, "password": password})
+
+    assert response.status_code == 302
+    assert int(client.session["_auth_user_id"]) == customer.pk
+
+
+@pytest.mark.parametrize("typed", ["Old.Khach@example.com", "old.khach@example.com"])
+def test_account_saved_with_capitals_before_the_fix_still_signs_in(client, django_user_model, password, typed):
+    # Accounts made before L-85 keep the email as it was typed, domain in lower case.
+    old = django_user_model.objects.create_user(email="Old.Khach@example.com", username="cu", password=password)
+
+    client.post(reverse("userauths:sign-in"), {"email": typed, "password": password})
+
+    assert int(client.session["_auth_user_id"]) == old.pk
+
+
+def test_two_accounts_differing_only_in_capitals_each_sign_in_with_their_own_email(
+    client, django_user_model, password
+):
+    # Only possible from before L-85 (the host had none on 01/12/2026) or from
+    # `manage.py createsuperuser`. Each one signs in with its email as saved; any
+    # other spelling is a failed sign-in, not a 500.
+    upper = django_user_model.objects.create_user(email="An@example.com", username="an1", password=password)
+    django_user_model.objects.create_user(email="an@example.com", username="an2", password=password)
+
+    client.post(reverse("userauths:sign-in"), {"email": "An@example.com", "password": password})
+    assert int(client.session["_auth_user_id"]) == upper.pk
+    client.logout()
+
+    response = client.post(reverse("userauths:sign-in"), {"email": "AN@example.com", "password": password})
+    assert response.status_code == 200
+    assert not is_signed_in(client)

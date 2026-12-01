@@ -18,8 +18,9 @@ def register_view(request):
             new_user = form.save()
             username = form.cleaned_data.get('username')
             messages.success(request, _('Welcome, %(name)s! Your account has been created successfully!') % {'name': username})
-            new_user = authenticate(username=form.cleaned_data['email'],
-                                    password=form.cleaned_data['password1'])
+            # Sign in the account just saved. Looking it up again with authenticate()
+            # and the email as typed found nothing once the saved email differed in
+            # capitals, and login(None) answered 500 (L-85).
             login(request, new_user)
             return redirect('core:index')
     else:
@@ -43,7 +44,9 @@ def login_view(request):
     
     email = ''
     if request.method == 'POST':
-        email = request.POST.get('email', '')
+        # Spaces around the email are dropped; capitals are matched by
+        # User.objects.get_by_natural_key (L-85).
+        email = request.POST.get('email', '').strip()
         password = request.POST.get('password', '')
 
         user = authenticate(request, email=email, password=password)

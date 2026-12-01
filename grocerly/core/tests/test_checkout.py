@@ -275,6 +275,80 @@ def test_checkout_after_a_cancelled_order_creates_a_new_order(
     assert new_order.product_status == "processing"
 
 
+# ---------- An order placed as COD is closed for payment (UC-09, L-88) ----------
+# A COD order stays unpaid until delivery, so "not paid" did not stop the checkout
+# page from opening again: the customer could take a coupon off a placed order, or
+# turn it into an unpaid VNPay order.
+
+
+@pytest.fixture
+def cod_order(order):
+    """`order` after the customer pressed the COD button (place_cod_order)."""
+    order.payment_method = "cod"
+    order.save()
+    return order
+
+
+def test_checkout_page_of_cod_order_goes_to_the_order_placed_page(customer_client, cod_order):
+    response = customer_client.get(reverse("core:checkout", args=[cod_order.oid]))
+
+    assert response.url == reverse("core:payment-completed", args=[cod_order.oid])
+
+
+def test_coupon_cannot_be_applied_to_an_order_placed_as_cod(customer_client, cod_order):
+    Coupon.objects.create(code="GIAM10", discount=10, active=True)
+
+    response = apply_coupon(customer_client, cod_order, "GIAM10")
+
+    cod_order.refresh_from_db()
+    assert response.url == reverse("core:payment-completed", args=[cod_order.oid])
+    assert (cod_order.price, cod_order.saved) == (Decimal("50000.00"), Decimal("0.00"))
+    assert not cod_order.coupons.exists()
+
+
+def test_order_placed_as_cod_cannot_be_turned_into_a_vnpay_order(customer_client, cod_order):
+    response = customer_client.get(reverse("core:vnpay_payment", args=[cod_order.oid]))
+
+    cod_order.refresh_from_db()
+    assert response.url == reverse("core:payment-completed", args=[cod_order.oid])
+    assert cod_order.payment_method == "cod"
+
+
+def test_order_placed_page_does_not_link_back_to_the_checkout_page(customer_client, cod_order):
+    response = customer_client.get(reverse("core:payment-completed", args=[cod_order.oid]))
+
+    assert response.status_code == 200
+    assert reverse("core:checkout", args=[cod_order.oid]) not in response.content.decode()
+
+
+def test_next_checkout_does_not_write_into_an_order_placed_as_cod(
+    customer_client, customer, product, add_to_cart
+):
+    """The session keeps the oid of the checkout in progress until the order-placed
+    page opens. If that page never loads (the connection drops right after the COD
+    button), the next checkout used to take the COD order as its own and rewrite
+    its lines and price."""
+    add_to_cart(customer_client, product)
+    submit_shipping_info(customer_client)
+    placed = CartOrder.objects.get(user=customer)
+    customer_client.post(reverse("core:place-cod-order", args=[placed.oid]))  # redirect not followed
+
+    add_to_cart(customer_client, product, qty=3)
+    submit_shipping_info(customer_client)
+
+    placed.refresh_from_db()
+    assert placed.price == Decimal("25000.00")
+    assert CartOrderItem.objects.get(order=placed).quantity == 1
+    assert CartOrder.objects.filter(user=customer).count() == 2
+
+
+def test_checkout_page_of_an_online_order_not_paid_yet_still_opens(customer_client, order):
+    # The other side of L-88: an order with no payment method chosen is still in checkout.
+    response = customer_client.get(reverse("core:checkout", args=[order.oid]))
+
+    assert response.status_code == 200
+
+
 # ---------- Order lines know their product (L-25, D-045) ----------
 
 

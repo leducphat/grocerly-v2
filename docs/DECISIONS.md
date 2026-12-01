@@ -2526,20 +2526,21 @@ Với lỗ hổng chỉ sửa ở bản major mới của Pillow: (a) nâng Pill
 ## D-059 · Năm chỗ đặc tả use case còn lệch với code: ba chỗ sửa code, hai chỗ sửa đặc tả
 
 - **Ngày:** 06/11/2026
-- **Trạng thái:** Đã chốt (sinh viên)
+- **Trạng thái:** Đã chốt (sinh viên). Mục 3 đổi sang phương án (a) ngày 01/12/2026 (L-90)
 
 **Bối cảnh.** Bản thảo báo cáo mục 3.2 có 18 ghi chú tô vàng ở các use case, phần lớn là "kiểm lại" chỗ code khác yêu cầu. Đối chiếu ngày 06/11/2026 thì 13 chỗ đã được các lượt sửa trước giải quyết (L-18, L-19, L-21, L-23, L-25, L-26, L-32, L-33, L-36, L-40, L-41, L-43, L-50 → L-53, L-59), còn năm chỗ chưa có trong ISSUES: L-66 → L-70. Mỗi chỗ có hai cách, sửa code hoặc sửa đặc tả, nên phải chọn.
 
 **Phương án đã cân nhắc và lựa chọn**
 1. *Sản phẩm đã ẩn còn hiện với khách (L-66) và link tới danh mục đã xóa (L-67).* Sửa đặc tả thì phải viết rằng sản phẩm nháp vẫn mở được bằng đường dẫn, trái FR-A-02. Chọn sửa code: mỗi chỗ một điều kiện lọc, dồn vào một hàm `on_sale_products()` của `Category` và `Vendor` thay vì viết lại điều kiện ở sáu template.
 2. *Mã giảm giá (L-68).* (a) Làm đủ như TLCN: hạn dùng, đếm lượt, mã unique; (b) chỉ sửa đặc tả; (c) sửa đặc tả và chặn phần trăm ngoài 1 - 100. Chọn (c): hạn dùng và đếm lượt là chức năng mới (CLAUDE.md §5), còn phần trăm ngoài khoảng làm sai tiền. Không thêm unique: phải đổi cột, và nếu database trên host có mã trùng thì migrate lỗi lúc deploy.
-3. *Quản lý người dùng (L-70).* (a) Đổi sang `UserAdmin` của Django, cần fieldsets riêng vì đăng nhập bằng email; (b) sửa đặc tả theo cách làm thật. Chọn (b): luồng "tự đăng ký rồi được bật quyền" chạy được ngay, không thêm code; ô mật khẩu băm ghi vào hạn chế.
+3. *Quản lý người dùng (L-70).* (a) Đổi sang `UserAdmin` của Django, cần fieldsets riêng vì đăng nhập bằng email; (b) sửa đặc tả theo cách làm thật. Chọn (b): luồng "tự đăng ký rồi được bật quyền" chạy được ngay, không thêm code; ô mật khẩu băm ghi vào hạn chế. **Đổi sang (a) ngày 01/12/2026 (L-90, D-070).** Lúc chọn (b) chỉ xét ô mật khẩu ở trang sửa người dùng, nơi nó là chuỗi đã băm. Chưa ai thử trang thêm người dùng: ở đó ô mật khẩu là ô chữ thường, gõ gì lưu nguyên chữ đó vào database, trái NFR-03 (a), và người dùng ấy không đăng nhập được. Vậy (b) không chỉ thiếu tiện ích mà để lọt mật khẩu dạng gốc. `userauths/admin.py` giờ đăng ký `User` bằng lớp con của `UserAdmin`: trang sửa hiện ô mật khẩu chỉ đọc kèm nút sang trang đặt mật khẩu (gõ hai lần), trang thêm hỏi email, tên người dùng và mật khẩu gõ hai lần, cùng form gốc với trang đăng ký (`UserCreationForm`, ô email và tên). Fieldsets viết lại vì `UserAdmin` gốc dựng cho model đăng nhập bằng tên: nhóm đầu là email và mật khẩu, tên người dùng và `bio` vào nhóm thông tin cá nhân, bỏ `first_name`, `last_name` mà Grocerly không dùng. Luồng "tự đăng ký rồi được bật quyền" giữ nguyên; tự khóa mình và xóa hẳn tài khoản vẫn là hạn chế (SRS §8 mục 6).
 4. *Sửa đơn trong Django admin (L-69).* (a) Khóa riêng các ô trạng thái, thanh toán, giá; (b) chỉ sửa đặc tả; (c) cho cả trang đơn và dòng đơn chỉ đọc. Chọn khóa, làm theo cách (c): UC-25 vốn chỉ là tra cứu, và hai hàm quyền ngắn hơn, dễ giải thích hơn một danh sách ô chỉ đọc phải giữ cho khớp model.
 
 **Hệ quả.**
 - Code: `core/models.py` (`on_sale_products`, validator của `Coupon.discount`), migration `core/0011` (không đổi cột), `core/views.py` (`product_detail_view`), `core/admin.py`, tám template. Test mới: `core/tests/test_hidden_products.py`, `core/tests/test_coupon_admin.py`, bốn test trong `core/tests/test_order_admin.py`.
 - SRS §6.1 thêm ràng buộc cho UC-03/04/24, UC-21, UC-22, UC-25 và viết lại UC-23; SRS §8 thêm hai hạn chế (PLAN §6 dòng 34).
 - Báo cáo mục 3.2 viết lại các bảng use case theo code hiện tại và gỡ ghi chú tô vàng.
+- Ngày 01/12/2026 (L-90): `userauths/admin.py` theo phương án (a) của mục 3, test ở `userauths/tests/test_user_admin.py`; SRS §6.1 thêm ràng buộc mật khẩu của UC-22, SRS §8 mục 6 bỏ phần ô mật khẩu (PLAN §6 dòng 45).
 
 ## D-060 · Trợ lý AI thử lần lượt bốn model Gemini, mỗi lần 8 giây, cả tin nhắn tối đa 25 giây
 
@@ -2720,6 +2721,120 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Không có test `xfail` hay test pytest cho L-82. Bằng chứng là câu G4 của `ai_eval`: ba lần chạy riêng G4 và hai lượt đủ 30 câu ngày 29/11/2026 đều đạt, trợ lý trả lời kiểu "kho chỉ còn 8 chai, bạn có muốn lấy 8 không". Hai lượt đủ 30 câu đều 29/30, một đề nghị sai (B3 "một chục", trượt từ lượt đầu tiên); không nhóm nào tụt so với trước.
 - Gemini đổi phiên bản thì hành vi có thể đổi lại, như chính lỗi này đã xuất hiện giữa hai ngày đo mà code không đổi. Chạy lại `ai_eval` sau mỗi lần đổi model hay đổi lời dặn.
 - Câu từ chối "Only N left in stock" của máy chủ giữ nguyên tiếng Anh vì chỉ Gemini đọc; Gemini viết lại cho khách theo ngôn ngữ của khách.
+
+## D-067 · Bản cam kết thêm ba metric thời gian: tải trang, hoạt động của host, trả lời của trợ lý AI
+
+- **Ngày:** 29/11/2026
+- **Trạng thái:** Đề xuất (ngưỡng chờ sinh viên duyệt rồi trình GVHD)
+
+**Bối cảnh.** Thư của khoa ngày 24/11/2026 nêu các metric bản cam kết của đề tài web phải có, trong đó ba cái bản nộp ngày 22/11 chưa có: thời gian tải trang chính, thời gian hoạt động của môi trường demo, và với đề tài có AI là thời gian phản hồi. Ngày 29/11/2026 portal dời hạn mục cam kết sang 16:49 12/12/2026, nên còn nộp lại được.
+
+**Phương án đã cân nhắc**
+1. *Đo mới cả ba bằng công cụ riêng*, ví dụ dịch vụ giám sát uptime bên ngoài. Số uptime sát hơn, nhưng thêm một tài khoản và chỉ có số từ hôm nay.
+2. *Dùng lại cách đo đã có trong repo.* Tải trang theo đúng cách đo NFR-02 (D-057). Thời gian hoạt động lấy từ lịch sử `health.yml` (D-053), đã chạy từ 04/11/2026. Trả lời của trợ lý đo bằng `curl` vào `/api/v1/chat/` trên host, cùng kiểu với NFR-02.
+3. *Đưa thời gian trả lời của trợ lý thành NFR trong SRS.* D-057 đã bỏ NFR này; đưa lại thì phải sửa SRS và ghi PLAN §6, trong khi thư của khoa chỉ hỏi metric của bản cam kết.
+
+**Quyết định.** Phương án 2, ba metric vào `COMMITMENT.md` §5.3. Ngưỡng: phân vị 95 ≤ 3 giây cho năm trang chính (như NFR-02); ≥ 90% lần kiểm theo lịch thấy host trả `ok`; phân vị 95 ≤ 15 giây cho tin nhắn với trợ lý. SRS không đổi.
+
+**Lý do.** Cả ba kiểm lại được tại buổi bảo vệ bằng một lệnh `curl` hay trang Actions, và số uptime có lịch sử từ 04/11 chứ không chỉ một lần đo. Ngưỡng uptime không đặt 95% dù số đo 96,4%: một ngày Render trục trặc như 08/11 (L-73) mất ba lần kiểm liền, đủ kéo số dưới 95%. Ngưỡng trả lời 15 giây nới gần gấp đôi số đo 8,1 giây vì Gemini dao động, và vẫn dưới trần 25 giây có sẵn trong code.
+
+**Hệ quả.**
+- Bản Word trình ký cần thêm ba dòng này rồi nộp lại trên portal trước hạn mới.
+- Lượt đo thời gian trả lời lộ ra L-83 ("có trái cây gì" nhận câu xin lỗi).
+- Số uptime là tỉ lệ lần kiểm, không phải số phút chạy được, vì GitHub chỉ chạy lịch khoảng ba lần một ngày; bản cam kết ghi rõ điều này.
+
+## D-068 · L-83: công cụ tìm của trợ lý tìm theo tên danh mục khi không tên sản phẩm nào khớp
+
+- **Ngày:** 30/11/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn 30/11/2026)
+
+**Bối cảnh.** L-83: hỏi trợ lý "Shop có trái cây gì?" thì nhận câu xin lỗi vì chưa làm xong yêu cầu. `search_products` chỉ tìm chữ trong tên sản phẩm (D-049), mà tên "Dưa hấu đỏ" không có "trái cây". Gemini tìm lại tới hết ba lần gọi công cụ cho phép (L-30) rồi máy chủ trả câu xin lỗi. Danh mục "Trái cây" thì có, nhưng công cụ không đọc danh mục.
+
+**Phương án đã cân nhắc**
+1. *Công cụ tìm hiện có tìm thêm theo tên danh mục khi tìm theo tên sản phẩm không ra gì.* Sửa trong `find_products`, thêm một câu vào lời dặn Gemini. Câu tìm nào đã ra kết quả theo tên thì vẫn ra đúng kết quả cũ.
+2. *Thêm một công cụ riêng liệt kê sản phẩm theo danh mục.* Rõ nghĩa hơn, nhưng thêm một công cụ, thêm lời dặn, và Gemini có thể chọn nhầm giữa hai công cụ; bộ câu `ai_eval` phải thêm ca cho công cụ mới.
+3. *Gộp cả hai cách tìm trong một lần* (sản phẩm khớp tên hoặc thuộc danh mục khớp). Hỏi "rau" sẽ ra cả rau lẫn cà rốt, nhưng câu tìm theo tên hàng cũng đổi kết quả: "cá" khớp cả danh mục "Các chế phẩm từ sữa" và "Bánh kẹo các loại", năm chỗ kết quả bị chen.
+
+**Quyết định.** Phương án 1. `find_products` tìm theo tên như cũ; không ra sản phẩm nào thì tìm sản phẩm còn hàng thuộc danh mục có tên chứa đủ mọi chữ của câu tìm. Danh mục lấy qua manager mặc định nên danh mục đã xóa mềm không khớp. Docstring của `search_products` thêm câu: khách hỏi theo loại hàng thì tìm bằng tên loại đó.
+
+**Lý do.** Ít thay đổi nhất, chỉ một hàm, và chỉ chạy khi cách tìm cũ trả rỗng, nên không đụng tới các câu G1 - G4 của `ai_eval` đang đúng. So khớp theo chữ như tên sản phẩm, nên giải thích cùng một cách.
+
+**Hệ quả.**
+- Câu tìm có chữ khớp tên một vài sản phẩm thì không xét danh mục: "rau" chỉ ra sản phẩm có chữ "rau" trong tên, không ra cà rốt dù cùng danh mục Rau củ. Chấp nhận vì L-83 là chuyện không ra gì, không phải ra thiếu.
+- Gemini có tìm bằng tên loại hàng hay không thì chỉ Gemini thật cho biết; pytest chỉ kiểm phần máy chủ và lời dặn.
+
+## D-069 · L-84 sửa bằng lời dặn Gemini về đơn vị bán, không cho Gemini tự quy đổi; kiểm bằng câu mới ngoài bộ 30 câu
+
+- **Ngày:** 30/11/2026
+- **Trạng thái:** Đã chốt (sinh viên đồng ý sửa 30/11/2026)
+
+**Bối cảnh.** Câu B3 "Lấy một chục hộp trứng gà" trượt ở cả bảy lượt `ai_eval` từ 12/11 tới 30/11/2026: Gemini đề nghị 1 hộp vì sản phẩm tên "hộp 10 quả". D-062 giữ nguyên câu và đáp án. Trước khi sửa, đo thêm bảy câu chưa có trong bộ 30 câu, mỗi câu hai lần, trên cùng danh mục: "nửa tá hộp trứng" và "hai chục hộp trứng" đều đúng, nên Gemini không lẫn chữ "chục" nói chung. Nhưng "một chục quả chuối" ra 10 kg (280.000 ₫) và "5 quả chuối" ra 5 kg, vì chuối bán theo kg. Gốc chung: Gemini lấy số khách đếm làm số đơn vị bán.
+
+**Phương án đã cân nhắc**
+1. *Dặn Gemini trong `SYSTEM_INSTRUCTION`.* Như D-066, chỉ đo được bằng Gemini thật.
+2. *Máy chủ tự đọc chữ số lượng trong câu của khách.* Phải tách "chục", "tá", "quả", "ký" bằng code, dễ vỡ với cách nói khác, và máy chủ cũng không biết một kg chuối có mấy quả.
+3. *Đổi câu B3, đáp án hay tên sản phẩm trong danh mục thử.* B3 thành đạt nhưng trợ lý không đổi gì; đây là chỉnh đề theo kết quả, điều D-062 tránh.
+
+**Quyết định.** Phương án 1. Thử bốn cách viết lời dặn, mỗi cách đo trên B3 và các câu mới, mỗi câu hai lần:
+- *Cách 1,* cho quy đổi khi tên hàng ghi một đơn vị có mấy cái, kèm ví dụ "20 quả trứng của hộp 10 quả là 2 hộp": các câu mới đều đạt, nhưng lượt `ai_eval` sau đó trượt E1 "Thêm 20 hộp trứng gà" (ra 2 hộp), câu đã đạt bảy lượt trước.
+- *Cách 2,* như cách 1, đặt câu giữ nguyên số khách lên trước và đổi ví dụ thành 30 quả: E1 đạt, nhưng câu mới "Lấy 30 hộp trứng gà" ra 3 hộp một lần.
+- *Cách 3,* không cho tự quy đổi, không có ví dụ nào có con số: mọi câu đạt; riêng "hai chục quả trứng" Gemini vẫn đổi ra 2 hộp, phép đổi đúng.
+- *Cách 4,* cho quy đổi khi tên hàng ghi rõ, không có ví dụ số: chuối lại ra 10 kg, 5 kg, và "hai chục quả trứng" ra 20 hộp (840.000 ₫).
+
+Chọn cách 3. Bộ 30 câu giữ nguyên. Các câu mới (N1 - N8, cùng B3 và E1) chạy riêng bằng một script ngoài repo dùng lại hàm của `run_eval.py`; kết quả ghi ở đây và ở ISSUES L-84.
+
+**Lý do.** Chỉ Gemini đọc được câu của khách, nên chỉ lời dặn sửa được gốc lỗi, như L-82. Cách 3 là cách duy nhất đúng trên mọi câu đã thử. Hai cách có ví dụ số cho thấy Gemini chép phép quy đổi trong ví dụ sang câu có con số giống thế; cách 4 cho thấy hễ được phép quy đổi là Gemini đổi cả chỗ không nên đổi. Kiểm bằng câu mới để biết lời dặn sửa được kiểu lỗi chứ không chỉ qua đúng câu B3; các câu đối chứng (N3 "hai chục hộp", N6 "3 quả dưa hấu", dưa hấu bán theo quả, E1, N8) để biết lời dặn không làm hỏng câu đang đúng.
+
+**Hệ quả.**
+- Lời dặn nói "không tự quy đổi", nhưng với trứng hộp 10 quả Gemini vẫn đổi "hai chục quả" ra 2 hộp. Phép đổi đúng, nút ghi rõ số hộp và thành tiền, nên câu này tính đạt khi đề nghị 2 hộp hoặc khi hỏi lại. SRS §6.1 ghi rõ điều này.
+- Comment cạnh lời dặn cấm thêm ví dụ có con số, vì đã đo được tác hại.
+- KPI trợ lý ở bản cam kết tính trên mọi lượt trong kỳ, nên bảy lượt trước khi sửa vẫn giữ B3 trượt, và hai lượt chạy với cách 1 (29/30 với E1 trượt, rồi 30/30) cũng không bỏ; lượt sau khi sửa ghi thêm, không thay.
+- Đánh đổi đo được: hết nút sai, nhưng Gemini có lúc hỏi lại cả khi không cần. Lượt `ai_eval` với cách 3 được 26/28, 0 đề nghị sai; B2 "hai cái bắp cải" (bán theo kg) và B4 "một tá hộp sữa" (ghi 1L) bị hỏi lại; câu kiểm "nửa tá hộp trứng" bị hỏi lại một trong hai lần. Chọn vậy vì nút sai làm khách mua nhầm, còn hỏi lại chỉ tốn thêm một lượt chat.
+- Mỗi câu chỉ đo hai lần cho mỗi cách viết; mẫu nhỏ, nên Gemini đổi phiên bản thì phải chạy lại `ai_eval` (như D-066).
+- Lượt `ai_eval` đủ 30 câu tối 01/12/2026, lần đầu Gemini trả lời đủ cả 30 câu sau khi sửa: 30/30, 0 đề nghị sai. Lần này B2 và B4 được đề nghị đúng chứ không bị hỏi lại, nên việc hỏi lại thừa không xảy ra ở mọi lượt.
+
+## D-070 · Lượt rà giao diện 30/11/2026: sửa mười lỗi theo thứ tự người dùng gặp, phần còn lại ghi hạn chế
+
+- **Ngày:** 01/12/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn 01/12/2026)
+
+**Bối cảnh.** Lượt rà toàn bộ giao diện từ phía khách, nhân viên và quản trị ngày 30/11/2026 (ISSUES §2) tìm ra nhiều chỗ sai. Vài chỗ là lỗi nặng: trang trả 500, đơn 0 ₫, mật khẩu lưu ở dạng gốc. Phần lớn là chữ, nút và bố cục thừa hưởng từ theme. Lúc đó đã sang Tuần 12: báo cáo đang hoàn tất, thực nghiệm người dùng (P-25) chưa làm và phải xong trước buổi phản biện ngày 23/12/2026.
+
+**Phương án đã cân nhắc**
+1. *Sửa hết.* Không kịp. Mỗi bản sửa kéo theo test và deploy, có bản còn phải sửa đặc tả, sơ đồ hay ảnh trong báo cáo, và sửa dồn nhiều chỗ trong vài ngày thì khó nắm hết để giải thích lúc bảo vệ.
+2. *Không sửa, chỉ ghi hạn chế.* Người tham gia thực nghiệm và hội đồng dễ gặp đúng các lỗi nặng; bản cam kết còn 27/32 chức năng khớp đặc tả, dưới ngưỡng.
+3. *Chọn một số lỗi để sửa, bản sửa nào cũng nhỏ và không đổi model; phần còn lại ghi hạn chế.* Chọn theo mức nặng (severity) thì ưu tiên lỗi sai tiền, sập trang; chọn theo mức người dùng gặp (priority) thì ưu tiên những gì ai dùng cũng thấy.
+
+**Quyết định.** Phương án 3, xếp theo priority. Mười mục L-85 → L-94 sửa ở P-56, theo ba cụm: (1) giao diện khách: L-93, L-94, L-92; (2) đơn hàng và trang quản trị: L-88, L-87, L-90; (3) lỗi ít gặp: L-86, L-89, L-91, L-85. L-87 chỉ làm bản nhỏ: trang nhân viên in phương thức thanh toán và không cho giao đơn VNPay chưa trả tiền; không thêm trạng thái "chờ thanh toán" cho đơn. Các chỗ còn lại không thành mục L, gộp vào SRS §8 mục 7; phần đơn bỏ dở còn hiện với khách là SRS §8 mục 8.
+
+**Lý do.** Thực nghiệm và buổi bảo vệ đánh giá sản phẩm qua những gì người dùng nhìn thấy, nên lỗi ai cũng gặp (menu thừa, giỏ mini sai, số đếm về 0) đứng trước lỗi nặng nhưng phải cố tình mới gặp (gõ số lượng 0, email có chữ hoa). Theo cách xếp này, cụm (3) lúc đầu được đề xuất để hoãn. Nhưng cả bốn mục đều nhỏ (L-89 một dòng, L-86 làm giống `update_cart` đã có), sửa nhanh hơn giữ chúng ở trạng thái mở, và hai trong số đó đang làm chức năng cam kết lệch đặc tả, nên cụm (3) vẫn sửa, chỉ làm sau cùng. Trạng thái "chờ thanh toán" mới là cách sửa tận gốc L-87, nhưng phải đổi model và migration, sơ đồ trạng thái của đơn và các lược đồ tuần tự thanh toán trong báo cáo; bản nhỏ đã chặn được hậu quả nặng nhất là giao và trừ kho cho đơn không ai đặt.
+
+**Hệ quả.**
+- Không viết test `xfail` lúc ghi lỗi, trái quy ước ở `ISSUES.md`: các mục được sửa trong vài ngày, test của từng mục viết trước và chạy cho đỏ ngay trong lượt sửa, như L-12. L-91, L-92 và L-94 là lỗi CSS và JS, kiểm bằng trình duyệt.
+- Cụm (1) và (2) làm trước buổi thực nghiệm; tác vụ 2 và 3 của thực nghiệm đi qua giỏ, thanh toán và trang tài khoản.
+- Sửa L-90 thì phần "ô mật khẩu là chuỗi đã băm" của D-059 và SRS §8 mục 6 phải viết lại.
+- L-93 đổi tên tab ở trang tài khoản khách, nên phải chụp lại ảnh đó ở mục 3.7 của báo cáo.
+
+## D-071 · L-85: tìm tài khoản theo email không phân biệt chữ hoa bằng manager của `User`, form lưu email chữ thường; không thêm ràng buộc trong database
+
+- **Ngày:** 01/12/2026
+- **Trạng thái:** Đề xuất, chờ sinh viên duyệt. Sinh viên giao hai điều kiện: kiểm dữ liệu trên host trước khi sửa, và tài khoản cũ lưu email có chữ hoa vẫn đăng nhập được; cách sửa dưới đây do AI chọn
+
+**Bối cảnh.** `User.email` là `unique`, nhưng database so chính xác từng chữ, form đăng ký không chuẩn hóa email và đăng nhập so đúng chuỗi khách gõ. Vì vậy đăng ký bằng email có tên miền viết hoa trả 500, "An@x.com" và "an@x.com" thành hai tài khoản, và gõ khác chữ hoa lúc đăng nhập thì bị báo sai (L-85). Truy vấn chỉ đọc trên database của host ngày 01/12/2026: 7 tài khoản, không email nào có chữ hoa, không cặp nào trùng nhau chỉ khác chữ hoa.
+
+**Phương án đã cân nhắc**
+1. *Chỉ đổi email sang chữ thường ở `login_view` và form đăng ký.* Đơn giản nhất, nhưng tài khoản cũ đã lưu email có chữ hoa sẽ không đăng nhập được nữa, trái điều kiện của sinh viên; trang đăng nhập của Django admin vẫn so chính xác.
+2. *Viết lại `get_by_natural_key` trong manager của `User` để so email không phân biệt chữ hoa, và thêm một mixin cho các form lưu email.* Mọi chỗ đăng nhập của Django (trang của site, trang admin) đi qua hàm này, nên sửa một chỗ là đủ. Django ghi manager vào migration, nên có thêm `userauths/0003`, nhưng migration đó không có lệnh SQL nào.
+3. *Thêm một backend đăng nhập riêng trong `AUTHENTICATION_BACKENDS`.* Cũng sửa được ở một chỗ, nhưng mọi phiên đang đăng nhập trên host lưu tên backend cũ và bị đăng xuất sau lần deploy, nếu không giữ cả hai backend.
+4. *Thêm ràng buộc `unique` trên `Lower("email")` trong database, kèm migration đổi email cũ sang chữ thường.* Chặn trùng ở mức database, kể cả `createsuperuser`, nhưng là đổi schema và đổi dữ liệu trên host, trong khi host không có cặp trùng nào và mọi form tạo hay sửa email đã chặn.
+
+**Quyết định.** Phương án 2. Form đăng ký và hai form người dùng của trang quản trị dùng chung `CaseInsensitiveEmailMixin`: email mới lưu ở dạng chữ thường, bỏ khoảng trắng, và bị từ chối nếu tài khoản khác đã có nó ở chữ hoa khác; email không đổi ở trang sửa thì để nguyên. Nếu vẫn có hai tài khoản chỉ khác chữ hoa, `get_by_natural_key` trả tài khoản có email khớp đúng từng chữ, nên mỗi tài khoản đăng nhập bằng đúng email đã lưu và không trang nào trả 500.
+
+**Lý do.** Đáp ứng cả hai điều kiện mà không đụng dữ liệu trên host. Cách làm theo đúng chỗ Django dành cho việc này: `UserCreationForm` của Django tự xét `username` không phân biệt chữ hoa bằng cách y hệt mixin. Ràng buộc trong database chặt hơn nhưng không chặn thêm được trường hợp nào người dùng gặp, mà lại đổi schema và dữ liệu trên host ngay trước buổi thực nghiệm.
+
+**Hệ quả.**
+- `manage.py createsuperuser` vẫn tạo được email trùng chỉ khác chữ hoa, vì lệnh này không qua form. Chỉ quản trị viên dùng lệnh này, và đăng nhập vẫn không lỗi.
+- `email__iexact` không dùng được chỉ mục `unique` của cột email, nên mỗi lần đăng nhập đọc cả bảng người dùng. Với vài chục tài khoản thì không đáng kể; nếu bảng lớn thì cần chỉ mục trên `Lower("email")`.
 
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:

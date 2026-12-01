@@ -65,7 +65,13 @@
   sản phẩm phải tự lọc: wishlist đi qua `wishlist_of()`. Xóa nhà cung cấp thì sản
   phẩm của họ bị xóa mềm theo, kể cả hai lệnh xóa hàng loạt trong Django admin:
   `SoftDeleteAdminMixin` gọi `soft_delete()` từng dòng thay cho một câu `UPDATE`
-  (L-36).
+  (L-36). Trang sửa của Django admin chỉ hiện hai cờ ở dạng chỉ đọc, nên bật và tắt
+  chúng chỉ đi qua hai action của trang danh sách (L-89).
+- **Email của tài khoản:** cột `userauths_user.email` là `unique` nhưng database so
+  chính xác từng chữ. Ứng dụng coi email không phân biệt chữ hoa: các form tạo hay sửa
+  tài khoản lưu email chữ thường và chặn email trùng chỉ khác chữ hoa
+  (`CaseInsensitiveEmailMixin`), còn `User.objects.get_by_natural_key`, hàm mà Django
+  dùng để tìm tài khoản khi đăng nhập, so bằng `email__iexact` (L-85, D-071).
 - **Trạng thái sản phẩm:** `draft | disabled | in_review | rejected | published`.
 - **Dữ liệu từ form:** mọi form ghi vào database đi qua một Django Form, kể cả form gửi
   bằng AJAX; độ dài mỗi ô lấy từ `max_length` của cột, vì SQLite trong test không kiểm
@@ -82,8 +88,13 @@
 đơn chỉ đi tới từng bước, hoặc bị hủy khi chưa giao xong. Tồn kho bị trừ đúng một
 lần, lúc đơn vào `shipped`. `paid_status` là một cột riêng chứ không phải trạng
 thái: đơn COD thành đã thanh toán khi giao xong, đơn online chỉ thành đã thanh toán
-ở `vnpay_return` hay `vnpay_ipn`. Riêng Django admin sửa thẳng được cột trạng thái,
-bỏ qua `NEXT_STATUS`.
+ở `vnpay_return` hay `vnpay_ipn`. `payment_method` mặc định `online` lúc tạo đơn,
+trước khi khách chọn cách trả tiền; `place_cod_order` mới ghi `cod`. Vì vậy đơn
+`online` chưa thanh toán là đơn khách chưa đặt xong: `change_order_status` không cho
+nó vào `shipped` (L-87), còn đơn đã `cod` thì `checkout` và `vnpay_payment` chuyển
+khách tới trang đặt hàng thành công, không áp mã hay đổi sang VNPay nữa, và
+`_get_pending_order_from_session` không coi nó là đơn đang thanh toán (L-88). Trang
+đơn trong Django admin chỉ đọc (L-69), nên không có lối nào khác đổi trạng thái.
 
 ---
 
@@ -127,7 +138,7 @@ Trợ lý được cấp **4 công cụ (function calling)**:
 
 | Công cụ | Nhiệm vụ |
 |---|---|
-| `search_products(query)` | Tìm sản phẩm còn hàng khớp từ khóa, trả tối đa 5 kết quả |
+| `search_products(query)` | Tìm sản phẩm còn hàng có tên chứa đủ mọi chữ của từ khóa; không ra gì thì tìm theo tên danh mục (L-83, D-068). Trả tối đa 5 kết quả |
 | `get_bestsellers()` | Trả sản phẩm nổi bật khi khách hỏi "nên mua gì" |
 | `request_add_to_cart(product_url_id, qty)` | Kích hoạt luồng thêm vào giỏ |
 | `request_checkout()` | Kích hoạt luồng dẫn tới trang thanh toán |

@@ -2,16 +2,18 @@
 
 > **⚠️ BẢN NHÁP — chưa ký.** Soạn ngày 10/09/2026 để trao đổi với GVHD. Phần
 > chức năng (§2) đã đối chiếu với mã nguồn; phần metric và KPI (§5) có mục chất
-> lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026) và
-> các metric còn lại (§5.3, 16/11/2026). Bản trình ký là file Word soạn từ file này,
-> viết lại cho GVHD đọc, không dùng mã tra cứu của repo.
+> lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026; số đo
+> trợ lý AI cập nhật 01/12/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
+> metric thời gian ngày 29/11/2026, D-067). Bản trình
+> ký là file Word soạn từ file này, viết lại cho GVHD đọc, không dùng mã tra cứu của
+> repo.
 
 | | |
 |---|---|
 | Đề tài | Xây dựng website bán thực phẩm tích hợp trợ lý AI tự động đặt hàng |
 | Sinh viên | Lê Đức Phát — 21139083 |
 | GVHD | Hoàng Văn Dũng |
-| Hạn chốt | **22/11/2026** — hết Tuần 10 (rubric Mục 2 Bước 3: từ Tuần 7 đến Tuần 10; gate G1). Mục nộp trên portal hạn 16:49 Thứ Hai 23/11/2026, cần GVHD xác nhận |
+| Hạn chốt | **22/11/2026** — hết Tuần 10 (rubric Mục 2 Bước 3: từ Tuần 7 đến Tuần 10; gate G1). Mục nộp trên portal hạn 16:49 Thứ Hai 23/11/2026, cần GVHD xác nhận; đã nộp 22/11, ngày 29/11/2026 portal dời hạn sang 16:49 12/12/2026 |
 | Theo dõi | [`PLAN.md`](PLAN.md) P-03 |
 
 **Vì sao văn bản này quan trọng.** Rubric TC2.2 chấm theo *"tỉ lệ chức năng đã cam
@@ -120,7 +122,7 @@ làm CN-10, CN-11, CN-15, CN-21, CN-23 thành `Lệch` (L-45, L-49, L-50, L-51, 
 local cùng ngày, cả năm về `Có`, chưa thử trên host. Lỗi còn mở không làm chức năng nào lệch
 đặc tả: L-24 chưa xảy ra khi host chạy một worker; L-47, L-55 → L-58 là chữ lẫn ngôn ngữ và
 nội dung mẫu của theme (P-46). CN-19 và CN-28 về `Có` sau khi sửa L-41 và L-40 (P-43); CN-03
-về `Có` sau khi sửa L-43 (P-44). Ngày 13/11/2026 CN-08 thành `Lệch (L-72)`: giỏ hàng vẫn nhận và giữ sản phẩm đã gỡ bán, thấy khi vẽ lược đồ tuần tự; còn 31/32 `Có`. Ngày 15/11/2026 CN-19 thành `Lệch (L-74)`: trợ lý vẫn mời thanh toán khi giỏ chỉ còn hàng vừa hết, cũng thấy khi vẽ lược đồ tuần tự; còn 30/32 `Có`. Cùng ngày, vẽ lược đồ phần nhân viên làm CN-21 thành `Lệch (L-75)` (ô tồn kho trên dòng nhận số âm) và CN-20 thành `Lệch (L-76)` (doanh thu theo tháng không xét năm); còn 28/32 `Có`. Ngày 17/11/2026 sửa cả bốn lỗi, deploy qua PR #29 cùng ngày, bốn chức năng về `Có`, lại 32/32 `Có`. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy bốn lỗi mới: CN-06 thành `Lệch (L-77)` (trang tìm kiếm trả 500 khi URL thiếu `q`), CN-13 thành `Lệch (L-78)` (xóa khỏi danh sách yêu thích mà trang không vẽ lại), CN-25 thành `Lệch (L-80)` (bật quyền nhân viên bắt gõ `bio`); còn 29/32 `Có`. L-79 (cập nhật giỏ nhận số lượng 0) không làm CN-08 lệch, vì đặc tả không có điều nào về số lượng tối thiểu và ô trên trang đã chặn. Ngày 19/11/2026 sửa cả bốn lỗi (P-51), SRS §6.1 thêm ràng buộc số lượng tối thiểu của dòng giỏ; CN-06, CN-13, CN-25 về `Có`, lại 32/32 `Có`.
+về `Có` sau khi sửa L-43 (P-44). Ngày 13/11/2026 CN-08 thành `Lệch (L-72)`: giỏ hàng vẫn nhận và giữ sản phẩm đã gỡ bán, thấy khi vẽ lược đồ tuần tự; còn 31/32 `Có`. Ngày 15/11/2026 CN-19 thành `Lệch (L-74)`: trợ lý vẫn mời thanh toán khi giỏ chỉ còn hàng vừa hết, cũng thấy khi vẽ lược đồ tuần tự; còn 30/32 `Có`. Cùng ngày, vẽ lược đồ phần nhân viên làm CN-21 thành `Lệch (L-75)` (ô tồn kho trên dòng nhận số âm) và CN-20 thành `Lệch (L-76)` (doanh thu theo tháng không xét năm); còn 28/32 `Có`. Ngày 17/11/2026 sửa cả bốn lỗi, deploy qua PR #29 cùng ngày, bốn chức năng về `Có`, lại 32/32 `Có`. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy bốn lỗi mới: CN-06 thành `Lệch (L-77)` (trang tìm kiếm trả 500 khi URL thiếu `q`), CN-13 thành `Lệch (L-78)` (xóa khỏi danh sách yêu thích mà trang không vẽ lại), CN-25 thành `Lệch (L-80)` (bật quyền nhân viên bắt gõ `bio`); còn 29/32 `Có`. L-79 (cập nhật giỏ nhận số lượng 0) không làm CN-08 lệch, vì đặc tả không có điều nào về số lượng tối thiểu và ô trên trang đã chặn. Ngày 19/11/2026 sửa cả bốn lỗi (P-51), SRS §6.1 thêm ràng buộc số lượng tối thiểu của dòng giỏ; CN-06, CN-13, CN-25 về `Có`, lại 32/32 `Có`. Ngày 01/12/2026, lượt rà giao diện ngày 30/11/2026 làm năm chức năng thành `Lệch`: CN-01 (L-85, đăng ký bằng email có tên miền viết hoa trả 500), CN-04 (L-92, số sản phẩm cạnh danh mục về 0 khi cuộn trang), CN-08 (L-86, thêm vào giỏ nhận số lượng 0), CN-25 (L-90, mật khẩu tạo trong trang quản trị lưu ở dạng gốc, trái NFR-03), CN-29 (L-89, khôi phục nhà cung cấp không đưa hàng về sau khi sửa form); còn 27/32 `Có`. L-87, L-88, L-91, L-93 và L-94 không trái tiêu chí nào của SRS nên không đổi cột này. Cùng ngày sửa L-92 ở local (P-56 cụm 1, chưa deploy), CN-04 về `Có`; còn 28/32 `Có`. Cũng ngày đó sửa cụm 2 ở local (L-87, L-88, L-90; chưa deploy): L-90 xong nên CN-25 về `Có`, còn 29/32 `Có`; L-87 và L-88 vốn không làm chức năng nào lệch. Cùng ngày sửa cụm 3 ở local (L-86, L-89, L-91, L-85; chưa deploy): CN-01, CN-08, CN-29 về `Có`, lại 32/32 `Có`; L-91 vốn không làm chức năng nào lệch.
 CN-14 trước đây có thêm "đặt địa chỉ mặc định"; chức năng đó không có giao diện
 nên đã bỏ khỏi cam kết (L-33, D-047). Các chức
 năng CN-03, 07, 23, 29, 30, 32 có trong mã nguồn nhưng đặc tả TLCN chưa có use case;
@@ -196,9 +198,9 @@ mã nguồn. KPI đầu đã có số đo; hai KPI sau đo trong buổi thực n
 (P-25, dự kiến Tuần 11), nên hiện chỉ có ngưỡng. Ngưỡng ở đây là đề xuất, chốt khi
 trình GVHD.
 
-| KPI | Cách đo | Ngưỡng | Số đo 12/11/2026 |
+| KPI | Cách đo | Ngưỡng | Số đo |
 |---|---|---|---|
-| Trợ lý AI đề nghị đúng sản phẩm và số lượng | 30 câu mẫu trên một danh mục 14 sản phẩm cố định, Gemini thật, `python ai_eval/run_eval.py` (D-062); tính trên mọi lượt chạy trong kỳ | ≥ 85% câu đúng, và ≤ 2/30 câu có đề nghị sai | 28/30 (93,3%) ở cả hai lượt, 1/30 đề nghị sai |
+| Trợ lý AI đề nghị đúng sản phẩm và số lượng | 30 câu mẫu trên một danh mục 14 sản phẩm cố định, Gemini thật, `python ai_eval/run_eval.py` (D-062); tính trên mọi lượt chạy trong kỳ | ≥ 85% câu đúng, và ≤ 2/30 câu có đề nghị sai | 12/11/2026: 28/30 (93,3%) ở cả hai lượt, 1/30 đề nghị sai. 28/11/2026: 28/30 ở cả hai lượt, 2/30 đề nghị sai (L-82). 29/11/2026, sau khi sửa L-82: 29/30 (96,7%) ở cả hai lượt, 1/30 đề nghị sai. 30/11/2026, sau khi sửa L-83: 29/30, 1/30 đề nghị sai. Cùng ngày, khi sửa L-84: 29/30 (1/30 đề nghị sai) và 30/30 với lời dặn đầu tiên, 26/28 (92,9%) với lời dặn giữ lại, 0 đề nghị sai. 01/12/2026: 30/30 (100%), 0 đề nghị sai |
 | Người thử tự đặt xong đơn | Mỗi người thử làm một tác vụ mua hàng có trợ lý AI, không được ai chỉ; đơn tạo ra trong database là xong | ≥ 60% số người thử | Chưa đo |
 | Thời gian từ lúc tìm sản phẩm tới lúc đặt hàng | Bấm giờ trong cùng tác vụ trên, từ khi mở trang tới khi thấy trang đặt hàng thành công; lấy trung vị | ≤ 5 phút | Chưa đo |
 
@@ -208,6 +210,20 @@ lại bằng lời thì khách không thấy gì sai. Ngưỡng 85% thấp hơn 
 mỗi lần một khác, và số đo đi qua cả việc chuyển sang model dự phòng khi model đầu
 quá tải (D-060), y như trên host. Ngoài bộ cố định, 12 câu hợp với danh mục thật của
 host cũng được thử ngày 12/11/2026, chỉ chat, không bấm xác nhận: 12/12.
+
+Mười một lượt tới ngày 01/12/2026 đều đạt cả hai ngưỡng. Hai lượt ngày 28/11 chạm đúng
+trần 2/30 đề nghị sai: ngoài câu "một chục" trượt từ lượt đầu, Gemini tự hạ 10 chai
+xuống 8 chai (số còn trong kho) mà không báo khách (L-82), dù code không đổi từ ngày
+12/11. Lỗi được sửa bằng lời dặn Gemini (D-066), và hai lượt ngày 29/11 trở lại một
+đề nghị sai. Câu "một chục" được sửa ngày 30/11 cũng bằng lời dặn Gemini (L-84,
+D-069). Lời dặn đầu tiên có một ví dụ con số, và Gemini chép phép đổi đó sang câu
+"20 hộp trứng", thành một đề nghị sai mới; lời dặn giữ lại không có ví dụ nào, và
+hai lượt chạy với nó không còn đề nghị sai. Lượt 26/28 có hai câu Gemini không trả
+lời nên mẫu số là 28. Hai lượt tối 30/11 Gemini quá tải không tính: một lượt chỉ
+trả lời 14/30 câu (13 câu đúng, không đề nghị sai), một lượt không trả lời câu nào.
+File kết quả của hai lượt ngày 28/11 và của lượt không trả lời câu nào không đưa vào
+repo; số đo hai lượt 28/11 ghi ở L-82 trong `ISSUES.md`. Các lượt còn lại có file
+trong `grocerly/ai_eval/results/`.
 
 KPI thứ hai lấy ngưỡng theo Mức 3 của TC2.7 (tác vụ thành công ≥ 60%), vì buổi thực
 nghiệm có khoảng 3-5 người, mỗi người lệch một là 20-33%. Ngưỡng 5 phút của KPI thứ
@@ -233,9 +249,12 @@ GitHub cùng ngày.
 | TC2.1 | Use case có acceptance criteria | `SRS.md` §6.2, §6.3 | ≥ 80% | 32/32 (100%), 91 tiêu chí |
 | TC2.1 | Loại sơ đồ thiết kế, khớp mã nguồn | Báo cáo KLTN chương 3; hội đồng đối chiếu 5 điểm | ≥ 3 loại, khớp ≥ 80% | 4 loại: lớp, tuần tự (cho cả 32 use case), kiến trúc tổng thể, triển khai. Use case và trạng thái đơn hàng có vẽ nhưng không tính |
 | TC2.1 | Yêu cầu phi chức năng có ràng buộc định lượng | `SRS.md` §5 | ≥ 3 | 3, cả ba đạt khi đo trên host ngày 05/11/2026 |
-| TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp |
+| TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp. Ngày 30/11/2026 lượt rà giao diện thấy năm chỗ lệch mới (L-85, L-86, L-89, L-90, L-92): 27/32 khớp, dưới ngưỡng, sửa ở P-56. Ngày 01/12/2026 sửa L-92 ở local (cụm 1 của P-56, chưa deploy): 28/32 khớp, vừa chạm ngưỡng. Cùng ngày sửa L-90 ở local (cụm 2): 29/32 khớp. Cùng ngày sửa L-85, L-86, L-89 ở local (cụm 3): 32/32 khớp; cả ba cụm chưa lên host |
 | TC2.2 | Lỗi chặn khi demo | Ghi nhận của hội đồng | ≤ 1 | Chưa demo |
 | TC2.2 | Môi trường sản phẩm | URL công khai | Staging công khai | `grocerly-v2.onrender.com`, chạy từ 15/10/2026 |
+| TC2.2 | Thời gian tải trang chính | Như NFR-02 (`SRS.md` §5): năm trang chính, mỗi trang 20 request `curl` nối tiếp khi host đang thức, thời gian tới khi nhận xong mã HTML, lấy phân vị 95 | ≤ 3 giây ở cả năm trang | 29/11/2026: đạt cả năm. Chậm nhất là trang chủ, 1,02 giây; nhanh nhất là trang danh mục, 0,38 giây. 100 request, không lỗi |
+| TC2.2 | Thời gian hoạt động của môi trường demo | Tỉ lệ lần chạy theo lịch của `health.yml` thấy host trả `ok` trong 10 phút, kể cả lúc phải đánh thức | ≥ 90% | 29/11/2026: 80/83 (96,4%) từ 04/11/2026. Ba lần đỏ đều ngày 08/11, Render không trả lời gần một ngày (L-73) |
+| TC2.2 | Thời gian trả lời của trợ lý AI | 20 tin nhắn gửi vào `/api/v1/chat/` trên host, nối tiếp, mỗi tin một cuộc chat mới; tính từ lúc gửi tới khi nhận xong câu trả lời, lấy phân vị 95 | ≤ 15 giây | 29/11/2026: đạt, 8,1 giây. Trung vị 1,7 giây, lâu nhất 10,4 giây; 20/20 trả về 200 |
 | TC2.3 | AI Usage Log | `AI_USAGE_LOG.md` | Đủ các mục, đối chiếu được với commit | Có từ phiên đầu tiên (10/09/2026), mỗi dòng ghi commit chứa nó |
 | TC2.3 | Lỗi của AI tự phát hiện và sửa | `AI_USAGE_LOG.md` §2 | ≥ 3, có phân tích nguyên nhân | 89 |
 | TC2.4 | Tuần có commit | Lịch sử Git | ≥ 75% (≥ 12/15 tuần) | 9/9 tuần đã qua (Tuần 1 → Tuần 9), cộng tuần chuẩn bị |
@@ -264,6 +283,25 @@ Trong bảng có hai ngưỡng cao hơn Mức 4, cả hai để khớp NFR đã 
 secret lộ giữ 0 như NFR-03, độ phủ giữ 70% như NFR-04 thay vì 50%. Ba tiêu chí
 TC3, TC4, TC5 chấm ở buổi bảo vệ theo ngưỡng chung của rubric, không điều chỉnh ở
 đây.
+
+**Ba metric thêm ngày 29/11/2026** (D-067): thời gian tải trang chính, thời gian
+hoạt động của môi trường demo và thời gian trả lời của trợ lý AI. Thư của khoa ngày
+24/11/2026 nêu tên cả ba cho đề tài web có AI. Cả ba đo trên host thật, từ máy làm
+việc ở TP.HCM, không tính lần đầu đánh thức host: gói miễn phí của Render cho host
+ngủ sau khoảng 15 phút không có ai vào, lần gọi đầu sau đó mất khoảng một phút (56
+giây ngày 29/11/2026), như đã ghi ở SRS §5.
+
+Thời gian hoạt động đo bằng chính workflow kiểm health có từ 04/11/2026, nên số đo
+tích lũy tới ngày bảo vệ chứ không phải đo một lần. GitHub không chạy lịch đúng mỗi
+giờ mà chỉ khoảng ba lần một ngày (L-73), nên đây là tỉ lệ lần kiểm đạt chứ không
+phải số phút host chạy được. Ngưỡng 90% thấp hơn số đo vì một ngày Render trục trặc
+như ngày 08/11 làm mất ba lần kiểm liền.
+
+Thời gian trả lời của trợ lý có trần sẵn trong code: một tin nhắn chờ Gemini tối đa
+25 giây, quá thì khách nhận câu xin lỗi chứ không chờ tiếp. Ngưỡng 15 giây nới gần
+gấp đôi số đo, vì thời gian của Gemini dao động theo giờ và theo model dự phòng được
+dùng (D-060). Hai tin nhắn trong lượt đo nhận câu xin lỗi chứ không có câu trả lời
+đúng (L-83); thời gian của chúng vẫn tính, vì khách cũng phải chờ ngần ấy.
 
 **Pull Request có review, cho đồ án một người** (D-016, giữ cách hiểu của D-012).
 Mọi thay đổi vào `main` đi qua PR từ `develop`. Một PR tính là có review khi có đủ

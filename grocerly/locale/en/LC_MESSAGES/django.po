@@ -846,6 +846,9 @@ msgstr ""
 msgid "Out of Stock"
 msgstr ""
 
+msgid "Overview"
+msgstr ""
+
 msgid "Pages"
 msgstr ""
 
@@ -886,6 +889,9 @@ msgid "Payment Completed"
 msgstr ""
 
 msgid "Payment Failed"
+msgstr ""
+
+msgid "Payment method"
 msgstr ""
 
 msgid "Payment Result"
@@ -1182,6 +1188,9 @@ msgstr ""
 msgid "Stay home & get your daily"
 msgstr ""
 
+msgid "Stock"
+msgstr ""
+
 msgid "Stock quantity"
 msgstr ""
 
@@ -1289,6 +1298,9 @@ msgid ""
 " cookies."
 msgstr ""
 
+msgid "The quantity must be a whole number from 1 up."
+msgstr ""
+
 msgid "There is <span class=\"text-brand\">%(counter)s</span> product in your cart"
 msgid_plural ""
 "There are <span class=\"text-brand\">%(counter)s</span> products in your cart"
@@ -1316,7 +1328,13 @@ msgstr ""
 msgid "This order has already been paid."
 msgstr ""
 
+msgid "This order has already been placed."
+msgstr ""
+
 msgid "This order has been cancelled."
+msgstr ""
+
+msgid "This order has not been paid through VNPay yet, so it cannot be shipped."
 msgstr ""
 
 msgid "This order has not been paid yet. Please complete the payment."

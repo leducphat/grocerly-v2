@@ -17,7 +17,7 @@ from django.utils import translation
 from google.api_core.exceptions import DeadlineExceeded, ServiceUnavailable
 from google.generativeai import protos
 
-from core.models import Product
+from core.models import Category, Product
 from store_api import views
 
 pytestmark = pytest.mark.django_db
@@ -123,6 +123,65 @@ def test_search_tool_does_not_return_deleted_product(product):
     product.delete()  # L-28
 
     assert views.search_products("cà rốt") == [{"message": "No matching products found."}]
+
+
+# ---------- search by category name (L-83, AC-16.3) ----------
+
+
+@pytest.fixture
+def watermelon(db):
+    """The only fruit on the host when L-83 was found: its title has no "trái cây"."""
+    fruit = Category.objects.create(title="Trái cây")
+    return Product.objects.create(
+        title="Dưa hấu đỏ", category=fruit, price=Decimal("45000.00"), stock_count=15,
+        product_status="published",
+    )
+
+
+def test_search_tool_finds_products_of_a_category_when_no_title_matches(watermelon):
+    # "Shop có trái cây gì?": no title holds "trái cây", the category name does.
+    results = views.search_products("trái cây")
+
+    assert [r["title"] for r in results] == ["Dưa hấu đỏ"]
+
+
+def test_search_tool_by_category_leaves_out_products_not_in_stock(watermelon):
+    watermelon.stock_count = 0
+    watermelon.save()
+
+    assert views.search_products("trái cây") == [{"message": "No matching products found."}]
+
+
+def test_search_tool_does_not_match_a_deleted_category(watermelon):
+    watermelon.category.delete()  # soft delete: the shop no longer shows this category
+
+    assert views.search_products("trái cây") == [{"message": "No matching products found."}]
+
+
+def test_search_tool_prefers_title_matches_over_category_matches(product):
+    # "rau" is in the title of one product and in the category of both. A title
+    # that matches keeps the answer as it was before L-83; the category is only a fallback.
+    spinach = Product.objects.create(
+        title="Rau mồng tơi 400gr", category=product.category, price=Decimal("15000.00"),
+        stock_count=10, product_status="published",
+    )
+
+    results = views.search_products("rau")
+
+    assert [r["title"] for r in results] == [spinach.title]
+
+
+def test_search_tool_tells_gemini_it_can_search_a_category_name():
+    # Gemini reads the docstring as the tool description; only the real Gemini
+    # shows whether it follows it (ai_eval).
+    assert "category" in views.search_products.__doc__
+
+
+def test_system_instruction_tells_gemini_the_quantity_counts_units_sold():
+    # L-84, D-069: "một chục hộp trứng" became 1 box of 10 eggs, "5 quả chuối"
+    # became 5 kg. Only the real Gemini shows whether it follows this: case B3
+    # of ai_eval and the extra sentences of D-069.
+    assert "units the product is sold in" in views.SYSTEM_INSTRUCTION
 
 
 def test_bestsellers_tool_does_not_return_deleted_product(product):

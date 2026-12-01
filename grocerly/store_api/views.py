@@ -67,20 +67,35 @@ def search_products(query: str) -> list[dict]:
     A product is found only if its title holds every word of the query, so use
     just the main words of the product name and leave out general words such as
     "thịt", "rau" or "trái" (e.g. "beef" -> "bò", not "thịt bò").
+    If the user asks what kind of products the store has (e.g. "Shop có trái cây
+    gì?"), search the name of that kind ("trái cây"): when no title matches, the
+    products of a category whose name holds every word of the query are returned.
     Returns a list of matching products.
     """
     # Gemini reads this docstring as the tool description. The search below
-    # only matches words in the title, so an English query found nothing (L-31),
+    # matches words in the title, so an English query found nothing (L-31),
     # and neither did a query with one word too many (L-42, D-049).
     return search_results(find_products(query))
 
 
 def find_products(query):
-    """Buyable products whose title holds every word of `query`, at most 5."""
-    products = buyable_products()
-    for word in query.split():
-        products = products.filter(title__icontains=word)
-    return list(products[:5])
+    """Buyable products whose title holds every word of `query`, at most 5.
+
+    If no title matches, the products of a category whose name holds every
+    word: "trái cây" is in no title, but it is a category (L-83, D-068).
+    """
+    words = query.split()
+    by_title = buyable_products()
+    for word in words:
+        by_title = by_title.filter(title__icontains=word)
+    if by_title.exists():
+        return list(by_title[:5])
+
+    # Category.objects leaves out soft-deleted categories.
+    categories = Category.objects.all()
+    for word in words:
+        categories = categories.filter(title__icontains=word)
+    return list(buyable_products().filter(category__in=categories)[:5])
 
 
 def search_results(products):
@@ -256,6 +271,18 @@ SYSTEM_INSTRUCTION = (
     "Pass the exact quantity the user asked for, even if it is more than the stock you saw; "
     "never lower it yourself. If the tool says there is not enough stock, tell the user "
     "how many are left and ask whether they want that many instead. "
+    # L-84, D-069: "một chục hộp trứng" became 1 box because the title says
+    # "hộp 10 quả", and "5 quả chuối" became 5 kg of bananas sold by the kg.
+    # Four wordings were measured (D-069). Letting the model convert units, with
+    # or without an example, made it turn "20 hộp" into 2 boxes or "5 quả chuối"
+    # into 5 kg now and then. This one, no converting and no example with numbers
+    # for the model to copy, was the only one right on every sentence tried.
+    "The quantity is a number of units the product is sold in (the box, bottle, bag or kg "
+    "in its title). When the user counts in that unit, or names no unit, pass their number "
+    "as it is, even if the title says how many pieces one unit holds. 'Một chục' is 10 and "
+    "'một tá' is 12 of the unit the user names. If the user counts in another unit than the "
+    "product is sold in (pieces of a product sold by the box or by the kg), never convert it "
+    "yourself: tell them the unit it is sold in and ask how many units they want. "
     "If they ask to checkout, use the request_checkout tool."
 )
 
