@@ -22,6 +22,7 @@
                             <th scope="col">{% trans "Email" %}</th>
                             <th scope="col">{% trans "Total" %}</th>
                             <th scope="col">{% trans "Order status" %}</th>
+                            <th scope="col">{% trans "Payment method" %}</th>
                             <th scope="col">{% trans "Payment status" %}</th>
                             <th scope="col">{% trans "Actions" %}</th>
                         </tr>
@@ -35,6 +36,7 @@
                                 <td>{{ c.email|default:"-" }}</td>
                                 <td>{{c.price|vnd}} ₫</td>
                                 <td><span class="badge alert-secondary">{{ c.get_product_status_display }}</span></td>
+                                <td>{{ c.get_payment_method_display }}</td>
                                 {% if c.paid_status == True %}
                                     <td><span class="badge alert-success">{% trans "Paid" %}</span></td>
                                 {% else %}

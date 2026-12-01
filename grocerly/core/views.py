@@ -551,12 +551,15 @@ def _get_pending_order_from_session(request):
     # A checkout still in progress is an unpaid order the staff has not handled
     # yet. The session keeps the oid after the staff ships or cancels the order;
     # without the status condition the next checkout would be written into it.
+    # A COD order is placed, not in progress (L-88): the oid leaves the session
+    # only when the order-placed page opens, so it can still be here.
     if request.user.is_authenticated:
         return CartOrder.objects.filter(
             oid=pending_oid,
             user=request.user,
             paid_status=False,
             product_status='processing',
+            payment_method='online',
         ).first()
 
     return None
@@ -714,6 +717,12 @@ def vnpay_payment(request, oid):
 
     if order.paid_status:
         messages.info(request, _("This order has already been paid."))
+        return redirect("core:payment-completed", order.oid)
+
+    # L-88: a COD order is already placed. Without this check the line below turned
+    # it into an unpaid online order while the staff may already be packing it.
+    if order.payment_method == 'cod':
+        messages.info(request, _("This order has already been placed."))
         return redirect("core:payment-completed", order.oid)
 
     # Only the payment method is written here. The delivery status belongs to the
@@ -877,6 +886,12 @@ def checkout(request, oid):
 
     if order.paid_status:
         messages.info(request, _("This order has already been paid."))
+        return redirect("core:payment-completed", order.oid)
+
+    # L-88: a COD order stays unpaid until delivery, so the check above lets it
+    # through. It is placed all the same: no coupon, no second payment method.
+    if order.payment_method == 'cod':
+        messages.info(request, _("This order has already been placed."))
         return redirect("core:payment-completed", order.oid)
 
     if request.method == "POST":

@@ -82,8 +82,13 @@
 đơn chỉ đi tới từng bước, hoặc bị hủy khi chưa giao xong. Tồn kho bị trừ đúng một
 lần, lúc đơn vào `shipped`. `paid_status` là một cột riêng chứ không phải trạng
 thái: đơn COD thành đã thanh toán khi giao xong, đơn online chỉ thành đã thanh toán
-ở `vnpay_return` hay `vnpay_ipn`. Riêng Django admin sửa thẳng được cột trạng thái,
-bỏ qua `NEXT_STATUS`.
+ở `vnpay_return` hay `vnpay_ipn`. `payment_method` mặc định `online` lúc tạo đơn,
+trước khi khách chọn cách trả tiền; `place_cod_order` mới ghi `cod`. Vì vậy đơn
+`online` chưa thanh toán là đơn khách chưa đặt xong: `change_order_status` không cho
+nó vào `shipped` (L-87), còn đơn đã `cod` thì `checkout` và `vnpay_payment` chuyển
+khách tới trang đặt hàng thành công, không áp mã hay đổi sang VNPay nữa, và
+`_get_pending_order_from_session` không coi nó là đơn đang thanh toán (L-88). Trang
+đơn trong Django admin chỉ đọc (L-69), nên không có lối nào khác đổi trạng thái.
 
 ---
 

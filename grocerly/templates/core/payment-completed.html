@@ -4,10 +4,8 @@
 <div class="page-header breadcrumb-wrap">
     <div class="container">
         <div class="breadcrumb">
+            {# No links back to the cart or the checkout steps: the order is placed (L-88). #}
             <a href="{% url 'core:index' %}" rel="nofollow"><i class="fi-rs-home mr-5"></i>{% trans "Home" %}</a>
-            <span></span> <a href="{% url 'core:cart' %}">{% trans "Cart" %}</a>
-            <span></span> <a href="{% url 'core:checkout-info' %}">{% trans "Checkout Info" %}</a>
-            <span></span> <a href="{% url 'core:checkout' order.oid %}">{% trans "Checkout" %}</a>
             <span></span> {% trans "Payment Result" %}
         </div>
     </div>

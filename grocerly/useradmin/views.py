@@ -229,6 +229,14 @@ def change_order_status(request, oid):
             })
             return redirect("useradmin:order_detail", order.oid)
 
+        # Đơn được tạo lúc khách lưu thông tin giao hàng, với payment_method mặc định
+        # 'online', trước khi khách chọn cách trả tiền; nút COD mới ghi 'cod'. Vậy đơn
+        # 'online' mà VNPay chưa xác nhận là đơn khách chưa đặt xong. Giao nó là gửi
+        # hàng không ai mua và trừ kho oan (L-87, D-070). Hủy thì vẫn được.
+        if status == 'shipped' and order.payment_method == 'online' and not order.paid_status:
+            messages.error(request, _("This order has not been paid through VNPay yet, so it cannot be shipped."))
+            return redirect("useradmin:order_detail", order.oid)
+
         # Hàng rời kho thì trừ tồn kho. Qua được điều kiện trên nghĩa là đơn đang ở
         # 'processing'; đơn đã 'shipped' thì không quay lại nhánh này được nữa.
         # Hủy đơn không có nhánh cộng lại: đồ tươi đi giao rồi quay về chưa chắc

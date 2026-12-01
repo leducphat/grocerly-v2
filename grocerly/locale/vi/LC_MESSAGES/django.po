@@ -488,6 +488,9 @@ msgstr "Tìm sản phẩm theo danh mục, theo tên hoặc bằng cách hỏi t
 msgid "Find products by chat"
 msgstr "Tìm sản phẩm bằng trò chuyện"
 
+msgid "First, enter a username and password. Then, you'll be able to edit more user options."
+msgstr "Trước tiên, nhập email, tên người dùng và mật khẩu. Sau đó bạn sửa được các thông tin khác của người dùng."
+
 msgid "Follow every order in your account"
 msgstr "Theo dõi mọi đơn hàng trong tài khoản"
 
@@ -937,6 +940,9 @@ msgstr "Thanh toán thành công"
 msgid "Payment Failed"
 msgstr "Thanh toán thất bại"
 
+msgid "Payment method"
+msgstr "Phương thức thanh toán"
+
 msgid "Payment Result"
 msgstr "Kết quả thanh toán"
 
@@ -1077,6 +1083,9 @@ msgstr "Xem nhanh"
 msgid "Rating"
 msgstr "Đánh giá"
 
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "Mật khẩu không được lưu ở dạng gốc nên không có cách nào xem mật khẩu của người dùng."
+
 msgid "Register"
 msgstr "Đăng ký"
 
@@ -1093,6 +1102,9 @@ msgid "Request New Link"
 msgstr "Yêu cầu liên kết mới"
 
 msgid "Reset Password"
+msgstr "Đặt lại mật khẩu"
+
+msgid "Reset password"
 msgstr "Đặt lại mật khẩu"
 
 msgid "Revenue (VND)"
@@ -1406,8 +1418,14 @@ msgstr "Đơn hàng không tồn tại."
 msgid "This order has already been paid."
 msgstr "Đơn hàng này đã được thanh toán."
 
+msgid "This order has already been placed."
+msgstr "Đơn hàng này đã được đặt."
+
 msgid "This order has been cancelled."
 msgstr "Đơn hàng này đã bị hủy."
+
+msgid "This order has not been paid through VNPay yet, so it cannot be shipped."
+msgstr "Đơn này chưa được thanh toán qua VNPay nên chưa giao được."
 
 msgid "This order has not been paid yet. Please complete the payment."
 msgstr "Đơn hàng này chưa được thanh toán. Vui lòng hoàn tất thanh toán."

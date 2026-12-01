@@ -326,6 +326,15 @@ có mã AC-x.y để test dẫn tới.
 - **UC-09, UC-20:** các bước thanh toán của khách chỉ ghi phương thức thanh toán,
   không đổi trạng thái giao hàng của đơn. Đơn đã `Shipped` mà khách bấm đặt COD
   lần nữa thì vẫn là `Shipped` (L-12, D-033).
+- **UC-09:** khách bấm đặt COD là đơn đã đặt xong. Từ đó trang thanh toán của đơn, ô
+  nhập mã giảm giá và lối sang VNPay đều đưa khách tới trang đặt hàng thành công; giá
+  đơn và phương thức thanh toán giữ nguyên, và lần thanh toán sau của khách tạo đơn
+  mới chứ không ghi vào đơn đó. Trang đặt hàng thành công không có link quay lại các
+  bước thanh toán (L-88).
+- **UC-20:** trang danh sách đơn và trang chi tiết đơn của nhân viên ghi phương thức
+  thanh toán của từng đơn. Đơn thanh toán trực tuyến mà VNPay chưa xác nhận là đơn
+  khách chưa đặt xong: máy chủ từ chối chuyển nó sang `Shipped`, tồn kho giữ nguyên;
+  nhân viên vẫn hủy được đơn đó (L-87, D-070).
 - **UC-13, UC-20:** trạng thái đơn hiện theo ngôn ngữ đang chọn, không in giá trị
   lưu trong database: `processing` là Đang xử lý / Processing, `shipped` là Đang
   giao hàng / Shipping, `delivered` là Đã giao / Delivered, `cancelled` là Đã hủy /
@@ -364,6 +373,11 @@ có mã AC-x.y để test dẫn tới.
 - **UC-22:** tài khoản nhân viên được tạo bằng cách: người đó tự đăng ký như khách, quản trị
   viên bật quyền nhân viên (`is_staff`) trong trang quản trị. Khóa tài khoản là bỏ cờ "đang
   hoạt động". Không có gửi email hàng loạt (L-70, D-059).
+- **UC-22:** trang quản trị không hiện và không nhận mật khẩu ở dạng chữ. Ở trang sửa người
+  dùng, ô mật khẩu chỉ ghi thông tin của chuỗi băm, không sửa được; đặt mật khẩu mới qua
+  một trang riêng, gõ hai lần. Trang thêm người dùng hỏi email, tên người dùng và mật khẩu
+  gõ hai lần. Mật khẩu ở cả hai trang phải qua bộ kiểm mật khẩu của Django và được lưu ở
+  dạng băm như NFR-03 (a) (L-90, D-059).
 - **UC-25:** Admin không được xóa vĩnh viễn đơn hàng, để phục vụ đối soát kế toán.
   Trong Django admin, cả đơn lẫn dòng đơn đều không có nút xóa hay lệnh xóa hàng
   loạt, và yêu cầu xóa gửi thẳng bị từ chối (L-40). Trang đơn và dòng đơn trong Django admin
@@ -694,9 +708,10 @@ Ghi nhận thêm ở KLTN, khi đối chiếu đặc tả với mã nguồn (D-0
 
 5. Mã giảm giá không có hạn dùng, không giới hạn số lượt dùng và không chặn hai mã
    trùng chữ (L-68).
-6. Quản lý người dùng dùng trang mặc định của Django admin: ô mật khẩu là chuỗi đã
-   băm, nên quản trị viên không đặt mật khẩu hộ nhân viên; quản trị viên tự bỏ quyền
-   hay tự khóa được chính mình, và xóa hẳn được một tài khoản (L-70).
+6. Quản lý người dùng dùng trang quản lý người dùng có sẵn của Django: quản trị viên
+   tự bỏ quyền hay tự khóa được chính mình, và xóa hẳn được một tài khoản (L-70).
+   Câu "quản trị viên không đặt mật khẩu hộ nhân viên" đã bỏ: từ L-90 việc này làm
+   được ở trang đặt mật khẩu riêng.
 
 Ghi nhận thêm sau lượt rà giao diện từ phía người dùng ngày 30/11/2026 (D-070):
 

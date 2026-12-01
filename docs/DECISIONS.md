@@ -2526,20 +2526,21 @@ Với lỗ hổng chỉ sửa ở bản major mới của Pillow: (a) nâng Pill
 ## D-059 · Năm chỗ đặc tả use case còn lệch với code: ba chỗ sửa code, hai chỗ sửa đặc tả
 
 - **Ngày:** 06/11/2026
-- **Trạng thái:** Đã chốt (sinh viên)
+- **Trạng thái:** Đã chốt (sinh viên). Mục 3 đổi sang phương án (a) ngày 01/12/2026 (L-90)
 
 **Bối cảnh.** Bản thảo báo cáo mục 3.2 có 18 ghi chú tô vàng ở các use case, phần lớn là "kiểm lại" chỗ code khác yêu cầu. Đối chiếu ngày 06/11/2026 thì 13 chỗ đã được các lượt sửa trước giải quyết (L-18, L-19, L-21, L-23, L-25, L-26, L-32, L-33, L-36, L-40, L-41, L-43, L-50 → L-53, L-59), còn năm chỗ chưa có trong ISSUES: L-66 → L-70. Mỗi chỗ có hai cách, sửa code hoặc sửa đặc tả, nên phải chọn.
 
 **Phương án đã cân nhắc và lựa chọn**
 1. *Sản phẩm đã ẩn còn hiện với khách (L-66) và link tới danh mục đã xóa (L-67).* Sửa đặc tả thì phải viết rằng sản phẩm nháp vẫn mở được bằng đường dẫn, trái FR-A-02. Chọn sửa code: mỗi chỗ một điều kiện lọc, dồn vào một hàm `on_sale_products()` của `Category` và `Vendor` thay vì viết lại điều kiện ở sáu template.
 2. *Mã giảm giá (L-68).* (a) Làm đủ như TLCN: hạn dùng, đếm lượt, mã unique; (b) chỉ sửa đặc tả; (c) sửa đặc tả và chặn phần trăm ngoài 1 - 100. Chọn (c): hạn dùng và đếm lượt là chức năng mới (CLAUDE.md §5), còn phần trăm ngoài khoảng làm sai tiền. Không thêm unique: phải đổi cột, và nếu database trên host có mã trùng thì migrate lỗi lúc deploy.
-3. *Quản lý người dùng (L-70).* (a) Đổi sang `UserAdmin` của Django, cần fieldsets riêng vì đăng nhập bằng email; (b) sửa đặc tả theo cách làm thật. Chọn (b): luồng "tự đăng ký rồi được bật quyền" chạy được ngay, không thêm code; ô mật khẩu băm ghi vào hạn chế.
+3. *Quản lý người dùng (L-70).* (a) Đổi sang `UserAdmin` của Django, cần fieldsets riêng vì đăng nhập bằng email; (b) sửa đặc tả theo cách làm thật. Chọn (b): luồng "tự đăng ký rồi được bật quyền" chạy được ngay, không thêm code; ô mật khẩu băm ghi vào hạn chế. **Đổi sang (a) ngày 01/12/2026 (L-90, D-070).** Lúc chọn (b) chỉ xét ô mật khẩu ở trang sửa người dùng, nơi nó là chuỗi đã băm. Chưa ai thử trang thêm người dùng: ở đó ô mật khẩu là ô chữ thường, gõ gì lưu nguyên chữ đó vào database, trái NFR-03 (a), và người dùng ấy không đăng nhập được. Vậy (b) không chỉ thiếu tiện ích mà để lọt mật khẩu dạng gốc. `userauths/admin.py` giờ đăng ký `User` bằng lớp con của `UserAdmin`: trang sửa hiện ô mật khẩu chỉ đọc kèm nút sang trang đặt mật khẩu (gõ hai lần), trang thêm hỏi email, tên người dùng và mật khẩu gõ hai lần, cùng form gốc với trang đăng ký (`UserCreationForm`, ô email và tên). Fieldsets viết lại vì `UserAdmin` gốc dựng cho model đăng nhập bằng tên: nhóm đầu là email và mật khẩu, tên người dùng và `bio` vào nhóm thông tin cá nhân, bỏ `first_name`, `last_name` mà Grocerly không dùng. Luồng "tự đăng ký rồi được bật quyền" giữ nguyên; tự khóa mình và xóa hẳn tài khoản vẫn là hạn chế (SRS §8 mục 6).
 4. *Sửa đơn trong Django admin (L-69).* (a) Khóa riêng các ô trạng thái, thanh toán, giá; (b) chỉ sửa đặc tả; (c) cho cả trang đơn và dòng đơn chỉ đọc. Chọn khóa, làm theo cách (c): UC-25 vốn chỉ là tra cứu, và hai hàm quyền ngắn hơn, dễ giải thích hơn một danh sách ô chỉ đọc phải giữ cho khớp model.
 
 **Hệ quả.**
 - Code: `core/models.py` (`on_sale_products`, validator của `Coupon.discount`), migration `core/0011` (không đổi cột), `core/views.py` (`product_detail_view`), `core/admin.py`, tám template. Test mới: `core/tests/test_hidden_products.py`, `core/tests/test_coupon_admin.py`, bốn test trong `core/tests/test_order_admin.py`.
 - SRS §6.1 thêm ràng buộc cho UC-03/04/24, UC-21, UC-22, UC-25 và viết lại UC-23; SRS §8 thêm hai hạn chế (PLAN §6 dòng 34).
 - Báo cáo mục 3.2 viết lại các bảng use case theo code hiện tại và gỡ ghi chú tô vàng.
+- Ngày 01/12/2026 (L-90): `userauths/admin.py` theo phương án (a) của mục 3, test ở `userauths/tests/test_user_admin.py`; SRS §6.1 thêm ràng buộc mật khẩu của UC-22, SRS §8 mục 6 bỏ phần ô mật khẩu (PLAN §6 dòng 45).
 
 ## D-060 · Trợ lý AI thử lần lượt bốn model Gemini, mỗi lần 8 giây, cả tin nhắn tối đa 25 giây
 

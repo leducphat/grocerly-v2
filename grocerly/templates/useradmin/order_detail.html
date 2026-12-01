@@ -60,6 +60,7 @@
                                 {% if order.shipping_method %}{% trans "Shipping method" %}: {{ order.shipping_method }} <br />{% endif %}
                                 {% trans "Order ID" %}: #{{order.oid}} <br>
                                 {% trans "Order status" %}: {{order.get_product_status_display}} <br>
+                                {% trans "Payment method" %}: {{ order.get_payment_method_display }} <br>
                                 {% trans "Payment status" %}: {% if order.paid_status == True %}{% trans "Paid" %}{% else %}{% trans "Not paid" %}{% endif %}
                             </p>
                         </div>

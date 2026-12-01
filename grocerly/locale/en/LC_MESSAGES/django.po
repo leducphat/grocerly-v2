@@ -891,6 +891,9 @@ msgstr ""
 msgid "Payment Failed"
 msgstr ""
 
+msgid "Payment method"
+msgstr ""
+
 msgid "Payment Result"
 msgstr ""
 
@@ -1319,7 +1322,13 @@ msgstr ""
 msgid "This order has already been paid."
 msgstr ""
 
+msgid "This order has already been placed."
+msgstr ""
+
 msgid "This order has been cancelled."
+msgstr ""
+
+msgid "This order has not been paid through VNPay yet, so it cannot be shipped."
 msgstr ""
 
 msgid "This order has not been paid yet. Please complete the payment."
