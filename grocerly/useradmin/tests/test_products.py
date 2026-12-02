@@ -244,8 +244,8 @@ def test_add_product_saves_the_weight_ingredients_and_storage_typed(staff_client
 
 
 def test_a_product_has_no_weight_until_one_is_given(category):
-    """No made-up "1 kg" when the weight is not given, as when the box is left
-    empty or the product is added in the Django admin."""
+    """AC-19.7: no made-up "1 kg" when the weight is not given, as when the box
+    is left empty or the product is added in the Django admin."""
     product = Product.objects.create(title="Bắp cải", category=category, price=Decimal("18000"))
 
     assert not product.weight_volume
