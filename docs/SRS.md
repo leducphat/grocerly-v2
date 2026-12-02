@@ -602,6 +602,7 @@ chí ở bên nào thì sửa bên kia trong cùng lượt (D-061).
 - **AC-19.4** Khách hàng và người chưa đăng nhập không vào được trang quản lý sản phẩm.
 - **AC-19.5** Bấm Tạo hai lần liền chỉ tạo một sản phẩm.
 - **AC-19.6** Ô sửa tồn kho ngay trên dòng gửi kèm mã CSRF. Yêu cầu không có mã bị từ chối.
+- **AC-19.7** Để trống ô khối lượng hoặc thể tích thì sản phẩm không có khối lượng, không bị gán sẵn "1 kg".
 
 **UC-20 Quản lý đơn hàng**
 
