@@ -150,6 +150,21 @@ def test_failed_model_is_remembered_for_five_minutes(client, chats, monkeypatch)
     assert fake_cache.kept_for == {views.skip_key(FIRST): 300}
 
 
+def test_model_refused_for_the_location_is_remembered_for_five_minutes(client, chats, monkeypatch):
+    # L-98: the refusal does not go away within minutes, so the next messages
+    # should start on another model instead of paying for the refusal again.
+    fake_cache = RecordingCache()
+    monkeypatch.setattr(views, "cache", fake_cache)
+    chats[FIRST].send_message.side_effect = FailedPrecondition(
+        "400 User location is not supported for the API use."
+    )
+    chats[SECOND].send_message.side_effect = [text_reply("Chào bạn!")]
+
+    ask(client)
+
+    assert fake_cache.kept_for == {views.skip_key(FIRST): 300}
+
+
 def test_model_cut_short_by_the_message_deadline_is_not_remembered(client, chats, monkeypatch):
     # 20 s spent on the first model; the second gets only 5 s and runs out. It
     # may well be healthy, so the next messages must not skip it.
