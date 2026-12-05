@@ -2578,6 +2578,7 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Câu báo hết quota bỏ con số "500 tin nhắn mỗi ngày", vì quota giờ là tổng của bốn model. Câu này chỉ hiện khi model thử cuối cùng báo 429.
 - Câu trả lời có thể đến từ model khác nhau giữa các tin nhắn; giọng văn có thể khác đôi chút. Log server ghi model nào hỏng.
 - SRS UC-15, SDD §4.2 viết lại theo cách làm này; test ở `store_api/tests/test_gemini_fallback.py`. Muốn đổi thứ tự hay thêm model thì sửa `GEMINI_MODELS` và đo lại.
+- Bổ sung 05/12/2026 (L-98): lỗi 400 `FailedPrecondition` "User location is not supported" cũng chuyển sang model kế tiếp. Quy tắc "400 thì dừng ngay" ở trên giả định một lỗi 400 hỏng như nhau ở mọi model, nhưng lỗi này không như vậy: từ IP của host, Google từ chối 3.5 flash lite mà vẫn cho 3.1 flash lite trả lời. Lớp này còn gồm vài lỗi 400 khác của Google cùng kiểu điều kiện chưa đủ, ví dụ gói miễn phí không dùng được ở nước của người gọi; các lỗi đó giờ cũng được thử qua cả bốn model rồi mới ra câu báo trục trặc kết nối, chậm hơn một chút nhưng vẫn đúng. Các lớp 400 khác (`InvalidArgument` khi sai key, sai yêu cầu) và 404 sai tên model vẫn dừng ngay. Không đổi thứ tự `GEMINI_MODELS`: model bị chặn nằm trong cache 5 phút như model quá tải, nên cứ 5 phút chỉ một tin nhắn tốn thêm một lần bị từ chối, khoảng 0,6 giây.
 
 ## D-061 · Sáu use case mới mang mã UC-27 → UC-32; acceptance criteria chép từ báo cáo vào SRS
 

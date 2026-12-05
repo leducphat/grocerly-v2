@@ -315,10 +315,17 @@ GEMINI_SKIP_SECONDS = 5 * 60
 
 # Errors that mean "this model cannot answer right now, try another one":
 # ServerError covers 500, 503 and the 504 a deadline raises; TooManyRequests is
-# the 429 of the quota. Anything else (400 bad request, 403 wrong key, 404 wrong
+# the 429 of the quota. FailedPrecondition is the 400 "User location is not
+# supported": on 05/12/2026 Google refused gemini-3.5-flash-lite from the host's
+# IP but still let gemini-3.1-flash-lite answer from the same IP (L-98), so
+# another model can fix it. Anything else (other 400s, 403 wrong key, 404 wrong
 # model name) is a mistake on our side that another model would not fix, so it
 # is not hidden behind a fallback.
-MODEL_ERRORS = (google_errors.ServerError, google_errors.TooManyRequests)
+MODEL_ERRORS = (
+    google_errors.ServerError,
+    google_errors.TooManyRequests,
+    google_errors.FailedPrecondition,
+)
 
 
 def skip_key(name):

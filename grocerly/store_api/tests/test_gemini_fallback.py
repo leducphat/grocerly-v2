@@ -13,6 +13,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from google.api_core.exceptions import (
     DeadlineExceeded,
+    FailedPrecondition,
     InvalidArgument,
     NotFound,
     ResourceExhausted,
@@ -75,6 +76,9 @@ def ask(client, message="Xin chào"):
         ServiceUnavailable("This model is currently experiencing high demand."),
         ResourceExhausted("429 You exceeded your current quota"),
         DeadlineExceeded("Deadline Exceeded"),
+        # L-98: from the host's IP Google refused gemini-3.5-flash-lite with this
+        # error, while gemini-3.1-flash-lite still answered from the same IP.
+        FailedPrecondition("400 User location is not supported for the API use."),
     ],
 )
 def test_chat_answers_from_next_model_when_first_model_fails(client, chats, error):
@@ -139,6 +143,21 @@ def test_failed_model_is_remembered_for_five_minutes(client, chats, monkeypatch)
     fake_cache = RecordingCache()
     monkeypatch.setattr(views, "cache", fake_cache)
     chats[FIRST].send_message.side_effect = ServiceUnavailable("busy")
+    chats[SECOND].send_message.side_effect = [text_reply("Chào bạn!")]
+
+    ask(client)
+
+    assert fake_cache.kept_for == {views.skip_key(FIRST): 300}
+
+
+def test_model_refused_for_the_location_is_remembered_for_five_minutes(client, chats, monkeypatch):
+    # L-98: the refusal does not go away within minutes, so the next messages
+    # should start on another model instead of paying for the refusal again.
+    fake_cache = RecordingCache()
+    monkeypatch.setattr(views, "cache", fake_cache)
+    chats[FIRST].send_message.side_effect = FailedPrecondition(
+        "400 User location is not supported for the API use."
+    )
     chats[SECOND].send_message.side_effect = [text_reply("Chào bạn!")]
 
     ask(client)
