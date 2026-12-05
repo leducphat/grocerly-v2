@@ -511,7 +511,7 @@ msgid "Fresh groceries"
 msgstr "Thực phẩm tươi"
 
 msgid "Fresh vegetables<br /> from local suppliers"
-msgstr "Rau củ tươi<br /> từ các nhà cung cấp trong nước"
+msgstr "Rau củ tươi từ<br /> nhà cung cấp<br /> trong nước"
 
 msgid "From local suppliers"
 msgstr "Từ các nhà cung cấp trong nước"
