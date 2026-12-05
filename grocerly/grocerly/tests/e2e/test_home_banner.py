@@ -21,7 +21,11 @@ PHOTO_STARTS_IN_IMAGE = 0.60
 
 def measure_slide(browser, live_server, width, slide):
     page = browser.new_context(viewport={"width": width, "height": 900}).new_page()
-    page.goto(live_server.url + "/vi/")
+    page.goto(live_server.url + "/vi/", wait_until="load")
+    # The title uses a web font wider than the fallback, and the slides exist only
+    # once the slider script has run: measure after both.
+    page.evaluate("document.fonts.ready.then(() => true)")
+    page.wait_for_selector(".hero-slider-1.slick-initialized")
     page.evaluate(f"$('.hero-slider-1').slick('slickPause'); $('.hero-slider-1').slick('slickGoTo', {slide}, true)")
     return page.evaluate(
         """() => {
@@ -32,6 +36,9 @@ def measure_slide(browser, live_server, width, slide):
                 slide_width: slide.width,
                 slide_height: slide.height,
                 text_right: box.right - slide.left,
+                // the box stops at its max-width; a word longer than that spills out
+                // of it, and only the scroll width shows the spill
+                text_spills_out: text.scrollWidth > text.clientWidth,
                 fits_height: box.top >= slide.top && box.bottom <= slide.bottom,
             };
         }"""
@@ -46,4 +53,5 @@ def test_banner_text_stops_before_the_photo(browser, live_server, width, slide):
     photo_left = m["slide_width"] / 2 + (PHOTO_STARTS_IN_IMAGE - 0.5) * image_width
 
     assert m["text_right"] <= photo_left
+    assert not m["text_spills_out"]
     assert m["fits_height"]
