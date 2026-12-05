@@ -138,6 +138,41 @@ def test_revenue_chart_names_each_month_with_its_year(staff_client, customer):
     assert str(this_year) in labels[1]
 
 
+# ---------- the "Latest orders" table (UC-26, L-100) ----------
+
+
+def placed_days_ago(order, days):
+    """Move `order` back `days` days (order_date is auto_now_add)."""
+    CartOrder.objects.filter(pk=order.pk).update(order_date=timezone.now() - timezone.timedelta(days=days))
+
+
+def test_latest_orders_puts_the_newest_order_first(staff_client, customer):
+    # L-100: the table had no order_by, so the database gave the oldest order first.
+    # The order created first gets the newest date, so creation order alone fails.
+    newest = CartOrder.objects.create(user=customer, price=Decimal("10000.00"))
+    oldest = CartOrder.objects.create(user=customer, price=Decimal("20000.00"))
+    middle = CartOrder.objects.create(user=customer, price=Decimal("30000.00"))
+    placed_days_ago(oldest, 30)
+    placed_days_ago(middle, 10)
+
+    response = staff_client.get(reverse("useradmin:dashboard"))
+
+    assert list(response.context["latest_orders"]) == [newest, middle, oldest]
+
+
+def test_latest_orders_shows_only_the_ten_newest(staff_client, customer):
+    # L-100: the table listed every order in the shop.
+    orders = [CartOrder.objects.create(user=customer, price=Decimal("10000.00")) for _ in range(12)]
+    for days, order in enumerate(reversed(orders)):
+        placed_days_ago(order, days)  # orders[-1] is today, orders[0] eleven days ago
+
+    response = staff_client.get(reverse("useradmin:dashboard"))
+
+    latest = list(response.context["latest_orders"])
+    assert latest == orders[::-1][:10]
+    assert response.context["total_orders_count"].count() == 12  # the count still sees all
+
+
 # ---------- who may open the dashboard (AC-26.3) ----------
 
 
