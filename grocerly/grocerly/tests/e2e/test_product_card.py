@@ -29,34 +29,40 @@ def product_on_sale(product):
 
 def open_first_card(browser, live_server, product):
     page = browser.new_context(viewport=LAPTOP_AT_150_PERCENT).new_page()
-    page.goto(live_server.url + "/vi/")
+    page.goto(live_server.url + "/vi/", wait_until="load")
+    # The prices use a web font that is wider than the fallback; measure after it.
+    page.evaluate("document.fonts.ready.then(() => true)")
     card = page.locator(".product-cart-wrap").filter(has=page.locator(".product-card-bottom")).first
     card.scroll_into_view_if_needed()
     return page, card
 
 
-def lines_of(locator):
-    """How many lines the text of one element is laid out on."""
-    return locator.evaluate("el => el.getClientRects().length")
-
-
 def test_price_stays_on_one_line_with_its_currency_sign(browser, live_server, product_on_sale):
     page, card = open_first_card(browser, live_server, product_on_sale)
-    number = card.locator(f".current-product-price-{product_on_sale.id}")
-    sign = number.locator("xpath=following-sibling::span[1]")
-    old_price = card.locator(".old-price")
 
-    number_box, sign_box = number.bounding_box(), sign.bounding_box()
+    # Measured in one script run: the page may still scroll a little while the
+    # banner above starts, and two separate measurements would then disagree.
+    price = card.locator(".product-price").evaluate(
+        """el => {
+            const [number, sign] = el.querySelectorAll('span');
+            return {
+                sign_below_number: sign.getBoundingClientRect().top - number.getBoundingClientRect().top,
+                sign_lines: sign.getClientRects().length,
+                old_price_lines: el.querySelector('.old-price').getClientRects().length,
+            };
+        }"""
+    )
 
-    assert sign_box["y"] == number_box["y"], '"₫" fell onto the line under the price'
-    assert lines_of(sign) == 1
-    assert lines_of(old_price) == 1
+    assert price["sign_below_number"] == 0, '"₫" fell onto the line under the price'
+    assert price["sign_lines"] == 1
+    assert price["old_price_lines"] == 1
 
 
 def test_add_button_stays_inside_the_card(browser, live_server, product_on_sale):
     page, card = open_first_card(browser, live_server, product_on_sale)
 
-    card_box = card.bounding_box()
-    button_box = card.locator(".add-to-cart-btn").bounding_box()
+    overflow = card.evaluate(
+        "el => el.querySelector('.add-to-cart-btn').getBoundingClientRect().right - el.getBoundingClientRect().right"
+    )
 
-    assert button_box["x"] + button_box["width"] <= card_box["x"] + card_box["width"]
+    assert overflow <= 0

@@ -2012,12 +2012,18 @@ input.qty-val {
     position: absolute;
     top: 50%;
     left: 6%;
+    /* Stop the text before the photo on the right of the banner (the Vietnamese text
+       is longer than the theme's English one). The photo is scaled to the slide height
+       and centred, so its left edge sits 100-160 px right of the slide centre at every
+       width: 6% + 44% reaches the centre, the 80 px stays short of the photo. */
+    max-width: calc(44% + 80px);
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
 }
 
 .hero-slider-1 .slider-content p {
     font-size: 30px;
+    line-height: 1.3;
 }
 
 .hero-slider-1 .slider-content form {
@@ -12133,6 +12139,14 @@ footer .hotline img {
     }
     .header-style-1.header-style-5 .header-bottom-bg-color {
         background-color: #fff !important;
+    }
+}
+
+@media only screen and (max-width: 767px) {
+    /* below a tablet the banner title at 46 px no longer fits left of the photo;
+       the 480 px rule below makes it smaller again for phones */
+    .hero-slider-1 .single-hero-slider .display-2 {
+        font-size: 36px;
     }
 }
 
