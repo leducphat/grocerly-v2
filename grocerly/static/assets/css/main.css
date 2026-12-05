@@ -8434,7 +8434,8 @@ h6.post-title {
 
 .header-style-1 .select2-container {
     max-width: unset;
-    min-width: 150px;
+    /* as wide as the box below, so the box does not run into the search field */
+    min-width: 175px;
 }
 
 .header-style-1 .select2-container--default .select2-selection--single {
@@ -8442,7 +8443,9 @@ h6.post-title {
     height: 50px;
     line-height: 50px;
     padding-left: 20px;
-    width: 155px;
+    /* 155 px fitted the theme's "All Categories"; "Tất cả danh mục" is 20 px
+       longer and ran under the arrow (L-97) */
+    width: 175px;
     max-width: unset;
     border-radius: 5px 0 0 5px;
 }
@@ -8471,6 +8474,10 @@ h6.post-title {
     height: 50px;
     line-height: 50px;
     position: relative;
+    /* keep the arrow's place free: a longer category name ends in "..." before the
+       arrow instead of under it (select2 reserves this, the rule near line 1413
+       sets it back to 0) */
+    padding-right: 30px;
 }
 
 .header-style-1 .select2-container--default .select2-selection--single .select2-selection__rendered:after {
