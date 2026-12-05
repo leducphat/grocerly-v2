@@ -176,9 +176,19 @@ def delete_product(request, pid):
 
 @admin_required
 def orders(request):
-    orders = CartOrder.objects.all()
+    # Newest first: without order_by the database chose the order (L-103, like L-100).
+    orders = CartOrder.objects.order_by("-order_date", "-id")
+
+    # ?status=shipped keeps only that status. An empty or unknown value filters
+    # nothing, which is what "All" in the select sends (D-074).
+    status = request.GET.get("status", "")
+    if status in dict(STATUS_CHOICES):
+        orders = orders.filter(product_status=status)
+
     context = {
         'orders':orders,
+        'status_choices': STATUS_CHOICES,
+        'selected_status': status,
     }
     return render(request, "useradmin/orders.html", context)
 

@@ -346,6 +346,9 @@ có mã AC-x.y để test dẫn tới.
   thanh toán của từng đơn. Đơn thanh toán trực tuyến mà VNPay chưa xác nhận là đơn
   khách chưa đặt xong: máy chủ từ chối chuyển nó sang `Shipped`, tồn kho giữ nguyên;
   nhân viên vẫn hủy được đơn đó (L-87, D-070).
+- **UC-20:** trang danh sách đơn của nhân viên xếp đơn mới nhất lên đầu, theo ngày
+  đặt (L-103). Nhân viên lọc được danh sách theo một trạng thái đơn; chọn "Tất cả",
+  hoặc URL mang một trạng thái không có, thì trang hiện mọi đơn (D-074).
 - **UC-13, UC-20:** trạng thái đơn hiện theo ngôn ngữ đang chọn, không in giá trị
   lưu trong database: `processing` là Đang xử lý / Processing, `shipped` là Đang
   giao hàng / Shipping, `delivered` là Đã giao / Delivered, `cancelled` là Đã hủy /
@@ -611,6 +614,8 @@ chí ở bên nào thì sửa bên kia trong cùng lượt (D-061).
 - **AC-20.3** Đơn đã giao không hủy được.
 - **AC-20.4** Khách không tự hủy đơn trên web.
 - **AC-20.5** Kho trừ theo đúng sản phẩm của từng dòng đơn, kể cả khi sản phẩm đã đổi tên sau khi khách đặt.
+- **AC-20.6** Danh sách đơn của nhân viên xếp đơn mới nhất lên đầu.
+- **AC-20.7** Lọc danh sách đơn theo một trạng thái thì chỉ còn các đơn ở trạng thái đó; trạng thái không hợp lệ thì danh sách hiện mọi đơn.
 
 **UC-21 Quản lý mã giảm giá**
 

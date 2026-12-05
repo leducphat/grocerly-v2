@@ -12,6 +12,22 @@
         </div>
     </div>
     <div class="card mb-4">
+        <header class="card-header">
+            {# GET form: the filter stays in the URL (D-074) #}
+            <form method="GET" class="row gx-3 align-items-center">
+                <div class="col col-md-4 col-lg-3">
+                    <select name="status" class="form-select" aria-label="{% trans "Order status" %}">
+                        <option value="">{% trans "All" %}</option>
+                        {% for value, label in status_choices %}
+                        <option value="{{ value }}"{% if value == selected_status %} selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">{% trans "Filter" %}</button>
+                </div>
+            </form>
+        </header>
         <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover">
@@ -46,8 +62,9 @@
                                     <a href="{% url 'useradmin:order_detail' c.oid %}" class="btn btn-md rounded font-sm">{% trans "View details" %}</a>
                                 </td>
                             </tr>
+                        {% empty %}
+                            <tr><td colspan="8" class="text-center text-muted">{% trans "No orders yet." %}</td></tr>
                         {% endfor %}
-                        
                     </tbody>
                 </table>
             </div>
