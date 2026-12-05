@@ -8434,7 +8434,8 @@ h6.post-title {
 
 .header-style-1 .select2-container {
     max-width: unset;
-    /* as wide as the box below, so the box does not run into the search field */
+    /* as wide as the box below: the arrow sits at the right end of this container,
+       so a narrower container puts the arrow back over the text (L-97) */
     min-width: 175px;
 }
 
