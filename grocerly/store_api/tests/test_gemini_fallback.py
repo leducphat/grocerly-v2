@@ -13,6 +13,7 @@ from django.core.cache import cache
 from django.urls import reverse
 from google.api_core.exceptions import (
     DeadlineExceeded,
+    FailedPrecondition,
     InvalidArgument,
     NotFound,
     ResourceExhausted,
@@ -75,6 +76,9 @@ def ask(client, message="Xin chào"):
         ServiceUnavailable("This model is currently experiencing high demand."),
         ResourceExhausted("429 You exceeded your current quota"),
         DeadlineExceeded("Deadline Exceeded"),
+        # L-98: from the host's IP Google refused gemini-3.5-flash-lite with this
+        # error, while gemini-3.1-flash-lite still answered from the same IP.
+        FailedPrecondition("400 User location is not supported for the API use."),
     ],
 )
 def test_chat_answers_from_next_model_when_first_model_fails(client, chats, error):
