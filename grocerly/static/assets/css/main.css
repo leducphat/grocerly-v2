@@ -4328,6 +4328,8 @@ table .product-thumbnail img {
     font-size: 18px;
     font-weight: bold;
     color: #3BB77E;
+    /* keep "40.000 ₫" on one line; a narrow card may only break between the two prices */
+    white-space: nowrap;
 }
 
 .product-cart-wrap .product-content-wrap .product-price span.new-price {
@@ -4396,6 +4398,14 @@ table .product-thumbnail img {
     -ms-flex-pack: justify;
     justify-content: space-between;
     margin-top: 15px;
+    /* five columns on a laptop leave no room for price and button side by side:
+       let the button drop below the price instead of squeezing the price */
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 8px;
 }
 
 .product-cart-wrap .product-card-bottom .add-cart {
