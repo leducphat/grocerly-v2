@@ -2893,6 +2893,29 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 - Ba test của trang (`test_dashboard.py` hai ca, `test_settings.py` một ca) vẫn chạy; `test_menu.py` thêm một ca kiểm đường dẫn vẫn mở được và một ca kiểm menu không còn link tới nó.
 - Muốn gỡ hẳn sau này thì làm theo phương án 1, không ảnh hưởng gì khác.
 
+## D-074 · Danh sách đơn của nhân viên có một ô lọc theo trạng thái đơn, truyền qua URL
+
+- **Ngày:** 05/12/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn bản tối giản, lọc theo trạng thái, 05/12/2026)
+
+**Bối cảnh.** Khi xem thứ tự của trang "Danh sách đơn hàng" (L-103), sinh viên hỏi vì sao trang không có bộ lọc. Theme thừa hưởng từ Tiểu luận không có, và SRS chỉ cam kết lọc đơn ở Django admin (CN-28, UC-25), trang chỉ quản trị viên vào được. Nhân viên cửa hàng xử lý đơn hằng ngày thì phải dò cả danh sách để tìm đơn đang chờ giao.
+
+**Phương án đã cân nhắc**
+
+1. *Không thêm,* để việc lọc cho Django admin. Không tốn gì, nhưng nhân viên không vào được trang đó.
+2. *Một ô chọn trạng thái đơn,* gửi bằng GET thành `?status=shipped`. View lọc khi giá trị nằm trong `STATUS_CHOICES`, giá trị khác thì bỏ qua. Vài dòng code, URL lọc chép lại được, F5 không mất bộ lọc.
+3. *Bộ lọc đầy đủ* như Django admin: trạng thái thanh toán, phương thức, khoảng ngày, ô tìm theo email, hoặc dùng thư viện `django-filter`. Đủ hơn, nhưng là chức năng mới ngoài phạm vi KLTN (CLAUDE.md §5) và thêm một thư viện phải giải thích.
+
+**Quyết định.** Phương án 2.
+
+**Lý do.** Trạng thái đơn là thứ nhân viên dựa vào để biết việc cần làm (đơn đang xử lý chờ giao, đơn đang giao chờ xác nhận). Một ô chọn đủ cho việc đó và dùng lại nhãn trạng thái đã dịch sẵn. Trạng thái lạ trên URL không trả lỗi mà hiện mọi đơn, vì đó là cách trang hiện khi chưa lọc gì.
+
+**Hệ quả.**
+- `useradmin/views.py` (`orders`), `templates/useradmin/orders.html`. Không có chuỗi dịch mới: ô dùng lại "Order status", "All", "Filter" và "No orders yet.".
+- SRS §6.1 thêm ràng buộc, §6.3 thêm AC-20.6 và AC-20.7 (PLAN §6 dòng 48).
+- Test ở `useradmin/tests/test_orders.py`.
+- Muốn lọc thêm theo thanh toán sau này thì thêm một ô cùng kiểu, không phải đổi gì ở ô này.
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

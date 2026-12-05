@@ -10,10 +10,12 @@ yet; `cancelled` is final too (D-033).
 """
 
 import re
+from datetime import timedelta
 
 import pytest
 from django.test import Client
 from django.urls import reverse
+from django.utils import timezone
 
 from core.models import CartOrder, CartOrderItem, Product
 
@@ -477,3 +479,61 @@ def test_order_detail_shows_the_quantity_of_each_line(staff_client, order_with_i
     response = staff_client.get(reverse("useradmin:order_detail", args=[order_with_item.oid]))
 
     assert "<td>3</td>" in response.content.decode()
+
+
+# ---------- Order and status filter of the order list (L-103, D-074) ----------
+
+
+def test_order_list_puts_the_newest_order_first(staff_client, customer):
+    """AC-20.6."""
+    # L-103: the list had no order_by, like the dashboard table of L-100, so the
+    # database chose the order. The order created first gets the newest date,
+    # so creation order alone fails.
+    newest = CartOrder.objects.create(user=customer, price=10000)
+    oldest = CartOrder.objects.create(user=customer, price=20000)
+    middle = CartOrder.objects.create(user=customer, price=30000)
+    now = timezone.now()
+    CartOrder.objects.filter(pk=oldest.pk).update(order_date=now - timedelta(days=30))
+    CartOrder.objects.filter(pk=middle.pk).update(order_date=now - timedelta(days=10))
+
+    response = staff_client.get(reverse("useradmin:orders"))
+
+    assert list(response.context["orders"]) == [newest, middle, oldest]
+
+
+def orders_in_list(client, query=""):
+    return list(client.get(reverse("useradmin:orders") + query).context["orders"])
+
+
+def test_order_list_filtered_by_status_shows_only_orders_in_that_status(staff_client, customer):
+    """AC-20.7."""
+    processing = CartOrder.objects.create(user=customer, price=10000)
+    shipped = CartOrder.objects.create(user=customer, price=20000, product_status="shipped")
+    CartOrder.objects.create(user=customer, price=30000, product_status="cancelled")
+
+    assert orders_in_list(staff_client, "?status=shipped") == [shipped]
+    assert orders_in_list(staff_client, "?status=processing") == [processing]
+
+
+def test_order_list_filter_with_no_order_in_that_status_says_so(staff_client, customer):
+    CartOrder.objects.create(user=customer, price=10000)
+
+    response = staff_client.get(reverse("useradmin:orders") + "?status=delivered")
+
+    assert list(response.context["orders"]) == []
+    assert "Chưa có đơn hàng nào." in response.content.decode()
+
+
+@pytest.mark.parametrize("query", ["", "?status=", "?status=refunded"])
+def test_order_list_shows_every_order_without_a_valid_status(staff_client, customer, query):
+    """AC-20.7: "All", or a status that does not exist, filters nothing."""
+    CartOrder.objects.create(user=customer, price=10000)
+    CartOrder.objects.create(user=customer, price=20000, product_status="cancelled")
+
+    assert len(orders_in_list(staff_client, query)) == 2
+
+
+def test_order_list_keeps_the_chosen_status_selected(staff_client):
+    page = staff_client.get(reverse("useradmin:orders") + "?status=cancelled").content.decode()
+
+    assert re.search(r'<option value="cancelled"\s+selected>', page)
