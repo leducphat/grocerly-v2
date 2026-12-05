@@ -237,9 +237,12 @@ jobs:
     timeout-minutes: 20
     environment:
       name: production
-      url: https://grocerly-v2.onrender.com
+      url: https://grocerly-v2-kltn.onrender.com
     env:
-      SITE_URL: https://grocerly-v2.onrender.com
+      # Since 05/12/2026 the site runs at grocerly-v2-kltn; the old address
+      # grocerly-v2.onrender.com only redirects here (D-072), and curl below does
+      # not follow redirects.
+      SITE_URL: https://grocerly-v2-kltn.onrender.com
     steps:
       # The hook URL ends in ?key=..., which is Render's secret, so it is kept in
       # a secret and never echoed. ref= makes Render build exactly the commit

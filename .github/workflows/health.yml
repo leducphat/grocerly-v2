@@ -35,7 +35,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HEALTH_URL: https://grocerly-v2.onrender.com/api/v1/health/
+      # Since 05/12/2026 the site runs at grocerly-v2-kltn; the old address
+      # grocerly-v2.onrender.com only redirects here (D-072), and curl below does
+      # not follow redirects.
+      HEALTH_URL: https://grocerly-v2-kltn.onrender.com/api/v1/health/
     steps:
       # A sleeping instance needs about a minute for its first answer, and
       # Render may answer with its own error page while the server starts. So

@@ -31,7 +31,10 @@ def dashboard(request):
     all_products = Product.objects.all()
     all_categories = Category.objects.all()
     new_customers = User.objects.all().order_by("-id")[:6]
-    latest_orders = CartOrder.objects.all()
+    # Newest first, ten rows. CartOrder has no default ordering, so without
+    # order_by the database gave the oldest order first, and every order (L-100).
+    # "-id" keeps two orders of the same second in a fixed order.
+    latest_orders = CartOrder.objects.order_by("-order_date", "-id")[:10]
 
     # A month is a month of one year. Filtering or grouping on the month number
     # alone added November of last year to this November (L-76).
