@@ -76,8 +76,8 @@ def ask(client, message="Xin chào"):
         ServiceUnavailable("This model is currently experiencing high demand."),
         ResourceExhausted("429 You exceeded your current quota"),
         DeadlineExceeded("Deadline Exceeded"),
-        # L-98: from the host's IP Google refused gemini-3.5-flash-lite with this
-        # error, while gemini-3.1-flash-lite still answered from the same IP.
+        # L-98: Google refused the host's location with this error. Another
+        # model is tried as for the errors above (see MODEL_ERRORS in views).
         FailedPrecondition("400 User location is not supported for the API use."),
     ],
 )

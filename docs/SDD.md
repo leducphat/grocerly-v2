@@ -126,7 +126,7 @@ phẩm · Quản lý Đơn hàng
 | Trí tuệ nhân tạo | Google Gemini API (function calling) |
 | Thanh toán | VNPay (Sandbox) + COD |
 | Gửi thư | Brevo qua API HTTPS, bằng thư viện django-anymail, vì gói free của Render chặn cổng SMTP. Có `BREVO_API_KEY` thì gửi thật, không có thì in thư ra console. Hiện chỉ có thư đặt lại mật khẩu; Brevo không kết nối hay không trả lời kịp (10 giây mỗi bước) hay từ chối thì lỗi ghi vào log, khách vẫn thấy trang đã gửi (D-050) |
-| Triển khai | Render (web service chạy `gunicorn`), tự build bằng `build.sh` (D-034); luồng deploy ở §3.2 |
+| Triển khai | Render (web service chạy `gunicorn`), tự build bằng `build.sh` (D-034); từ 05/12/2026 ở `grocerly-v2-kltn.onrender.com` (D-072); luồng deploy ở §3.2 |
 | CI/CD | GitHub Actions, sáu chặng: build (cài thư viện, `manage.py check`, kiểm migration), lint và phân tích tĩnh, test kèm độ phủ, quét secret, quét thư viện có lỗ hổng trong `requirements.txt` bằng pip-audit (D-052), deploy. Chặng deploy chỉ chạy khi `main` có commit mới: gọi deploy hook của Render rồi chờ tới khi `/api/v1/health/` trả đúng commit vừa test (D-019, D-034, D-036). Riêng workflow `health.yml` gọi `/api/v1/health/` mỗi giờ, host không trả lời đúng thì run đỏ và GitHub gửi thư (D-053) |
 | Log ứng dụng | Logger `django` in ra stderr cả khi `DEBUG` tắt: lỗi 500 kèm traceback, 404 và 403 một dòng; logger `core` in cảnh báo của cửa hàng, hiện có một loại là số tiền VNPay báo khác giá đơn (L-34); xem và tìm ở trang Logs của Render (D-038) |
 | CSDL đám mây | Neon (Serverless Postgres) |
@@ -158,6 +158,11 @@ tự lấy commit đó từ GitHub, chạy `build.sh` rồi mới chuyển sang 
 `deploy` hỏi `/api/v1/health/` mỗi 20 giây, tối đa 15 phút, tới khi thấy đúng commit
 (D-036). Khách đi qua VNPay bằng trình duyệt rồi quay về `vnpay_return`, còn IPN thì
 VNPay gọi thẳng server.
+
+Từ 05/12/2026 web service nằm trong tài khoản Render của TLCN, ở
+`grocerly-v2-kltn.onrender.com`, vì Google từ chối gọi Gemini từ dịch vụ trong
+tài khoản KLTN (L-98). Database, nơi lưu ảnh và biến môi trường vẫn là của KLTN.
+Dịch vụ cũ `grocerly-v2.onrender.com` chỉ còn trả 307 sang địa chỉ mới (D-072).
 
 > **Nợ thiết kế:** danh sách giao diện ở §2 và bảng công cụ ở §3.1 vẫn là bảng
 > tóm tắt kế thừa từ TLCN, chưa kiểm lại từng dòng với mã nguồn. Xem

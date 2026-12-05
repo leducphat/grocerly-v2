@@ -316,9 +316,10 @@ GEMINI_SKIP_SECONDS = 5 * 60
 # Errors that mean "this model cannot answer right now, try another one":
 # ServerError covers 500, 503 and the 504 a deadline raises; TooManyRequests is
 # the 429 of the quota. FailedPrecondition is the 400 "User location is not
-# supported": on 05/12/2026 Google refused gemini-3.5-flash-lite from the host's
-# IP but still let gemini-3.1-flash-lite answer from the same IP (L-98), so
-# another model can fix it. Anything else (other 400s, 403 wrong key, 404 wrong
+# supported" (L-98). It was added when the host seemed to be refused for one
+# model only; in fact Google refused all four, and the fix was moving the host
+# (D-072). It stays: trying the other models costs about two seconds, and the
+# customer gets the same "connection trouble" answer in the end. Anything else (other 400s, 403 wrong key, 404 wrong
 # model name) is a mistake on our side that another model would not fix, so it
 # is not hidden behind a fallback.
 MODEL_ERRORS = (

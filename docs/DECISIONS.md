@@ -2578,7 +2578,7 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Câu báo hết quota bỏ con số "500 tin nhắn mỗi ngày", vì quota giờ là tổng của bốn model. Câu này chỉ hiện khi model thử cuối cùng báo 429.
 - Câu trả lời có thể đến từ model khác nhau giữa các tin nhắn; giọng văn có thể khác đôi chút. Log server ghi model nào hỏng.
 - SRS UC-15, SDD §4.2 viết lại theo cách làm này; test ở `store_api/tests/test_gemini_fallback.py`. Muốn đổi thứ tự hay thêm model thì sửa `GEMINI_MODELS` và đo lại.
-- Bổ sung 05/12/2026 (L-98): lỗi 400 `FailedPrecondition` "User location is not supported" cũng chuyển sang model kế tiếp. Quy tắc "400 thì dừng ngay" ở trên giả định một lỗi 400 hỏng như nhau ở mọi model, nhưng lỗi này không như vậy: từ IP của host, Google từ chối 3.5 flash lite mà vẫn cho 3.1 flash lite trả lời. Lớp này còn gồm vài lỗi 400 khác của Google cùng kiểu điều kiện chưa đủ, ví dụ gói miễn phí không dùng được ở nước của người gọi; các lỗi đó giờ cũng được thử qua cả bốn model rồi mới ra câu báo trục trặc kết nối, chậm hơn một chút nhưng vẫn đúng. Các lớp 400 khác (`InvalidArgument` khi sai key, sai yêu cầu) và 404 sai tên model vẫn dừng ngay. Không đổi thứ tự `GEMINI_MODELS`: model bị chặn nằm trong cache 5 phút như model quá tải, nên cứ 5 phút chỉ một tin nhắn tốn thêm một lần bị từ chối, khoảng 0,6 giây.
+- Bổ sung 05/12/2026 (L-98): lỗi 400 `FailedPrecondition` "User location is not supported" cũng chuyển sang model kế tiếp. Lúc thêm, AI tưởng Google chỉ chặn 3.5 flash lite từ host vì host Tiểu luận gọi 3.1 flash lite vẫn chạy; deploy xong thì thấy cả bốn model đều bị chặn, và lỗi được xử lý bằng cách chuyển host (D-072). Vẫn giữ vì không hại: cả bốn bị chặn thì khách vẫn nhận câu trục trặc kết nối, chỉ chậm thêm khoảng hai giây. Có dấu hiệu lượt bị từ chối vẫn bị tính vào quota miễn phí của model, nên host bị chặn lâu thì nên chuyển sớm. Lớp này còn gồm vài lỗi 400 khác của Google cùng kiểu điều kiện chưa đủ, ví dụ gói miễn phí không dùng được ở nước của người gọi; các lỗi đó giờ cũng được thử qua cả bốn model rồi mới ra câu báo trục trặc kết nối, chậm hơn một chút nhưng vẫn đúng. Các lớp 400 khác (`InvalidArgument` khi sai key, sai yêu cầu) và 404 sai tên model vẫn dừng ngay. Không đổi thứ tự `GEMINI_MODELS`: model bị chặn nằm trong cache 5 phút như model quá tải, nên cứ 5 phút chỉ một tin nhắn tốn thêm một lần bị từ chối, khoảng 0,6 giây.
 
 ## D-061 · Sáu use case mới mang mã UC-27 → UC-32; acceptance criteria chép từ báo cáo vào SRS
 
@@ -2836,6 +2836,41 @@ Chọn cách 3. Bộ 30 câu giữ nguyên. Các câu mới (N1 - N8, cùng B3 v
 **Hệ quả.**
 - `manage.py createsuperuser` vẫn tạo được email trùng chỉ khác chữ hoa, vì lệnh này không qua form. Chỉ quản trị viên dùng lệnh này, và đăng nhập vẫn không lỗi.
 - `email__iexact` không dùng được chỉ mục `unique` của cột email, nên mỗi lần đăng nhập đọc cả bảng người dùng. Với vài chục tài khoản thì không đáng kể; nếu bảng lớn thì cần chỉ mục trên `Lower("email")`.
+
+## D-072 · L-98: host chuyển sang một dịch vụ trong tài khoản Render của TLCN; địa chỉ cũ giữ làm trang chuyển hướng
+
+- **Ngày:** 05/12/2026
+- **Trạng thái:** Đã chốt (sinh viên tạo dịch vụ mới và chọn giữ địa chỉ cũ bằng chuyển hướng, 05/12/2026)
+
+**Bối cảnh.** Từ 15:29 ngày 05/12/2026 Google từ chối mọi lời gọi Gemini từ host với lỗi 400 "User location is not supported for the API use" (L-98). Ở máy sinh viên và trên host TLCN vẫn gọi được. Các phép thử trong ngày, đều trên Render Singapore:
+
+- restart và deploy lại: vẫn bị chặn;
+- dùng key Gemini của TLCN trên host KLTN: vẫn bị chặn;
+- cả bốn model trong `GEMINI_MODELS`: đều bị chặn (log sau khi deploy PR #37);
+- build lại với `grpcio` 1.85.3, bản đang chạy được ở máy, thay cho 1.86.0: vẫn bị chặn;
+- dịch vụ mới trên một tài khoản Render mới tạo: vẫn bị chặn;
+- dịch vụ mới trên tài khoản Render của TLCN, cùng repo, cùng biến môi trường và cùng database Neon của KLTN: gọi được, mỗi câu trả lời 2,6 đến 5 giây.
+
+Hai host KLTN và TLCN ra Internet qua cùng hai dải IP. Vì sao Google phân biệt theo tài khoản Render thì chưa biết; mục này chỉ dựa vào kết quả các phép thử trên.
+
+**Phương án đã cân nhắc**
+
+1. *Dời host sang region Oregon trong tài khoản KLTN.* Chưa thử. Có thể chạy được vì IP ở Mỹ, nhưng database Neon ở Singapore nên mỗi trang chậm thêm, và vẫn phải đổi URL.
+2. *Mua Dedicated IP của Render.* Tốn tiền mà không chắc Google xếp IP mới vào vị trí được hỗ trợ.
+3. *Dịch vụ mới trong tài khoản Render của TLCN.* Đã thử và chạy được. D-034 từng bác phương án này vì 750 giờ miễn phí mỗi tháng tính chung cho cả workspace.
+4. *Demo bằng bản chạy ở máy.* Chạy được, nhưng bản chạy thật là minh chứng của TC2.6 và của thực nghiệm người dùng.
+
+Về địa chỉ: Render không cho đổi tên miền `onrender.com` của một dịch vụ, đổi tên dịch vụ cũng không đổi URL, nên dịch vụ mới phải mang tên `grocerly-v2-kltn`. Muốn lấy lại `grocerly-v2` thì phải xóa hẳn dịch vụ cũ rồi tạo lại, và không có gì bảo đảm Render nhả cái tên đó. Cách còn lại là giữ dịch vụ cũ làm trang chuyển hướng.
+
+**Quyết định.** Phương án 3. Bản chạy thật là https://grocerly-v2-kltn.onrender.com. Dịch vụ cũ `grocerly-v2` trong tài khoản KLTN đổi Build Command thành `echo redirect only` và Start Command thành một dòng `python -c` chạy `http.server` của Python, trả 307 về địa chỉ mới, giữ nguyên đường dẫn và tham số. CI (`ci.yml`, chặng deploy) và `health.yml` gọi thẳng địa chỉ mới vì `curl` ở đó không đi theo chuyển hướng; secret `RENDER_DEPLOY_HOOK_URL` của environment `production` đổi sang deploy hook của dịch vụ mới, Auto-Deploy vẫn tắt như D-034.
+
+**Lý do.** Đây là phương án duy nhất đã thử mà chạy được. Database, Cloudinary, key Gemini và mọi biến môi trường vẫn là của KLTN, nên điều D-002 bảo vệ - dữ liệu của TLCN đã chấm điểm không bị chạm tới - vẫn giữ; hai đồ án chỉ chung tài khoản Render, mỗi bên một dịch vụ. Lo ngại giờ miễn phí của D-034 nhẹ hơn lúc đó: dịch vụ ngủ sau 15 phút không có request, và `health.yml` đánh thức nó mỗi giờ, nên KLTN dùng khoảng 190 giờ một tháng cộng thời gian có người dùng. Giữ địa chỉ cũ bằng chuyển hướng thì link trong báo cáo, slide và tài liệu vẫn mở được, không phải sửa, và không có rủi ro mất tên như khi xóa dịch vụ.
+
+**Hệ quả.**
+- 750 giờ miễn phí của tài khoản TLCN giờ chia cho `grocerly-ecom` và `grocerly-v2-kltn`. Nếu thiếu giờ thì tạm dừng `grocerly-ecom`; tạm dừng không đổi dữ liệu của TLCN.
+- Người mở địa chỉ cũ lần đầu có thể phải chờ hai dịch vụ khởi động, mỗi cái khoảng một phút. Trước buổi demo và buổi bảo vệ nên mở trước địa chỉ mới.
+- Render MCP của AI chỉ thấy tài khoản KLTN, nên log của dịch vụ mới phải xem trên dashboard của tài khoản TLCN.
+- Nếu Google cũng chặn tài khoản TLCN thì còn phương án 1 và 2; code chuyển model của D-060 không cứu được lỗi này.
 
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
