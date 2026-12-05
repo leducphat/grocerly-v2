@@ -33,40 +33,33 @@
                 </div>
             </div>
             <nav>
+                {% comment %} L-102: an item is lit by the name of the page's route, so the
+                add and edit product pages light "Products" and an order lights "Orders".
+                "Add product" and "Store page" are no longer in the menu: the product list
+                and the dashboard have the add button, and the store page is a seller's
+                profile from the multi-seller theme; its URL still answers (D-073).
+                {% endcomment %}
+                {% with page=request.resolver_match.url_name %}
                 <ul class="menu-aside">
-                    <li class="menu-item {% if '/useradmin/dashboard/' in request.path %}active{% endif %}">
-                        <a class="menu-link" href="/useradmin/">
+                    <li class="menu-item{% if page == 'dashboard' %} active{% endif %}">
+                        <a class="menu-link" href="{% url 'useradmin:dashboard' %}">
                             <i class="icon material-icons md-home"></i>
                             <span class="text">{% trans "Dashboard" %}</span>
                         </a>
                     </li>
-                    <li class="menu-item {% if '/useradmin/products/' in request.path %}active{% endif %}">
+                    <li class="menu-item{% if page == 'dashboard-products' or page == 'dashboard-add-products' or page == 'dashboard-edit-products' %} active{% endif %}">
                         <a class="menu-link" href="{% url 'useradmin:dashboard-products' %}">
                             <i class="icon material-icons md-shopping_bag"></i>
-
                             <span class="text">{% trans "Products" %}</span>
                         </a>
                     </li>
-                    <li class="menu-item {% if '/useradmin/orders/' in request.path %}active{% endif %}">
+                    <li class="menu-item{% if page == 'orders' or page == 'order_detail' %} active{% endif %}">
                         <a class="menu-link" href="{% url 'useradmin:orders' %}">
                             <i class="icon material-icons md-shopping_cart"></i>
                             <span class="text">{% trans "Orders" %}</span>
                         </a>
                     </li>
-                    <li class="menu-item">
-                        <a class="menu-link" href="{% url 'useradmin:shop_page' %}">
-                            <i class="icon material-icons md-store"></i>
-                            <span class="text">{% trans "Store page" %}</span>
-                        </a>
-                    </li>
-                    <li class="menu-item ">
-                        <a class="menu-link" href="{% url 'useradmin:dashboard-add-products' %}">
-                            <i class="icon material-icons md-add_box"></i>
-                            <span class="text">{% trans "Add product" %}</span>
-                        </a>
-                    </li>
-
-                    <li class="menu-item">
+                    <li class="menu-item{% if page == 'reviews' %} active{% endif %}">
                         <a class="menu-link" href="{% url 'useradmin:reviews' %}">
                             <i class="icon material-icons md-comment"></i>
                             <span class="text">{% trans "Reviews" %}</span>
@@ -75,13 +68,13 @@
                 </ul>
                 <hr />
                 <ul class="menu-aside">
-                    <li class="menu-item">
+                    <li class="menu-item{% if page == 'settings' %} active{% endif %}">
                         <a class="menu-link" href="{% url 'useradmin:settings' %}">
                             <i class="icon material-icons md-settings"></i>
                             <span class="text">{% trans "Profile settings" %}</span>
                         </a>
                     </li>
-                    <li class="menu-item">
+                    <li class="menu-item{% if page == 'change_password' %} active{% endif %}">
                         <a class="menu-link" href="{% url 'useradmin:change_password' %}">
                             <i class="icon material-icons md-lock"></i>
                             <span class="text">{% trans "Change password" %}</span>
@@ -95,6 +88,7 @@
                         </a>
                     </li>
                 </ul>
+                {% endwith %}
                 <br />
                 <br />
             </nav>

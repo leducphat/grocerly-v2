@@ -13,6 +13,8 @@ urlpatterns = [
     path("orders/", views.orders, name="orders"),
     path("order_detail/<oid>/", views.order_detail, name="order_detail"),
     path("change_order_status/<oid>/", views.change_order_status, name="change_order_status"),
+    # Not linked from the menu any more: a seller profile page from the multi-seller
+    # theme. Kept reachable on purpose, see D-073 (L-102).
     path("shop_page/", views.shop_page, name="shop_page"),
     path("reviews/", views.reviews, name="reviews"),
     path("settings/", views.settings, name="settings"),

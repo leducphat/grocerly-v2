@@ -36,11 +36,14 @@
                         theme's wide padding, so at 375, 768 and 1024 px it showed one or two digits
                         of the stock ("20" for 200). It now has a small padding and at least 5rem,
                         enough for five digits; the button goes under it when the column is
-                        narrower than both. {% endcomment %}
+                        narrower than both. L-101: the button kept the theme's wide padding, so
+                        the column was too narrow for both up to about 1360 px, a laptop at 150%
+                        included. With px-1 it is 32 px wide and both fit from 1200 px.
+                        {% endcomment %}
                         <label for="stock-{{p.p_id}}" class="form-label small mb-1">{% trans "Stock" %}</label>
                         <div class="d-flex flex-wrap gap-1">
                             <input type="number" min="0" id="stock-{{p.p_id}}" class="form-control form-control-sm px-2 stock-input-{{p.p_id}}" style="flex: 1 1 0; min-width: 5rem;" value="{{ p.stock_count|default:0 }}">
-                            <button class="btn btn-outline-primary update-stock-btn" data-pid="{{p.p_id}}" type="button" aria-label="{% trans 'Save' %}"><i class="material-icons md-check"></i></button>
+                            <button class="btn btn-outline-primary px-1 update-stock-btn" data-pid="{{p.p_id}}" type="button" aria-label="{% trans 'Save' %}"><i class="material-icons md-check"></i></button>
                         </div>
                         <small class="text-success stock-msg-{{p.p_id}}" style="display:none;">{% trans "Saved" %}</small>
                     </div>

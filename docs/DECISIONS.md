@@ -2872,6 +2872,27 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 - Render MCP của AI chỉ thấy tài khoản KLTN, nên log của dịch vụ mới phải xem trên dashboard của tài khoản TLCN.
 - Nếu Google cũng chặn tài khoản TLCN thì còn phương án 1 và 2; code chuyển model của D-060 không cứu được lỗi này.
 
+## D-073 · L-102: "Trang cửa hàng" của nhân viên chỉ ẩn khỏi menu, route và view giữ nguyên
+
+- **Ngày:** 05/12/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn chỉ ẩn, 05/12/2026)
+
+**Bối cảnh.** Menu trang nhân viên có mục "Trang cửa hàng" (`useradmin:shop_page`). Đó là trang hồ sơ người bán của theme nhiều người bán: ảnh bìa, avatar và liên hệ của chính nhân viên đang đăng nhập, ô "Đã bán / Doanh thu" trùng với Bảng điều khiển, và lưới "Sản phẩm bạn đã thêm" lọc `Product` theo người tạo. Grocerly là một cửa hàng (D-015), sản phẩm là của cửa hàng chứ không của từng nhân viên, và SRS không có use case nào cho trang này. Sinh viên thấy nó khi rà menu ngày 05/12/2026 (L-102).
+
+**Phương án đã cân nhắc**
+
+1. *Gỡ hẳn trang:* xóa view, route, template và ba test của nó, sửa câu nhắc `shop_page` ở D-033. Repo sạch hơn, nhưng đụng vào code và test đang chạy đúng, và D-033 phải viết lại.
+2. *Chỉ bỏ mục khỏi menu,* giữ view, route, template và test. Thay đổi một chỗ, đảo ngược được.
+
+**Quyết định.** Phương án 2. Trang không còn đường dẫn nào trên giao diện, nhưng mở thẳng `/vi/useradmin/shop_page/` vẫn được, vẫn chỉ cho nhân viên (`@admin_required`). `urls.py` có comment trỏ về mục này.
+
+**Lý do.** Trang không sai, chỉ thừa. Phạm vi KLTN là làm chắc phần đã có, nên chọn thay đổi nhỏ nhất bỏ được cái thừa khỏi mắt người dùng. Doanh thu của trang vẫn tính bằng `revenue_orders()` như Bảng điều khiển (D-033), nên giữ lại không để sót số sai nào.
+
+**Hệ quả.**
+- Repo còn một route không có link. Ai đọc `urls.py` thấy `shop_page` thì comment ở đó và mục này giải thích vì sao.
+- Ba test của trang (`test_dashboard.py` hai ca, `test_settings.py` một ca) vẫn chạy; `test_menu.py` thêm một ca kiểm đường dẫn vẫn mở được và một ca kiểm menu không còn link tới nó.
+- Muốn gỡ hẳn sau này thì làm theo phương án 1, không ảnh hưởng gì khác.
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 
