@@ -1,14 +1,15 @@
 # Grocerly
 
-![Grocerly](https://grocerly-v2.onrender.com/static/assets/imgs/theme/logo.png)
+![Grocerly](https://grocerly-v2-kltn.onrender.com/static/assets/imgs/theme/logo.png)
 
 Website bán thực phẩm của một cửa hàng, có trợ lý AI (Google Gemini) giúp khách
 tìm sản phẩm, thêm vào giỏ và đi tới thanh toán bằng hội thoại. Mã nguồn khóa
 luận tốt nghiệp, phát triển tiếp từ
 [tiểu luận chuyên ngành](https://github.com/leducphat/grocerly-ecom).
 
-Bản đang chạy: <https://grocerly-v2.onrender.com> (gói miễn phí, lần mở đầu có
-thể mất khoảng nửa phút).
+Bản đang chạy: <https://grocerly-v2-kltn.onrender.com> (gói miễn phí, lần mở đầu
+có thể mất khoảng nửa phút). Địa chỉ cũ <https://grocerly-v2.onrender.com> vẫn
+mở được và tự chuyển sang địa chỉ này.
 
 ## Chức năng
 

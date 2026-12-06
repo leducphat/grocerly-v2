@@ -1693,6 +1693,16 @@ dòng trong lịch sử chạy của GitHub Actions.
   `HMACSHA512`; hai ô sau phải giữ như vậy vì `vnpay_ipn` chỉ đọc `request.GET` và
   `core/vnpay.py` ký bằng HMAC-SHA512. Thông báo "Link thanh toán chuyển sang hệ thống mới" ở
   trang đăng nhập nói về tính năng tạo link thanh toán, đồ án không dùng.
+- *Bổ sung 06/12/2026 (L-99):* hai gạch trên không còn đúng. Tối 05/12/2026
+  VNPay chặn merchant cấp ngày 15/10/2026 (lỗi 71, kể cả khi ký sai). Trang
+  `TerminalEdit.htm` và merchant admin cũ đã chuyển sang `doitac-test.vnpaytest.vn`,
+  đăng nhập bằng VNPAY ID, tài khoản merchant cũ không còn ở đó. SV đăng ký merchant
+  sandbox mới tại `https://pay.vnpaytest.vn/dev-registration`; URL IPN
+  (`https://grocerly-v2-kltn.onrender.com/vi/payment/vnpay_ipn/`) điền ngay trong
+  form đăng ký, VNPay gửi thông tin merchant qua mail. Sandbox giờ ở
+  `sandbox.vnpaytest.vn`, nên `VNPAY_PAYMENT_URL` và `VNPAY_API_URL` đổi theo
+  (`.env.example`). Chỉ thay bốn biến VNPay, code không đổi. Thanh toán thẻ thử NCB
+  trên host thành công ngày 06/12/2026.
 - Bỏ bộ kịch bản SIT, SV chốt ngày 15/10/2026. VNPay chỉ đòi SIT trước khi cấp
   merchant thật, còn KLTN chỉ dùng sandbox, và rubric không nhắc tới SIT. Trang SIT
   lại không nhận mật khẩu đăng ký merchant (đòi đủ chữ thường, in hoa, số, ký tự đặc

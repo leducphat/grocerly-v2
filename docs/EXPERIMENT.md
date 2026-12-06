@@ -7,7 +7,9 @@ D-017, việc gộp phỏng vấn vào buổi thử theo D-013.
 - **Lịch:** Tuần 11 (23/11 - 29/11/2026). Lỗi người thử gặp thì sửa ở Tuần 12;
   không có vòng đo lại.
 - **Hình thức:** gặp trực tiếp, người thử dùng laptop của sinh viên, thử trên bản
-  đang chạy tại https://grocerly-v2.onrender.com.
+  đang chạy tại https://grocerly-v2-kltn.onrender.com. Bản kế hoạch đầu ghi
+  https://grocerly-v2.onrender.com; host chuyển địa chỉ ngày 05/12/2026, trước
+  buổi thử đầu tiên (D-072).
 
 ## 1. Đo cái gì
 
@@ -52,7 +54,7 @@ SUS ≥ 68), dù không cam kết mức đó.
 
 **Trước mỗi buổi, khoảng 15 phút:**
 
-1. Mở https://grocerly-v2.onrender.com/vi/ để đánh thức host (lần mở đầu có thể mất
+1. Mở https://grocerly-v2-kltn.onrender.com/vi/ để đánh thức host (lần mở đầu có thể mất
    gần một phút), rồi mở `/api/v1/health/`, phải thấy `"status":"ok"`.
 2. Gửi trợ lý một câu thử, ví dụ "có bán dưa hấu không". Trợ lý báo hết lượt hoặc
    quá tải thì dời buổi. Hai buổi cùng ngày cách nhau ít nhất một giờ, vì Gemini
