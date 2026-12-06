@@ -4,7 +4,8 @@
 > chức năng (§2) đã đối chiếu với mã nguồn; phần metric và KPI (§5) có mục chất
 > lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026; số đo
 > trợ lý AI cập nhật 01/12/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
-> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 02/12/2026). Bản trình
+> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 02/12/2026; dòng SUS thay
+> bằng nhận xét ghi chép ngày 06/12/2026, D-065). Bản trình
 > ký là file Word soạn từ file này, viết lại cho GVHD đọc, không dùng mã tra cứu của
 > repo.
 
@@ -273,8 +274,8 @@ metric thời gian đo ngày 29/11/2026, riêng thời gian hoạt động đế
 | TC2.6 | Thời gian từ merge tới khi host chạy commit mới | Log CI, health trả SHA | ≤ 30 phút | Khoảng 4 phút |
 | TC2.6 | Giám sát sau deploy | Cấu hình | Health check | Health check, log lỗi ra Render, `health.yml` gọi mỗi giờ và gửi thư khi đỏ |
 | TC2.7 | Người dùng thật thuộc nhóm đối tượng | Danh sách ẩn danh, biên bản | ≥ 3, nhắm 5 | Chưa làm, dự kiến trước 20/12/2026 |
-| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | Chưa làm, dự kiến trước 20/12/2026; trùng KPI thứ hai ở §5.2 |
-| TC2.7 | Điểm SUS | Phiếu SUS 10 câu | ≥ 55 | Chưa làm, dự kiến trước 20/12/2026 |
+| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | Chưa làm, dự kiến trước 20/12/2026; mỗi người một tác vụ nên trùng KPI thứ hai ở §5.2 |
+| TC2.7 | Đánh giá của người thử | Nhận xét ghi trong biên bản, kèm một câu chấm 1 - 10 | Có ghi chép cho mọi người thử; điểm 1 - 10 không đặt ngưỡng | Chưa làm, dự kiến trước 20/12/2026. Thay dòng SUS ≥ 55 từ 06/12/2026 (D-065) |
 | TC2.7 | Vòng cải tiến có đo lại | Báo cáo thực nghiệm | Không cam kết | Lỗi người thử gặp thì ghi vào `ISSUES.md` và sửa nếu kịp |
 | TC1 | Bên liên quan được phỏng vấn | Biên bản phần phỏng vấn của buổi thực nghiệm | ≥ 1, nhắm 3 | Chưa làm, dự kiến trước 20/12/2026 |
 | TC1 | Giải pháp hiện có được so sánh | `SRS.md` §1.1, báo cáo mục 1.1 | ≥ 2 | 3: Bách Hóa Xanh, Co.op Online, Shopee |
@@ -325,8 +326,8 @@ trong Django admin ở dạng gốc, L-85 làm trang đăng ký lỗi 500 khi t�
 chữ hoa. Cả bốn sửa và lên host ngày 01/12/2026 (PR #33); từ đó không còn lỗi mở.
 
 **Ý kiến bên liên quan** (D-013). Không làm đợt khảo sát riêng. Mỗi buổi thực
-nghiệm dành khoảng 5 phút đầu hỏi người thử về thói quen mua thực phẩm, rồi mới làm
-tác vụ và chấm SUS; biên bản ghi tách hai phần. Vì vậy số bên liên quan bằng số
+nghiệm dành vài phút đầu hỏi người thử về thói quen mua thực phẩm, rồi mới làm
+tác vụ; biên bản ghi tách hai phần. Vì vậy số bên liên quan bằng số
 người thử, và dữ liệu nhu cầu tới sau ngày chốt KPI: phần phỏng vấn dùng để kiểm
 chứng lại ba KPI ở §5.2, không dùng để chọn KPI.
 

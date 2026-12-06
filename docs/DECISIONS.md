@@ -2692,7 +2692,7 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 ## D-065 · Thực nghiệm gặp trực tiếp trên host, tài khoản đăng nhập sẵn, trả tiền khi nhận hàng, không có vòng đo lại
 
 - **Ngày:** 22/11/2026
-- **Trạng thái:** Đã chốt phần hình thức, phương thức trả tiền và việc bỏ vòng đo lại (sinh viên chọn 22/11/2026); phần tài khoản đăng nhập sẵn, cách bấm giờ và quy tắc tính thất bại là Đề xuất, chờ sinh viên duyệt
+- **Trạng thái:** Đã chốt phần hình thức, phương thức trả tiền và việc bỏ vòng đo lại (sinh viên chọn 22/11/2026); tài khoản đăng nhập sẵn, cách bấm giờ và quy tắc tính thất bại giữ nguyên trong bản rút gọn sinh viên chọn ngày 06/12/2026 (xem đoạn cuối)
 
 **Bối cảnh.** P-25 phải chạy ở Tuần 11 và đo hai KPI còn trống của bản cam kết (người thử tự đặt xong đơn, thời gian tìm tới đặt hàng) cùng các chỉ số của TC2.7. Bản cam kết đã định nghĩa KPI nhưng chưa nói buổi thử diễn ra thế nào. Thiết kế đầy đủ ở `EXPERIMENT.md`.
 
@@ -2711,6 +2711,15 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Đơn thử nằm trong database của host. Sau buổi, nhân viên chuyển sang Đã hủy; đơn hủy từ Đang xử lý không đụng tồn kho (D-032, D-033) và không vào doanh thu, nhưng số đơn trên trang thống kê của tuần đó có các đơn này.
 - Trợ lý dùng Gemini gói miễn phí, chung quota với host. Trước mỗi buổi thử một câu; hai buổi cùng ngày cách nhau ít nhất một giờ.
 - Đề cương và báo cáo đã sửa ngày 22/11/2026 cho khớp việc bỏ vòng đo lại (mục 5.3 thành "Các lỗi phát hiện và chỉnh sửa").
+
+**Rút gọn ngày 06/12/2026 (sinh viên chọn), trước buổi thử đầu tiên.** Bản 22/11 có ba tác vụ, 6 câu phỏng vấn và phiếu SUS 10 câu, mất 20 - 25 phút; đọc lại thì câu hỏi nghe như tra hỏi, buổi dài so với điều cần đo. Bản mới:
+
+- Một tác vụ: nhờ trợ lý AI mua 2 đùi bò và 1 dưa hấu rồi đặt hàng, trả tiền khi nhận hàng. Bỏ tác vụ tìm rau không dùng trợ lý và tác vụ xem lại đơn; hai tác vụ này không đo KPI nào.
+- 3 câu hỏi làm quen hỏi như nói chuyện thay cho 6 câu phỏng vấn; vẫn là ghi chép bên liên quan của TC1 (D-013).
+- Bỏ phiếu SUS, thay bằng câu hỏi cảm nhận ghi gần nguyên văn và một câu chấm 1 - 10, không đặt ngưỡng. Rubric TC2.7 Mức 3 nhận "điểm SUS ≥ 55 hoặc chỉ có nhận xét định tính được ghi chép", và TC2.7 nhắm Mức 3. Thang 1 - 10 là sinh viên chọn.
+- Giữ bấm giờ và quy tắc tính thất bại, vì hai KPI của bản cam kết đo bằng chúng.
+
+Hệ quả: tỉ lệ hoàn thành tác vụ của TC2.7 trùng KPI "người thử tự đặt xong đơn". Không có SUS hay thang đo chuẩn tương đương nên TC2.7 dừng ở Mức 3 kể cả khi đủ 5 người. Bản cam kết bỏ dòng SUS ≥ 55 và nộp lại trên portal trước 16:49 ngày 12/12/2026.
 
 ## D-066 · L-82 sửa bằng lời dặn Gemini giữ đúng số khách xin, đo bằng `ai_eval`
 
