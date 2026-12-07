@@ -4,9 +4,11 @@ Thiết kế buổi thực nghiệm, viết xong trước buổi đầu tiên: �
 mẫu biên bản. Lý do của từng lựa chọn ở D-065; số người theo D-017, việc gộp
 phỏng vấn vào buổi thử theo D-013.
 
-- **Lịch:** từ 06/12/2026, xong trước 20/12/2026 (phản biện 23/12). Bản đầu định
-  chạy ở Tuần 11 nhưng chưa tìm được người. Lỗi người thử gặp thì ghi vào
-  `ISSUES.md` và sửa nếu kịp; không có vòng đo lại.
+- **Lịch:** 07/12 - 13/12/2026 (Tuần 13): hai người tối 07/12, một hoặc hai người
+  ngày 08/12. GVHD nhắn ngày 07/12/2026 cần bản báo cáo hoàn thiện cuối tuần này
+  hoặc tuần sau, nên lịch cũ "xong trước 20/12" dồn lại. Bản đầu định chạy ở Tuần
+  11 nhưng chưa tìm được người. Lỗi người thử gặp thì ghi vào `ISSUES.md` và sửa
+  nếu kịp; không có vòng đo lại.
 - **Hình thức:** gặp trực tiếp, người thử dùng laptop của sinh viên, thử trên bản
   đang chạy tại https://grocerly-v2-kltn.onrender.com. Bản kế hoạch đầu ghi
   https://grocerly-v2.onrender.com; host chuyển địa chỉ ngày 05/12/2026, trước
@@ -49,10 +51,9 @@ của TC2.7; câu chấm 1 - 10 chỉ là số liệu kèm theo, không phải t
 **Một lần, trước buổi đầu:**
 
 - Tạo trên host một tài khoản khách cho mỗi người thử bằng trang Đăng ký, email dạng
-  `nt1.grocerly@...`. Hồ sơ để trống, để người thử tự gõ thông tin giao hàng.
-- In mỗi người một tờ thông tin giao hàng: họ tên "Người thử 1" (đổi số theo mã),
-  địa chỉ "1 Võ Văn Ngân, phường Linh Chiểu, TP. Thủ Đức". Người thử chép từ tờ
-  này, không dùng thông tin thật của mình.
+  `nt1.grocerly@...`. Hồ sơ để trống. Trang thông tin giao hàng tự điền họ tên theo
+  tên tài khoản và email, số điện thoại không bắt buộc, nên người thử chỉ phải gõ
+  địa chỉ.
 - Kiểm tồn kho đùi bò còn ít nhất 2 phần và dưa hấu ít nhất 1 trái cho mỗi người
   thử. Đơn Đang xử lý chưa trừ kho (D-032), nên buổi trước không làm hụt hàng của
   buổi sau.
@@ -71,20 +72,21 @@ của TC2.7; câu chấm 1 - 10 chỉ là số liệu kèm theo, không phải t
 
 **Mở đầu (1 phút).**
 
-> "Mình làm khóa luận về một web bán đồ ăn có trợ lý AI, nhờ bạn dùng thử rồi cho
+> "Mình làm khóa luận về một web bán thực phẩm có trợ lý AI, nhờ bạn dùng thử rồi cho
 > mình biết cảm nhận. Mình chỉ ghi chép, không quay, không ghi tên bạn. Bạn dừng
 > lúc nào cũng được."
 
 **Làm quen (3 phút).** Hỏi như nói chuyện, ghi lại ý chính:
 
-1. Bạn có hay mua đồ ăn online không, thường mua ở đâu?
+1. Bạn có hay mua thực phẩm online không, thường mua ở đâu?
 2. Mua online có gì làm bạn thấy phiền không?
 3. Bạn từng hỏi chatbot khi mua hàng chưa, thấy sao?
 
-**Dùng thử (5 - 10 phút).** Đọc câu dưới, đưa kèm tờ thông tin giao hàng:
+**Dùng thử (5 - 10 phút).** Đọc câu dưới:
 
 > "Bạn thử nhờ trợ lý AI mua 2 phần đùi bò với 1 trái dưa hấu, rồi đặt hàng, chọn
-> trả tiền khi nhận hàng nhé."
+> trả tiền khi nhận hàng nhé. Tới chỗ địa chỉ thì bạn ghi đại một địa chỉ nào đó,
+> đừng ghi địa chỉ thật."
 
 - **Bấm giờ** từ lúc đọc xong, màn hình ở trang chủ, tới lúc trang đặt hàng thành
   công hiện ra. **Tối đa** 10 phút.

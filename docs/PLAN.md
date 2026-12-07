@@ -60,8 +60,9 @@ lần, và bản cam kết chốt "từ tuần 7 đến tuần 10".
 | Bắt đầu | Tuần 1 | 14/09/2026 – 20/09/2026 | Mốc của khoa. Commit đầu tiên của KLTN là 10/09/2026, trong tuần chuẩn bị |
 | Hết Giai đoạn 0 | Tuần 3 | 28/09/2026 – 04/10/2026 | |
 | **Chốt cam kết sản phẩm + bộ metric** | **Tuần 7 → hết Tuần 10** | 26/10/2026 – **22/11/2026** | **Gate G1 — trễ là *không đủ điều kiện bảo vệ*.** Rubric ghi "từ tuần 7 đến tuần 10", mail của khoa ghi "trước tuần thứ 11"; portal mở mục nộp bản cam kết, hạn 16:49 Thứ Hai 23/11/2026, cần GVHD xác nhận. Hạn cũ 25/10/2026 giữ làm mốc nội bộ để trình GVHD bản đủ metric |
-| Xong thực nghiệm người dùng | Tuần 13 → Tuần 14 | 07/12/2026 – 20/12/2026 | Dời từ Tuần 11 ngày 06/12/2026: tới hết Tuần 12 mới tìm được người thử đầu tiên. Buổi thử bắt đầu từ 06/12/2026 |
-| Hoàn tất báo cáo | Tuần 15 | Trước 23/12/2026 | Kịp cho phản biện. Dời từ Tuần 14 về Tuần 12 ngày 05/11/2026 vì hạn portal 08/12; ngày 06/12/2026 dời sang Tuần 15, vì portal đã dời hạn (đoạn dưới) và chương 5 chờ thực nghiệm |
+| Xong thực nghiệm người dùng | Tuần 13 | 07/12/2026 – 13/12/2026 | Dời từ Tuần 11 ngày 06/12/2026: tới hết Tuần 12 mới tìm được người thử đầu tiên. Ngày 07/12/2026 dồn vào Tuần 13 cho kịp mốc GVHD ở dòng dưới: hai người tối 07/12, một hoặc hai người ngày 08/12 |
+| **Gửi GVHD báo cáo hoàn thiện** | Tuần 13, chậm nhất Tuần 14 | 13/12/2026, chậm nhất 20/12/2026 | GVHD nhắn ngày 07/12/2026: "Các em khẩn trương hoàn thành để cuối tuần này hoặc tuần sau báo cáo hoàn thiện KLTN cho GVHD." Sinh viên nhắm xong trong Tuần 13, Tuần 14 để sửa theo góp ý trước phản biện |
+| Hoàn tất báo cáo | Tuần 15 | Trước 23/12/2026 | Bản đã sửa theo góp ý GVHD, nộp cho phản biện. Dời từ Tuần 14 về Tuần 12 ngày 05/11/2026 vì hạn portal 08/12; ngày 06/12/2026 dời sang Tuần 15, vì portal đã dời hạn (đoạn dưới) và chương 5 chờ thực nghiệm |
 | Kết thúc | Tuần 15 | 21/12/2026 – 27/12/2026 | Tính 15 tuần từ mốc mới; khoa chưa thông báo ngày kết thúc |
 | Phản biện | Tuần 15 | 23/12/2026 | Mốc trên dòng thời gian của portal; báo cáo hội đồng 11/01/2027 |
 

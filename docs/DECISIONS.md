@@ -2721,6 +2721,8 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 
 Hệ quả: tỉ lệ hoàn thành tác vụ của TC2.7 trùng KPI "người thử tự đặt xong đơn". Không có SUS hay thang đo chuẩn tương đương nên TC2.7 dừng ở Mức 3 kể cả khi đủ 5 người. Bản cam kết bỏ dòng SUS ≥ 55 và nộp lại trên portal trước 16:49 ngày 12/12/2026.
 
+**Bỏ tờ thông tin giao hàng ngày 07/12/2026 (sinh viên chọn), trước buổi thử đầu tiên.** Bản 22/11 in cho mỗi người một tờ họ tên và địa chỉ giả để chép, cho người thử khỏi gõ thông tin thật. Xem lại trang thông tin giao hàng thì họ tên và email đã tự điền theo tài khoản, số điện thoại không bắt buộc, chỉ còn ô địa chỉ. Một câu dặn "ghi đại một địa chỉ, đừng ghi địa chỉ thật" lúc đọc tác vụ đủ cho việc đó, người thử tự nghĩ địa chỉ, không phải in giấy. Thời gian nghĩ một địa chỉ vài giây, nhỏ so với ngưỡng 5 phút.
+
 ## D-066 · L-82 sửa bằng lời dặn Gemini giữ đúng số khách xin, đo bằng `ai_eval`
 
 - **Ngày:** 29/11/2026
