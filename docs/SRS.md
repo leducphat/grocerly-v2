@@ -96,7 +96,8 @@ Các mục dưới đây **không thuộc phạm vi KLTN**; chúng được ghi 
 hướng phát triển mở rộng" cuối báo cáo: tìm kiếm full-text và gợi ý từ khóa; thống
 kê đa chiều nâng cao; live chat thời gian thực giữa khách và cửa hàng; mô hình nhiều
 người bán (marketplace); gợi ý sản
-phẩm bằng Machine Learning; ứng dụng di động iOS/Android.
+phẩm bằng Machine Learning; ứng dụng di động iOS/Android; dịch nội dung sản phẩm và
+danh mục sang tiếng Anh.
 
 KLTN tập trung làm chắc phần cốt lõi đã có — xem [`PLAN.md`](PLAN.md) §1.
 
@@ -364,8 +365,8 @@ có mã AC-x.y để test dẫn tới.
 - **Mọi UC có giao diện:** một trang chỉ dùng một ngôn ngữ. Trang `/vi/` không còn
   chữ tiếng Anh, trang `/en/` không còn chữ tiếng Việt, kể cả thông báo sau khi bấm
   nút, câu lỗi của form (cả câu lỗi do Django viết), câu JavaScript hiện ra và câu
-  trả lời JSON mà trang in ra. Tên riêng và dữ liệu (tên sản phẩm, nhà cung cấp,
-  khách) giữ nguyên như đã nhập (L-47, L-55 → L-57, D-056).
+  trả lời JSON mà trang in ra. Tên riêng và dữ liệu (tên sản phẩm, danh mục, nhà
+  cung cấp, khách) giữ nguyên như đã nhập (L-47, L-55 → L-57, D-056).
 - **Mọi UC có giao diện:** trang chỉ hiện nội dung thật của Grocerly, không còn nội
   dung mẫu của theme (cửa hàng, người, sản phẩm, số điện thoại giả, Lorem ipsum).
   Không có form nào gửi về `#`. Trang chính sách bảo mật, điều khoản, hướng dẫn mua
