@@ -2723,6 +2723,8 @@ Hệ quả: tỉ lệ hoàn thành tác vụ của TC2.7 trùng KPI "người th
 
 **Bỏ tờ thông tin giao hàng ngày 07/12/2026 (sinh viên chọn), trước buổi thử đầu tiên.** Bản 22/11 in cho mỗi người một tờ họ tên và địa chỉ giả để chép, cho người thử khỏi gõ thông tin thật. Xem lại trang thông tin giao hàng thì họ tên và email đã tự điền theo tài khoản, số điện thoại không bắt buộc, chỉ còn ô địa chỉ. Một câu dặn "ghi đại một địa chỉ, đừng ghi địa chỉ thật" lúc đọc tác vụ đủ cho việc đó, người thử tự nghĩ địa chỉ, không phải in giấy. Thời gian nghĩ một địa chỉ vài giây, nhỏ so với ngưỡng 5 phút.
 
+**Nới tiêu chí người thử ngày 08/12/2026 (sinh viên chọn), sau buổi NT1.** Tiêu chí cũ đòi người thử đã đặt mua thực phẩm hoặc hàng tạp hóa qua mạng ít nhất một lần trong 3 tháng gần đây. NT1 chỉ mua trực tiếp ở siêu thị, chưa từng mua online, và chỉ nói ra điều đó ở phần làm quen, lúc buổi đã bắt đầu. Ba cách đã xét: nới tiêu chí và tính NT1; giữ tiêu chí, ghi biên bản NT1 nhưng không tính, tìm đủ ba người khác; hoặc tính NT1 mà không sửa tiêu chí. Cách thứ ba làm kế hoạch và biên bản nói khác nhau. Chọn cách thứ nhất: tiêu chí mới là tự đi mua thực phẩm cho bản thân hoặc gia đình, ở chợ, siêu thị hay qua mạng đều được. Lý do: Grocerly bán cho người đi chợ, kể cả người chưa quen mua online, và trợ lý AI được làm ra chính để người như vậy mua được bằng cách nói chuyện. NT1 còn tìm ra L-104, lỗi mà bộ câu đo trợ lý không bắt được. Hệ quả: nhóm người thử rộng hơn bản đầu; báo cáo ghi rõ tiêu chí đã nới sau buổi thứ nhất và ghi người nào chưa từng mua online.
+
 ## D-066 · L-82 sửa bằng lời dặn Gemini giữ đúng số khách xin, đo bằng `ai_eval`
 
 - **Ngày:** 29/11/2026

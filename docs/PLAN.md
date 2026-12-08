@@ -64,7 +64,9 @@ lần, và bản cam kết chốt "từ tuần 7 đến tuần 10".
 | **Gửi GVHD báo cáo hoàn thiện** | Tuần 13, chậm nhất Tuần 14 | 13/12/2026, chậm nhất 20/12/2026 | GVHD nhắn ngày 07/12/2026: "Các em khẩn trương hoàn thành để cuối tuần này hoặc tuần sau báo cáo hoàn thiện KLTN cho GVHD." Sinh viên nhắm xong trong Tuần 13, Tuần 14 để sửa theo góp ý trước phản biện |
 | Hoàn tất báo cáo | Tuần 15 | Trước 23/12/2026 | Bản đã sửa theo góp ý GVHD, nộp cho phản biện. Dời từ Tuần 14 về Tuần 12 ngày 05/11/2026 vì hạn portal 08/12; ngày 06/12/2026 dời sang Tuần 15, vì portal đã dời hạn (đoạn dưới) và chương 5 chờ thực nghiệm |
 | Kết thúc | Tuần 15 | 21/12/2026 – 27/12/2026 | Tính 15 tuần từ mốc mới; khoa chưa thông báo ngày kết thúc |
-| Phản biện | Tuần 15 | 23/12/2026 | Mốc trên dòng thời gian của portal; báo cáo hội đồng 11/01/2027 |
+| Phản biện | Tuần 15 | 23/12/2026 | Mốc trên dòng thời gian của portal |
+| Đăng ký bài kiểm tra đạo văn | Tuần 15 | 20/12/2026 – 25/12/2026 | Mail bộ môn 08/12/2026; đăng ký ở trang Đợt báo cáo trên portal |
+| Báo cáo hội đồng | — | 30/12/2026 | Mốc trên portal từ 08/12/2026, trước đó là 11/01/2027 |
 
 **Hạn nộp hồ sơ trên portal (SV chép ngày 02/11/2026).** Portal mở 13 mục hồ sơ
 chấm điểm, hạn từ 20/11 tới 08/12/2026: mục tiêu đề tài 20/11, bản cam kết và metric
@@ -77,6 +79,9 @@ thể đổi, kiểm lại trên portal trước khi nộp. **Cập nhật 06/12
 portal dời hạn: ba mục cần GVHD xác nhận (mục tiêu, phạm vi, bản cam kết) tới 12/12/2026,
 các mục còn lại 30/12/2026 – 03/01/2027, thêm mục báo cáo cuối cùng hạn 09:53
 31/12/2026. Bảng trên và bảng kế hoạch trong đề cương sửa theo ngày 06/12/2026.
+**Cập nhật 08/12/2026:** bộ môn dời lịch sớm lên để kịp tổ chức hội đồng. Ba mục cần
+GVHD xác nhận giữ hạn 12/12/2026; chín mục minh chứng còn lại hạn 25/12/2026; báo cáo
+cuối cùng hạn 09:53 26/12/2026; báo cáo trùng lặp luận văn portal ghi 25/01/2027.
 
 **Nhịp bắt buộc:** báo cáo tiến độ với GVHD ≥ 1 lần/tuần, nộp lên portal **trước
 17:00 Thứ Sáu** của chính tuần đó (GVHD chốt ngày 14/09/2026). GVHD duyệt báo cáo
@@ -347,4 +352,5 @@ ghi lý do là minh chứng sinh viên nắm được hệ thống; một đặc
 | 46 | 01/12/2026 | SRS §6.1; SDD §1.1 | UC-01, UC-02, UC-22: email không phân biệt chữ hoa, mỗi hộp thư một tài khoản, email lưu chữ thường, đăng nhập gõ khác chữ hoa vẫn vào được, kể cả tài khoản cũ. UC-06: thêm vào giỏ với số lượng nhỏ hơn 1 hay số lẻ thì bị từ chối kèm câu báo, giỏ giữ nguyên. UC-21, UC-23, UC-24, UC-31: xóa mềm và khôi phục trong Django admin chỉ qua hai action của danh sách, trang sửa chỉ hiện hai cờ. SDD §1.1 thêm hai ý đó vào quy ước dữ liệu | P-56 cụm 3: L-85, L-86, L-89 (D-071). Đặc tả chưa nói email có phân biệt chữ hoa không; ràng buộc số lượng của L-79 chỉ viết cho trang giỏ; chưa nói trang sửa của admin có được đổi cờ xóa không | `6ac3cfe` |
 | 47 | 02/12/2026 | SRS §6.3 | UC-19: thêm AC-19.7, để trống ô khối lượng thì sản phẩm không bị gán sẵn "1 kg"; SRS có 94 tiêu chí | Báo cáo KLTN mục 3.2 có tiêu chí này từ 12/11 (L-71) nhưng SRS chỉ ghi ở §6.1 dạng ràng buộc, nên hai bên lệch số tiêu chí. Test đã có sẵn (`test_a_product_has_no_weight_until_one_is_given`), giờ ghi mã AC | `26d3df2` |
 | 48 | 05/12/2026 | SRS §6.1, §6.3 | UC-20: danh sách đơn của nhân viên xếp đơn mới nhất lên đầu và lọc được theo một trạng thái đơn; thêm AC-20.6, AC-20.7 | L-103 (đơn hiện theo thứ tự database tự chọn, như L-100) và D-074 (sinh viên muốn có ô lọc). Đặc tả UC-20 trước đó không nói gì về thứ tự hay bộ lọc của danh sách | `be6a3b9` |
-| 49 | 07/12/2026 | SRS §2.3, §6.1 | Ngoại lệ "dữ liệu giữ nguyên như đã nhập" của ràng buộc một trang một ngôn ngữ ghi thêm tên danh mục; ngoài phạm vi thêm việc dịch nội dung sản phẩm và danh mục sang tiếng Anh, khớp mục hướng phát triển của báo cáo | Sinh viên thấy trang `/en/` vẫn hiện tên danh mục tiếng Việt. Hành vi đúng như D-056 định (chỉ dịch giao diện), nhưng câu ngoại lệ chỉ kể tên sản phẩm, nhà cung cấp, khách, nên theo đúng chữ thì danh mục bị tính là lỗi | *(chưa commit)* |
+| 49 | 07/12/2026 | SRS §2.3, §6.1 | Ngoại lệ "dữ liệu giữ nguyên như đã nhập" của ràng buộc một trang một ngôn ngữ ghi thêm tên danh mục; ngoài phạm vi thêm việc dịch nội dung sản phẩm và danh mục sang tiếng Anh, khớp mục hướng phát triển của báo cáo | Sinh viên thấy trang `/en/` vẫn hiện tên danh mục tiếng Việt. Hành vi đúng như D-056 định (chỉ dịch giao diện), nhưng câu ngoại lệ chỉ kể tên sản phẩm, nhà cung cấp, khách, nên theo đúng chữ thì danh mục bị tính là lỗi | `6b09495` |
+| 50 | 08/12/2026 | SRS §8 | Thêm hạn chế 9 (trợ lý AI: câu hỏi kèm điều kiện giá, sửa số lượng trong giỏ, câu báo hết lượt) và 10 (ô số lượng ở trang giỏ, chữ của trang quản trị Django, ảnh mặc định của sản phẩm trên host) | Lượt chạy thử 32 use case trên host ngày 08/12/2026 thấy 12 điểm lệch nhỏ, luồng chính của mọi use case vẫn chạy đúng. Sinh viên chọn ghi thành hạn chế, không sửa vì sát hạn; ba điểm thuộc giao diện thừa hưởng từ theme đã nằm trong hạn chế 7 | *(chưa commit)* |

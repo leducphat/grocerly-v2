@@ -741,6 +741,15 @@ Ghi nhận thêm sau lượt rà giao diện từ phía người dùng ngày 30/
    thanh toán, nên đơn khách bỏ dở vẫn nằm trong lịch sử đơn của khách và trong số
    đơn ở trang nhân viên (L-87).
 
+Ghi nhận thêm sau lượt chạy thử 32 use case trên host ngày 08/12/2026:
+
+9. Trợ lý AI chưa hiểu câu hỏi kèm điều kiện giá, chưa sửa được số lượng hàng đã có
+   trong giỏ, và khi một model hết lượt miễn phí thì có lúc báo cả trợ lý hết lượt
+   trong ngày.
+10. Ô số lượng ở trang giỏ hàng xử lý chưa khéo khi khách xóa trống ô rồi gõ số mới.
+    Trang quản trị Django còn lẫn chữ tiếng Anh. Sản phẩm thêm mà không có ảnh thì
+    hiện ảnh lỗi trên host.
+
 ---
 
 ## 9. Lịch sử chỉnh sửa đặc tả

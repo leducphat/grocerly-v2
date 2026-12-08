@@ -880,3 +880,27 @@ def test_gemini_overloaded_or_too_slow_answers_connection_trouble(client, gemini
 
     assert response.status_code == 200
     assert response.json() == {"reply": "Mình đang gặp trục trặc kết nối. Bạn thử lại sau nhé!"}
+
+
+# ---------- two products in one message (UC-17, L-104) ----------
+
+
+@pytest.mark.xfail(reason="L-104: only the first request_add_to_cart of an answer is handled", strict=True)
+def test_two_products_in_one_message_are_not_silently_dropped(client, product, watermelon, gemini_chat):
+    # L-104, found by tester NT1 on 07/12/2026: "cho tui 2 phần đùi bò và 1 phần
+    # dưa hấu nha" got a question about the beef only, with no word about the
+    # watermelon. Here Gemini asks for both products in one answer; the server
+    # reads the first call and returns. Whatever the fix (two questions, or one
+    # question that says the second product comes next), the reply has to name
+    # the watermelon.
+    both = SimpleNamespace(parts=[
+        SimpleNamespace(function_call=SimpleNamespace(
+            name="request_add_to_cart", args={"product_url_id": product.p_id, "qty": 2})),
+        SimpleNamespace(function_call=SimpleNamespace(
+            name="request_add_to_cart", args={"product_url_id": watermelon.p_id, "qty": 1})),
+    ])
+    gemini_chat.send_message.side_effect = [both]
+
+    response = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha")
+
+    assert watermelon.title in str(response.json())

@@ -37,12 +37,13 @@ của TC2.7; câu chấm 1 - 10 chỉ là số liệu kèm theo, không phải t
 
 ## 2. Người tham gia
 
-- **Tiêu chí:** từ 18 tuổi; 3 tháng gần đây tự đặt mua thực phẩm hoặc hàng tạp hóa
-  qua mạng ít nhất một lần; chưa xem hay góp ý cho dự án. Không quá một nửa là bạn
-  cùng lớp.
-- **Ẩn danh:** mã NT1, NT2... theo thứ tự buổi. Repo chỉ lưu mã, nhóm tuổi và nghề
-  nghiệp chung (ví dụ "nhân viên văn phòng, 25 - 34 tuổi"). Tên thật không đưa vào
-  repo.
+- **Tiêu chí:** từ 18 tuổi; tự đi mua thực phẩm cho bản thân hoặc gia đình, ở chợ,
+  siêu thị hay qua mạng đều được; chưa xem hay góp ý cho dự án. Không quá một nửa là
+  bạn cùng lớp. Bản đầu đòi đã đặt mua thực phẩm qua mạng trong 3 tháng gần đây; nới
+  ngày 08/12/2026 sau buổi NT1 (D-065).
+- **Ẩn danh:** mã NT1, NT2... theo thứ tự buổi. Repo chỉ lưu mã; tên thật, nơi thử,
+  nhóm tuổi và nghề nghiệp không đưa vào repo. Bản đầu định lưu nhóm tuổi và nghề
+  nghiệp chung, sau buổi NT1 (07/12/2026) sinh viên bỏ cho chắc ẩn danh.
 - **Đồng ý:** người thử nghe lời mở đầu ở mục 4 rồi mới bắt đầu. Không quay video,
   không ghi âm, dừng lúc nào cũng được.
 
@@ -115,8 +116,8 @@ trong ngày.
 ```markdown
 # Biên bản thực nghiệm NTx
 
-- Ngày, giờ: dd/mm/2026, hh:mm - hh:mm; nơi: ...
-- Người thử: NTx, <nhóm tuổi>, <nghề nghiệp chung>
+- Ngày, giờ: dd/mm/2026, hh:mm - hh:mm
+- Người thử: NTx
 - Trước buổi: health ok; câu thử trợ lý trả lời trong ... giây
 
 ## Làm quen
