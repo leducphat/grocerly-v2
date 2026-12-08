@@ -187,8 +187,10 @@ theo đúng thứ tự kiểm trong code: `99`, `97`, `01`, `04`, `02`, `00`.
 ### 4.2 Trợ lý AI thêm sản phẩm vào giỏ
 
 Mỗi tin nhắn là một request `POST /api/v1/chat/` mang theo lịch sử lưu ở
-`sessionStorage`; server không lưu hội thoại. `ai_chat` cho Gemini gọi tối đa ba
-công cụ nối nhau trong một tin nhắn (L-30). Mọi lời gọi Gemini, cả tin nhắn lẫn từng
+`sessionStorage`; server không lưu hội thoại. `ai_chat` cho Gemini gọi công cụ tối
+đa ba lượt nối nhau trong một tin nhắn (L-30). Một câu trả lời của Gemini có thể chứa
+nhiều lời gọi, ví dụ tìm hai món khách nêu cùng lúc; server trả lời từng lời gọi và
+gửi lại tất cả trong một lần (L-104, D-075). Mọi lời gọi Gemini, cả tin nhắn lẫn từng
 câu trả lời công cụ, đi qua `GeminiChat.send` (D-060). Hàm thử lần lượt các model trong
 `GEMINI_MODELS` (3.5 flash lite, 3.1 flash lite, 3.6 flash, 3.5 flash), mỗi lần tối đa
 8 giây và không để thư viện tự gọi lại. Model báo quá tải (503), hết quota (429), lỗi
@@ -207,9 +209,14 @@ rồi trả một đề nghị, giỏ chưa đổi gì. Đề nghị có hai d�
   quả tìm đi kèm trong `hidden_context`, để khách sửa số lượng ở tin nhắn sau mà
   Gemini vẫn có mã sản phẩm (L-38).
 - `action: choose_product` kèm `choices`: lần `search_products` gần nhất trong cùng
-  tin nhắn ra từ hai sản phẩm trở lên thêm được số lượng đó, nên server bỏ sản phẩm
-  Gemini chọn và đưa cả danh sách cho khách. Kết quả tìm vẫn về `hidden_context` để
-  khách trả lời bằng chữ được.
+  tin nhắn đã tìm ra sản phẩm Gemini chọn, và ra từ hai sản phẩm trở lên thêm được
+  số lượng đó, nên server bỏ sản phẩm Gemini chọn và đưa cả danh sách cho khách. Kết
+  quả tìm vẫn về `hidden_context` để khách trả lời bằng chữ được.
+
+Gemini xin thêm nhiều sản phẩm trong một câu trả lời thì server đề nghị sản phẩm
+đầu như trên, và `later_products_note` thêm vào câu hỏi số lượng, tên các sản phẩm
+còn lại để khách nhắn tiếp (AC-17.10). Sản phẩm đầu không thêm được thì các lời gọi
+còn lại nhận `ONE_AT_A_TIME`, để Gemini nói với khách cả hai việc.
 
 Mỗi đề nghị (`product` hay một phần tử của `choices`) có `id`, `pid`, `title`, `qty`,
 `price`, `total`, `large_qty` và `label` là chữ trên nút. Bộ kịch bản đánh giá AI

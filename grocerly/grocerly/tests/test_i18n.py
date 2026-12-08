@@ -162,7 +162,7 @@ VIEW_MODULES = ["core/views.py", "userauths/views.py", "useradmin/views.py",
 SHOWN_KEYS = {"message", "error", "reply"}
 # Results of a tool call that go to Gemini, not to the visitor; Gemini writes its
 # own reply from them (D-035).
-FOR_GEMINI_ONLY = {"No matching products found.", "The cart is empty"}
+FOR_GEMINI_ONLY = {"No matching products found.", "The cart is empty", "Unknown tool"}
 
 
 def _is_plain_text(node):

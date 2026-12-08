@@ -426,6 +426,13 @@ có mã AC-x.y để test dẫn tới.
   rồi hỏi xác nhận thêm vào giỏ như khi khách bảo thêm, không báo lỗi kết nối. Cùng
   một câu, AI dùng được nhiều công cụ nối nhau, tối đa ba lần; cần nhiều hơn thì AI
   nhờ khách nói lần lượt từng bước, cũng không báo lỗi kết nối (L-30).
+- **UC-16, UC-17:** khách xin nhiều sản phẩm trong một tin nhắn ("2 đùi bò và 1 dưa
+  hấu") thì Gemini có thể gọi nhiều công cụ trong cùng một câu trả lời, ví dụ tìm
+  từng món một lúc. Máy chủ trả kết quả cho mọi lời gọi, không chỉ lời gọi đầu. Trợ
+  lý vẫn đề nghị thêm vào giỏ từng sản phẩm một: hỏi xác nhận sản phẩm đầu, và câu
+  hỏi kể ra các sản phẩm còn lại để khách nhắn tiếp sau khi xác nhận (L-104, D-075).
+  Gemini có đề nghị đủ các sản phẩm hay không thì dựa vào cách Gemini trả lời, đo
+  bằng bộ đánh giá AI.
 - **UC-16:** tên sản phẩm trong cửa hàng viết bằng tiếng Việt. Khách hỏi trợ lý bằng
   tiếng Anh thì AI dịch tên hàng sang tiếng Việt rồi mới tìm, nên hỏi "watermelon" vẫn
   ra dưa hấu (L-31). Ô tìm kiếm thường của cửa hàng không dịch: ở trang `/en/` vẫn
@@ -488,12 +495,23 @@ Gemini, nên test tự động kiểm được bằng Gemini giả lập (D-048)
   trường này với đáp án.
 
 Bốn tiêu chí dưới đây đúng từ trước P-42 (L-13 → L-17). Bảng use case của báo cáo
-KLTN mục 3.2 có cả chín tiêu chí, viết bằng lời không kèm mã.
+KLTN mục 3.2 có cả mười tiêu chí, viết bằng lời không kèm mã.
 
 - **AC-17.6** Không có lời gọi hàm nào từ Gemini tự làm thay đổi giỏ hàng. Giỏ chỉ đổi sau khi khách bấm xác nhận.
 - **AC-17.7** Trợ lý chỉ đề nghị số lượng từ 1 tới tồn kho hiện tại.
 - **AC-17.8** Câu báo sau khi xác nhận nói đúng số lượng giỏ đang giữ, không lặp lại số đã đề nghị.
 - **AC-17.9** Nút xác nhận hoạt động đúng với mọi tên sản phẩm, kể cả tên có dấu nháy.
+
+Tiêu chí dưới đây thêm sau buổi thực nghiệm NT1 (L-104, D-075).
+
+- **AC-17.10 Nhiều sản phẩm trong một tin nhắn.** Trong một câu trả lời, AI đề nghị
+  thêm từ hai sản phẩm trở lên thì hệ thống hỏi xác nhận sản phẩm đầu như AC-17.1
+  (hoặc cho chọn như AC-17.3), và câu hỏi ghi thêm số lượng và tên từng sản phẩm còn
+  lại, nhờ khách nhắn tiếp sau khi xác nhận. Sản phẩm còn lại không tìm thấy thì câu
+  hỏi nói có một sản phẩm chưa tìm thấy, nhờ khách nhắc lại tên. Sản phẩm đầu không
+  thêm được (hết hàng, vượt kho) thì AI được báo lý do như trước, và mỗi sản phẩm còn
+  lại được báo là sẽ hỏi sau, để AI nói với khách. Giỏ vẫn chỉ đổi khi khách bấm xác
+  nhận.
 
 ### 6.3 Acceptance criteria của các use case còn lại
 

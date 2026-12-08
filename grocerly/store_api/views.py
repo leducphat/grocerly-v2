@@ -244,6 +244,78 @@ def choose_product(choices, qty, hidden_context):
         "hidden_context": hidden_context,
     }
 
+
+# ---------- several tool calls in one Gemini answer (L-104, D-075) ----------
+
+# Told to Gemini for the cart requests after the first one of an answer, when
+# the first one cannot be proposed: Gemini then tells the customer both things.
+ONE_AT_A_TIME = (
+    "Not proposed yet: the assistant proposes one product at a time. "
+    "Ask the user about this product again after the first one is settled."
+)
+
+
+def call_args(fc):
+    """The arguments of a tool call as a plain dict."""
+    return {k: v for k, v in fc.args.items()} if hasattr(fc.args, 'items') else dict(fc.args)
+
+
+def tool_answer(name, response):
+    """What goes back to Gemini for one tool call."""
+    return {"function_response": {"name": name, "response": response}}
+
+
+def requested_product(fc):
+    """The product and quantity of a request_add_to_cart call. The product is
+    None when the id matches nothing the customer could buy."""
+    args = call_args(fc)
+    try:
+        qty = int(float(args.get('qty', 1)))  # JSON numbers may come as 2.0
+    except (TypeError, ValueError):
+        qty = 1
+    p = published_products().filter(p_id=args.get('product_url_id')).first()
+    return p, qty
+
+
+def later_products_note(later_calls):
+    """The sentence naming the products asked for after the one being proposed
+    (AC-17.10). The customer confirms one product at a time, so these wait for
+    the next message, but the customer must know they were not forgotten."""
+    named = []
+    missing = False
+    for fc in later_calls:
+        p, qty = requested_product(fc)
+        if p is None:
+            missing = True
+        else:
+            named.append(f"{qty}x {p.title}")
+    note = ""
+    if named:
+        note += " " + str(_(
+            "You also asked for **%(products)s**. I add one product at a time: "
+            "once you have confirmed this one, send me a message for the next."
+        )) % {'products': ", ".join(named)}
+    if missing:
+        note += " " + str(_("I could not find one more product you asked for, please tell me its name again."))
+    return note
+
+
+def cart_proposal(p, qty, cart, searches, hidden_context, later_calls):
+    """The question for product p (AC-17.1), or the choice among the products
+    its search found (AC-17.3), naming the products still to come (AC-17.10).
+    Only the search that found p gives choices: when "đùi bò" and "dưa hấu"
+    were searched together, a watermelon is no choice for the beef."""
+    found = next((s for s in searches if p in s), [])
+    # Only products that could take this quantity are offered as choices.
+    choices = [c for c in found if cart_problem(c, qty, cart) is None]
+    if len(choices) >= 2:
+        reply = choose_product(choices, qty, hidden_context)
+    else:
+        reply = confirm_add_cart(p, qty, hidden_context)
+    reply["reply"] += later_products_note(later_calls)
+    return reply
+
+
 api_key = os.environ.get("GEMINI_API_KEY", "")
 genai.configure(api_key=api_key)
 
@@ -432,107 +504,84 @@ def _chat_reply(request):
         chat = GeminiChat(formatted_history)
         response = chat.send(user_message)
         hidden_context = None
-        # Products the latest search of this message found. Several of them
-        # and Gemini goes straight to the cart: the customer picks (AC-17.3).
-        found = []
+        # The products found by each search of Gemini's latest answer that
+        # searched. Several of them and Gemini goes straight to the cart: the
+        # customer picks (AC-17.3).
+        searches = []
 
-        # Manual loop to process function calls (max 3 loops to prevent recursion)
+        # Gemini answers with text, or with tool calls whose answers go back to
+        # it. One customer message may take three rounds of tool calls (L-30).
         for _step in range(3):
-            if not response.parts:
+            calls = [part.function_call for part in response.parts if part.function_call]
+            if not calls:
                 break
-                
-            # Collect all function calls from the response
-            function_calls_to_execute = []
-            for part in response.parts:
-                if part.function_call:
-                    function_calls_to_execute.append(part.function_call)
-                    
-            if not function_calls_to_execute:
-                break
-                
-            # We process the first function call for simplicity
-            fc = function_calls_to_execute[0]
-            name = fc.name
-            args = {k: v for k, v in fc.args.items()} if hasattr(fc.args, 'items') else dict(fc.args)
-            
-            if name == "request_add_to_cart":
-                p_id = args.get('product_url_id')
-                # Handle possible float representation from JSON
-                try:
-                    qty = int(float(args.get('qty', 1)))
-                except Exception:
-                    qty = 1
 
-                cart = request.session.get('cart_data_obj', {})
-                p = published_products().filter(p_id=p_id).first()
-                tool_error = cart_problem(p, qty, cart)
-                if tool_error is None:
-                    # Stop the conversation here: the customer confirms in
-                    # the chat window. Only products that could take this
-                    # quantity are offered as choices.
-                    choices = [c for c in found if cart_problem(c, qty, cart) is None]
-                    if len(choices) >= 2:
-                        return Response(choose_product(choices, qty, hidden_context))
-                    return Response(confirm_add_cart(p, qty, hidden_context))
+            # One answer may hold several calls: for "2 đùi bò và 1 dưa hấu"
+            # Gemini searches both products at once. Every call gets its answer
+            # and all answers go back together. Only the first call used to be
+            # answered, so Gemini searched again and again and the second
+            # product was lost (L-104).
+            answers = []
+            if any(fc.name in ("search_products", "get_bestsellers") for fc in calls):
+                searches = []
+                contexts = []
+            cart_calls = [fc for fc in calls if fc.name == "request_add_to_cart"]
 
-                response = chat.send([{
-                    "function_response": {
-                        "name": name,
-                        "response": {"error": tool_error}
-                    }
-                }])
-                continue
+            for fc in calls:
+                name = fc.name
 
-            elif name == "request_checkout":
-                # An empty cart has nothing to pay for (UC-18). Gemini is told,
-                # like it is told about a product out of stock, and asks the
-                # customer to pick something first (L-41).
-                # The cart is refreshed first, as the cart page does: a line whose
-                # product sold out or was removed since it was added is dropped,
-                # so a cart left with only such lines counts as empty (L-74).
-                _refresh_cart(request)
-                if not request.session.get('cart_data_obj'):
-                    response = chat.send([{
-                        "function_response": {
-                            "name": name,
-                            "response": {"error": "The cart is empty"}
-                        }
-                    }])
-                    continue
-                return Response({
-                    "reply": str(_("You can review your items and complete your order at the checkout page.")),
-                    "action": "confirm_checkout"
-                })
+                # The answer to a search may be another tool call, not text: asked
+                # to "find carrots and add one", Gemini searches, then asks for the
+                # cart with the p_id it found (L-30).
+                if name == "search_products":
+                    found = find_products(call_args(fc).get('query', ''))
+                    results = search_results(found)
+                    searches.append(found)
+                    contexts.append(f"(SYSTEM CONTEXT - DO NOT MENTION: Latest Search Results: {results})")
+                    hidden_context = " ".join(contexts)
+                    answers.append(tool_answer(name, {"result": results}))
 
-            # The answer to a search may be another tool call, not text: asked to
-            # "find carrots and add one", Gemini searches, then asks for the cart
-            # with the p_id it found. So both lookups go round the loop like the
-            # other tools instead of answering at once (L-30).
-            elif name == "search_products":
-                found = find_products(args.get('query', ''))
-                results = search_results(found)
-                hidden_context = f"(SYSTEM CONTEXT - DO NOT MENTION: Latest Search Results: {results})"
-                response = chat.send([{
-                    "function_response": {
-                        "name": name,
-                        "response": {"result": results}
-                    }
-                }])
-                continue
+                elif name == "get_bestsellers":
+                    results = get_bestsellers()
+                    contexts.append(f"(SYSTEM CONTEXT - DO NOT MENTION: Latest Bestsellers: {results})")
+                    hidden_context = " ".join(contexts)
+                    answers.append(tool_answer(name, {"result": results}))
 
-            elif name == "get_bestsellers":
-                results = get_bestsellers()
-                hidden_context = f"(SYSTEM CONTEXT - DO NOT MENTION: Latest Bestsellers: {results})"
-                response = chat.send([{
-                    "function_response": {
-                        "name": name,
-                        "response": {"result": results}
-                    }
-                }])
-                continue
+                elif name == "request_add_to_cart":
+                    # The customer confirms one product at a time. A later cart
+                    # request of the same answer is named in the question of the
+                    # first (AC-17.10).
+                    if fc is not cart_calls[0]:
+                        answers.append(tool_answer(name, {"error": ONE_AT_A_TIME}))
+                        continue
+                    p, qty = requested_product(fc)
+                    cart = request.session.get('cart_data_obj', {})
+                    problem = cart_problem(p, qty, cart)
+                    if problem is None:
+                        # Stop the conversation here: the customer confirms in
+                        # the chat window.
+                        return Response(cart_proposal(p, qty, cart, searches, hidden_context, cart_calls[1:]))
+                    answers.append(tool_answer(name, {"error": problem}))
 
-            else:
-                break
+                elif name == "request_checkout":
+                    # An empty cart has nothing to pay for (UC-18). Gemini is told,
+                    # like it is told about a product out of stock, and asks the
+                    # customer to pick something first (L-41).
+                    # The cart is refreshed first, as the cart page does: a line whose
+                    # product sold out or was removed since it was added is dropped,
+                    # so a cart left with only such lines counts as empty (L-74).
+                    _refresh_cart(request)
+                    if request.session.get('cart_data_obj'):
+                        return Response({
+                            "reply": str(_("You can review your items and complete your order at the checkout page.")),
+                            "action": "confirm_checkout"
+                        })
+                    answers.append(tool_answer(name, {"error": "The cart is empty"}))
+
+                else:
+                    answers.append(tool_answer(name, {"error": "Unknown tool"}))
+
+            response = chat.send(answers)
 
         if any(part.function_call for part in response.parts):
             # Three tools in a row and Gemini still asks for another. Such an

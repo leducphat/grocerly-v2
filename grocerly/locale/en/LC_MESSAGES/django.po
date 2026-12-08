@@ -589,6 +589,11 @@ msgid "I am having trouble connecting. Please try again later!"
 msgstr ""
 
 msgid ""
+"I could not find one more product you asked for, please tell me its name "
+"again."
+msgstr ""
+
+msgid ""
 "If you don't receive an email, please make sure you've entered the address "
 "you registered with, and check your spam folder."
 msgstr ""
@@ -1496,6 +1501,11 @@ msgid "Yes, Add to Cart"
 msgstr ""
 
 msgid "Yes, please add it."
+msgstr ""
+
+msgid ""
+"You also asked for **%(products)s**. I add one product at a time: once you "
+"have confirmed this one, send me a message for the next."
 msgstr ""
 
 msgid "You are already signed in."

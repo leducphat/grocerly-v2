@@ -2939,6 +2939,30 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 - Test ở `useradmin/tests/test_orders.py`.
 - Muốn lọc thêm theo thanh toán sau này thì thêm một ô cùng kiểu, không phải đổi gì ở ô này.
 
+## D-075 · L-104: khách xin nhiều sản phẩm một lúc thì trợ lý đề nghị từng sản phẩm một và kể ra sản phẩm còn lại
+
+- **Ngày:** 08/12/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn hướng đề nghị từng sản phẩm, 08/12/2026)
+
+**Bối cảnh.** Ở buổi thực nghiệm NT1, người thử gõ "cho tui 2 phần đùi bò và 1 phần dưa hấu nha" và trợ lý chỉ hỏi xác nhận đùi bò (L-104). `_chat_reply` chỉ xử lý lời gọi công cụ đầu của mỗi câu trả lời Gemini, cách làm có từ Tiểu luận. Thăm dò bằng Gemini thật ngày 08/12/2026 (câu của NT1 và hai câu cùng kiểu, catalog của `ai_eval`) cho thấy lỗi xảy ra sớm hơn bước thêm giỏ: lần nào trả lời được, Gemini cũng gửi hai lời gọi `search_products` trong một câu trả lời, một cho mỗi món. Server chỉ trả kết quả cho lời gọi đầu nên Gemini tìm lại mãi. Sau khi sửa phần này, lần chạy trọn vẹn duy nhất (Google đang quá tải, các lần khác hỏng giữa chừng vì 503 và hết quota) cho thấy Gemini gửi hai lời gọi `request_add_to_cart` trong cùng một câu trả lời. Không lần nào Gemini chỉ gửi một lời gọi rồi quên món thứ hai.
+
+**Phương án đã cân nhắc**
+
+1. *Đề nghị mọi sản phẩm cùng lúc:* một câu trả lời mang nhiều đề nghị, khung chat hiện một nút cho mỗi sản phẩm. Khách xong trong một lượt, nhưng phải đổi định dạng `action` (AC-17.5), mã JavaScript của khung chat, hàm chấm của `ai_eval`, và nghĩ thêm chuyện khách bấm một nút rồi bỏ nút kia.
+2. *Đề nghị từng sản phẩm một, câu hỏi kể ra sản phẩm còn lại:* server hỏi xác nhận sản phẩm đầu như cũ (hay cho chọn, AC-17.3), thêm một câu ghi số lượng và tên các sản phẩm còn lại, nhờ khách nhắn tiếp. Định dạng trả về và khung chat giữ nguyên.
+3. *Chỉ thêm lời dặn Gemini,* bảo nó hỏi từng món một. Không đổi code, nhưng không sửa được việc server bỏ lời gọi thứ hai, mà thăm dò cho thấy chính chỗ đó gây lỗi.
+
+**Quyết định.** Phương án 2. Kèm theo đó, vòng công cụ trả lời mọi lời gọi của một câu trả lời và gửi lại tất cả trong một lần, vì Gemini cần đủ kết quả tìm của mọi món. Phần này không có phương án nào khác.
+
+**Lý do.** Khách lỡ một lượt nhắn, nhưng không món nào bị bỏ mà khách không biết, đúng điều NT1 vấp phải. Mỗi nút xác nhận vẫn ứng với một sản phẩm, nên các ràng buộc của UC-17 (giá từ database, số lượng lớn, tồn kho, chỉ đổi giỏ khi khách bấm) giữ nguyên. Thay đổi nằm trọn trong `store_api/views.py`, dễ giải thích hơn một định dạng đề nghị mới.
+
+**Hệ quả.**
+- `store_api/views.py`: `call_args`, `tool_answer`, `requested_product`, `later_products_note`, `cart_proposal` và `ONE_AT_A_TIME`; vòng lặp trong `_chat_reply` viết lại. Hai chuỗi dịch mới.
+- Sản phẩm còn lại được kể tên mà chưa kiểm tồn kho. Khách xin tiếp thì việc kiểm tồn kho chạy như thường (L-9). Mã sản phẩm không khớp gì thì câu hỏi chỉ nói có một sản phẩm chưa tìm thấy.
+- Sản phẩm đầu không thêm được thì các lời gọi thêm giỏ còn lại nhận `ONE_AT_A_TIME`, Gemini tự nói với khách. Phần này dựa vào cách Gemini viết câu trả lời.
+- Hai lần tìm trong một câu trả lời thì danh sách để chọn (AC-17.3) chỉ lấy từ lần tìm ra đúng sản phẩm Gemini chọn. Lấy lần tìm cuối như trước thì xin dưa hấu có thể bị đưa ra hai loại cà rốt để chọn.
+- SRS §6.1 thêm ràng buộc, §6.2 thêm AC-17.10; SDD §4.2 (PLAN §6 dòng 51). Test ở `store_api/tests/test_ai_chat.py`, mục "several products in one message".
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

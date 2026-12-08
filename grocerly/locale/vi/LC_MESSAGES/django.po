@@ -623,6 +623,13 @@ msgid "I am having trouble connecting. Please try again later!"
 msgstr "Mình đang gặp trục trặc kết nối. Bạn thử lại sau nhé!"
 
 msgid ""
+"I could not find one more product you asked for, please tell me its name "
+"again."
+msgstr ""
+"Còn một sản phẩm bạn hỏi mà mình chưa tìm thấy, bạn nhắc lại tên giúp mình "
+"nhé."
+
+msgid ""
 "If you don't receive an email, please make sure you've entered the address "
 "you registered with, and check your spam folder."
 msgstr ""
@@ -1600,6 +1607,13 @@ msgstr "Có, thêm vào giỏ"
 
 msgid "Yes, please add it."
 msgstr "Có, thêm giúp mình nhé."
+
+msgid ""
+"You also asked for **%(products)s**. I add one product at a time: once you "
+"have confirmed this one, send me a message for the next."
+msgstr ""
+"Bạn còn hỏi thêm **%(products)s**. Mình thêm từng sản phẩm một: bạn xác "
+"nhận món này xong thì nhắn mình để thêm món tiếp theo nhé."
 
 msgid "You are already signed in."
 msgstr "Bạn đã đăng nhập rồi."
