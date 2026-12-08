@@ -101,6 +101,9 @@ msgstr ""
 msgid "Add new product"
 msgstr ""
 
+msgid "Add next: {later}"
+msgstr ""
+
 msgid "Add product"
 msgstr ""
 
@@ -108,6 +111,9 @@ msgid "Add to cart"
 msgstr ""
 
 msgid "Add to wishlist"
+msgstr ""
+
+msgid "Add {later} to my cart"
 msgstr ""
 
 msgid "Additional images"
@@ -1508,6 +1514,10 @@ msgid ""
 "have confirmed this one, send me a message for the next."
 msgstr ""
 
+msgid ""
+"You also asked for **{later}**, tap the button below to add it next."
+msgstr ""
+
 msgid "You are already signed in."
 msgstr ""
 
@@ -1659,6 +1669,9 @@ msgstr ""
 msgid ""
 "⏳ The AI assistant is paused by its free usage limit. Please wait about 30 "
 "seconds and try again!"
+msgstr ""
+
+msgid "✅ Your cart now has **{qty}x {title}**."
 msgstr ""
 
 msgid ""

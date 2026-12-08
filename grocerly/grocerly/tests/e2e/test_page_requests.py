@@ -305,6 +305,45 @@ def test_chat_choice_adds_only_the_product_clicked(sign_in, customer, product, l
     assert cart_quantity(page, live_server, product) is None
 
 
+def test_chat_reminds_the_other_products_and_asks_for_them(sign_in, customer, product, live_server):
+    # L-105, SRS AC-17.10: the customer asked for two products, the server
+    # proposed the first and listed the other in `later`. After the click, the
+    # window must not invite to check out: it names the watermelon, and its
+    # button sends the request for it as if the customer had typed it.
+    page = sign_in(customer).new_page()
+    page.goto(live_server.url + reverse("core:index"))
+    proposal = {
+        "reply": f"Thêm 1x {product.title}? Bạn còn hỏi thêm 1x Dưa hấu đỏ.",
+        "action": "confirm_add_cart",
+        "product": {"id": str(product.id), "pid": product.p_id, "title": product.title, "qty": 1},
+        "later": ["1x Dưa hấu đỏ"],
+    }
+    messages = []
+
+    def answer(route):
+        messages.append(json.loads(route.request.post_data)["message"])
+        body = proposal if len(messages) == 1 else {"reply": "Thêm 1x Dưa hấu đỏ?"}
+        route.fulfill(status=200, content_type="application/json", body=json.dumps(body))
+
+    page.route("**/api/v1/chat/", answer)
+    page.evaluate("toggleChatbot()")
+    page.fill("#chat-input", "2 mon")
+    page.keyboard.press("Enter")
+    with page.expect_response(lambda r: "add-to-cart" in r.url):
+        page.locator("#chat-messages button.btn-success").first.click()
+    next_button = page.get_by_role("button", name="Thêm tiếp: 1x Dưa hấu đỏ")
+    next_button.wait_for()
+
+    after_click = page.locator("#chat-messages").inner_text().split("Giỏ hàng của bạn đã có")[-1]
+    assert "Bạn còn hỏi thêm 1x Dưa hấu đỏ" in after_click
+    assert "thanh toán" not in after_click
+    with page.expect_response(lambda r: "api/v1/chat" in r.url):
+        next_button.click()
+    assert messages[-1] == "Thêm 1x Dưa hấu đỏ vào giỏ giúp mình"
+    assert next_button.is_disabled()
+
+
+
 def chat_says(page, text):
     """Wait until the chat window shows `text` (quotes and all, so it goes as an argument)."""
     page.wait_for_function("t => document.querySelector('#chat-messages').innerText.includes(t)", arg=text)

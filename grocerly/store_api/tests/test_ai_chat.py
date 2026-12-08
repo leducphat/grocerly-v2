@@ -915,6 +915,35 @@ def test_two_products_in_one_message_are_not_silently_dropped(client, product, w
     assert "cart_data_obj" not in client.session  # nothing added yet
 
 
+def test_other_products_go_to_the_chat_window_as_data(client, product, watermelon, gemini_chat):
+    # L-105: the chat window answers the confirmation click by itself, without
+    # Gemini. It gets the products still to come so it can remind the customer
+    # and offer a button for them, instead of inviting them to check out.
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha").json()
+
+    assert body["later"] == ["1x Dưa hấu đỏ"]
+
+
+def test_no_other_products_means_no_list_for_the_chat_window(client, product, gemini_chat):
+    propose(gemini_chat, product, 2)
+
+    body = ask(client, "Thêm 2 cà rốt").json()
+
+    assert "later" not in body
+
+
+def test_a_product_not_found_is_not_offered_by_the_chat_window(client, product, gemini_chat):
+    # There is no name to put on the button; the question already asks the
+    # customer to say it again.
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call("khongtontai", 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 món lạ").json()
+
+    assert "later" not in body
+
+
 def test_one_product_in_a_message_has_no_note_about_other_products(client, product, gemini_chat):
     # AC-17.1 unchanged: the note is only there when something is left.
     propose(gemini_chat, product, 2)
