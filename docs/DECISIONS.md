@@ -1693,6 +1693,16 @@ dòng trong lịch sử chạy của GitHub Actions.
   `HMACSHA512`; hai ô sau phải giữ như vậy vì `vnpay_ipn` chỉ đọc `request.GET` và
   `core/vnpay.py` ký bằng HMAC-SHA512. Thông báo "Link thanh toán chuyển sang hệ thống mới" ở
   trang đăng nhập nói về tính năng tạo link thanh toán, đồ án không dùng.
+- *Bổ sung 06/12/2026 (L-99):* hai gạch trên không còn đúng. Tối 05/12/2026
+  VNPay chặn merchant cấp ngày 15/10/2026 (lỗi 71, kể cả khi ký sai). Trang
+  `TerminalEdit.htm` và merchant admin cũ đã chuyển sang `doitac-test.vnpaytest.vn`,
+  đăng nhập bằng VNPAY ID, tài khoản merchant cũ không còn ở đó. SV đăng ký merchant
+  sandbox mới tại `https://pay.vnpaytest.vn/dev-registration`; URL IPN
+  (`https://grocerly-v2-kltn.onrender.com/vi/payment/vnpay_ipn/`) điền ngay trong
+  form đăng ký, VNPay gửi thông tin merchant qua mail. Sandbox giờ ở
+  `sandbox.vnpaytest.vn`, nên `VNPAY_PAYMENT_URL` và `VNPAY_API_URL` đổi theo
+  (`.env.example`). Chỉ thay bốn biến VNPay, code không đổi. Thanh toán thẻ thử NCB
+  trên host thành công ngày 06/12/2026.
 - Bỏ bộ kịch bản SIT, SV chốt ngày 15/10/2026. VNPay chỉ đòi SIT trước khi cấp
   merchant thật, còn KLTN chỉ dùng sandbox, và rubric không nhắc tới SIT. Trang SIT
   lại không nhận mật khẩu đăng ký merchant (đòi đủ chữ thường, in hoa, số, ký tự đặc
@@ -2682,7 +2692,7 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 ## D-065 · Thực nghiệm gặp trực tiếp trên host, tài khoản đăng nhập sẵn, trả tiền khi nhận hàng, không có vòng đo lại
 
 - **Ngày:** 22/11/2026
-- **Trạng thái:** Đã chốt phần hình thức, phương thức trả tiền và việc bỏ vòng đo lại (sinh viên chọn 22/11/2026); phần tài khoản đăng nhập sẵn, cách bấm giờ và quy tắc tính thất bại là Đề xuất, chờ sinh viên duyệt
+- **Trạng thái:** Đã chốt phần hình thức, phương thức trả tiền và việc bỏ vòng đo lại (sinh viên chọn 22/11/2026); tài khoản đăng nhập sẵn, cách bấm giờ và quy tắc tính thất bại giữ nguyên trong bản rút gọn sinh viên chọn ngày 06/12/2026 (xem đoạn cuối)
 
 **Bối cảnh.** P-25 phải chạy ở Tuần 11 và đo hai KPI còn trống của bản cam kết (người thử tự đặt xong đơn, thời gian tìm tới đặt hàng) cùng các chỉ số của TC2.7. Bản cam kết đã định nghĩa KPI nhưng chưa nói buổi thử diễn ra thế nào. Thiết kế đầy đủ ở `EXPERIMENT.md`.
 
@@ -2701,6 +2711,19 @@ Hai điều rút ra. Model quá tải thường không trả 503 ngay mà treo t
 - Đơn thử nằm trong database của host. Sau buổi, nhân viên chuyển sang Đã hủy; đơn hủy từ Đang xử lý không đụng tồn kho (D-032, D-033) và không vào doanh thu, nhưng số đơn trên trang thống kê của tuần đó có các đơn này.
 - Trợ lý dùng Gemini gói miễn phí, chung quota với host. Trước mỗi buổi thử một câu; hai buổi cùng ngày cách nhau ít nhất một giờ.
 - Đề cương và báo cáo đã sửa ngày 22/11/2026 cho khớp việc bỏ vòng đo lại (mục 5.3 thành "Các lỗi phát hiện và chỉnh sửa").
+
+**Rút gọn ngày 06/12/2026 (sinh viên chọn), trước buổi thử đầu tiên.** Bản 22/11 có ba tác vụ, 6 câu phỏng vấn và phiếu SUS 10 câu, mất 20 - 25 phút; đọc lại thì câu hỏi nghe như tra hỏi, buổi dài so với điều cần đo. Bản mới:
+
+- Một tác vụ: nhờ trợ lý AI mua 2 đùi bò và 1 dưa hấu rồi đặt hàng, trả tiền khi nhận hàng. Bỏ tác vụ tìm rau không dùng trợ lý và tác vụ xem lại đơn; hai tác vụ này không đo KPI nào.
+- 3 câu hỏi làm quen hỏi như nói chuyện thay cho 6 câu phỏng vấn; vẫn là ghi chép bên liên quan của TC1 (D-013).
+- Bỏ phiếu SUS, thay bằng câu hỏi cảm nhận ghi gần nguyên văn và một câu chấm 1 - 10, không đặt ngưỡng. Rubric TC2.7 Mức 3 nhận "điểm SUS ≥ 55 hoặc chỉ có nhận xét định tính được ghi chép", và TC2.7 nhắm Mức 3. Thang 1 - 10 là sinh viên chọn.
+- Giữ bấm giờ và quy tắc tính thất bại, vì hai KPI của bản cam kết đo bằng chúng.
+
+Hệ quả: tỉ lệ hoàn thành tác vụ của TC2.7 trùng KPI "người thử tự đặt xong đơn". Không có SUS hay thang đo chuẩn tương đương nên TC2.7 dừng ở Mức 3 kể cả khi đủ 5 người. Bản cam kết bỏ dòng SUS ≥ 55 và nộp lại trên portal trước 16:49 ngày 12/12/2026.
+
+**Bỏ tờ thông tin giao hàng ngày 07/12/2026 (sinh viên chọn), trước buổi thử đầu tiên.** Bản 22/11 in cho mỗi người một tờ họ tên và địa chỉ giả để chép, cho người thử khỏi gõ thông tin thật. Xem lại trang thông tin giao hàng thì họ tên và email đã tự điền theo tài khoản, số điện thoại không bắt buộc, chỉ còn ô địa chỉ. Một câu dặn "ghi đại một địa chỉ, đừng ghi địa chỉ thật" lúc đọc tác vụ đủ cho việc đó, người thử tự nghĩ địa chỉ, không phải in giấy. Thời gian nghĩ một địa chỉ vài giây, nhỏ so với ngưỡng 5 phút.
+
+**Nới tiêu chí người thử ngày 08/12/2026 (sinh viên chọn), sau buổi NT1.** Tiêu chí cũ đòi người thử đã đặt mua thực phẩm hoặc hàng tạp hóa qua mạng ít nhất một lần trong 3 tháng gần đây. NT1 chỉ mua trực tiếp ở siêu thị, chưa từng mua online, và chỉ nói ra điều đó ở phần làm quen, lúc buổi đã bắt đầu. Ba cách đã xét: nới tiêu chí và tính NT1; giữ tiêu chí, ghi biên bản NT1 nhưng không tính, tìm đủ ba người khác; hoặc tính NT1 mà không sửa tiêu chí. Cách thứ ba làm kế hoạch và biên bản nói khác nhau. Chọn cách thứ nhất: tiêu chí mới là tự đi mua thực phẩm cho bản thân hoặc gia đình, ở chợ, siêu thị hay qua mạng đều được. Lý do: Grocerly bán cho người đi chợ, kể cả người chưa quen mua online, và trợ lý AI được làm ra chính để người như vậy mua được bằng cách nói chuyện. NT1 còn tìm ra L-104, lỗi mà bộ câu đo trợ lý không bắt được. Hệ quả: nhóm người thử rộng hơn bản đầu; báo cáo ghi rõ tiêu chí đã nới sau buổi thứ nhất và ghi người nào chưa từng mua online.
 
 ## D-066 · L-82 sửa bằng lời dặn Gemini giữ đúng số khách xin, đo bằng `ai_eval`
 
@@ -2915,6 +2938,30 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 - SRS §6.1 thêm ràng buộc, §6.3 thêm AC-20.6 và AC-20.7 (PLAN §6 dòng 48).
 - Test ở `useradmin/tests/test_orders.py`.
 - Muốn lọc thêm theo thanh toán sau này thì thêm một ô cùng kiểu, không phải đổi gì ở ô này.
+
+## D-075 · L-104: khách xin nhiều sản phẩm một lúc thì trợ lý đề nghị từng sản phẩm một và kể ra sản phẩm còn lại
+
+- **Ngày:** 08/12/2026
+- **Trạng thái:** Đã chốt (sinh viên chọn hướng đề nghị từng sản phẩm, 08/12/2026)
+
+**Bối cảnh.** Ở buổi thực nghiệm NT1, người thử gõ "cho tui 2 phần đùi bò và 1 phần dưa hấu nha" và trợ lý chỉ hỏi xác nhận đùi bò (L-104). `_chat_reply` chỉ xử lý lời gọi công cụ đầu của mỗi câu trả lời Gemini, cách làm có từ Tiểu luận. Thăm dò bằng Gemini thật ngày 08/12/2026 (câu của NT1 và hai câu cùng kiểu, catalog của `ai_eval`) cho thấy lỗi xảy ra sớm hơn bước thêm giỏ: lần nào trả lời được, Gemini cũng gửi hai lời gọi `search_products` trong một câu trả lời, một cho mỗi món. Server chỉ trả kết quả cho lời gọi đầu nên Gemini tìm lại mãi. Sau khi sửa phần này, lần chạy trọn vẹn duy nhất (Google đang quá tải, các lần khác hỏng giữa chừng vì 503 và hết quota) cho thấy Gemini gửi hai lời gọi `request_add_to_cart` trong cùng một câu trả lời. Không lần nào Gemini chỉ gửi một lời gọi rồi quên món thứ hai.
+
+**Phương án đã cân nhắc**
+
+1. *Đề nghị mọi sản phẩm cùng lúc:* một câu trả lời mang nhiều đề nghị, khung chat hiện một nút cho mỗi sản phẩm. Khách xong trong một lượt, nhưng phải đổi định dạng `action` (AC-17.5), mã JavaScript của khung chat, hàm chấm của `ai_eval`, và nghĩ thêm chuyện khách bấm một nút rồi bỏ nút kia.
+2. *Đề nghị từng sản phẩm một, câu hỏi kể ra sản phẩm còn lại:* server hỏi xác nhận sản phẩm đầu như cũ (hay cho chọn, AC-17.3), thêm một câu ghi số lượng và tên các sản phẩm còn lại, nhờ khách nhắn tiếp. Định dạng trả về và khung chat giữ nguyên.
+3. *Chỉ thêm lời dặn Gemini,* bảo nó hỏi từng món một. Không đổi code, nhưng không sửa được việc server bỏ lời gọi thứ hai, mà thăm dò cho thấy chính chỗ đó gây lỗi.
+
+**Quyết định.** Phương án 2. Kèm theo đó, vòng công cụ trả lời mọi lời gọi của một câu trả lời và gửi lại tất cả trong một lần, vì Gemini cần đủ kết quả tìm của mọi món. Phần này không có phương án nào khác.
+
+**Lý do.** Khách lỡ một lượt nhắn, nhưng không món nào bị bỏ mà khách không biết, đúng điều NT1 vấp phải. Mỗi nút xác nhận vẫn ứng với một sản phẩm, nên các ràng buộc của UC-17 (giá từ database, số lượng lớn, tồn kho, chỉ đổi giỏ khi khách bấm) giữ nguyên. Thay đổi nằm trọn trong `store_api/views.py`, dễ giải thích hơn một định dạng đề nghị mới.
+
+**Hệ quả.**
+- `store_api/views.py`: `call_args`, `tool_answer`, `requested_product`, `later_products_note`, `cart_proposal` và `ONE_AT_A_TIME`; vòng lặp trong `_chat_reply` viết lại. Hai chuỗi dịch mới.
+- Sản phẩm còn lại được kể tên mà chưa kiểm tồn kho. Khách xin tiếp thì việc kiểm tồn kho chạy như thường (L-9). Mã sản phẩm không khớp gì thì câu hỏi chỉ nói có một sản phẩm chưa tìm thấy.
+- Sản phẩm đầu không thêm được thì các lời gọi thêm giỏ còn lại nhận `ONE_AT_A_TIME`, Gemini tự nói với khách. Phần này dựa vào cách Gemini viết câu trả lời.
+- Hai lần tìm trong một câu trả lời thì danh sách để chọn (AC-17.3) chỉ lấy từ lần tìm ra đúng sản phẩm Gemini chọn. Lấy lần tìm cuối như trước thì xin dưa hấu có thể bị đưa ra hai loại cà rốt để chọn.
+- SRS §6.1 thêm ràng buộc, §6.2 thêm AC-17.10; SDD §4.2 (PLAN §6 dòng 51). Test ở `store_api/tests/test_ai_chat.py`, mục "several products in one message".
 
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:

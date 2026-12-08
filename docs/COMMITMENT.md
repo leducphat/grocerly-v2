@@ -4,7 +4,8 @@
 > chức năng (§2) đã đối chiếu với mã nguồn; phần metric và KPI (§5) có mục chất
 > lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026; số đo
 > trợ lý AI cập nhật 01/12/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
-> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 02/12/2026). Bản trình
+> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 02/12/2026; dòng SUS thay
+> bằng nhận xét ghi chép ngày 06/12/2026, D-065). Bản trình
 > ký là file Word soạn từ file này, viết lại cho GVHD đọc, không dùng mã tra cứu của
 > repo.
 
@@ -253,7 +254,7 @@ metric thời gian đo ngày 29/11/2026, riêng thời gian hoạt động đế
 | TC2.1 | Yêu cầu phi chức năng có ràng buộc định lượng | `SRS.md` §5 | ≥ 3 | 3, cả ba đạt khi đo trên host ngày 05/11/2026 |
 | TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp. Ngày 30/11/2026 lượt rà giao diện thấy năm chỗ lệch mới (L-85, L-86, L-89, L-90, L-92): 27/32 khớp, dưới ngưỡng, sửa ở P-56. Ngày 01/12/2026 sửa L-92 ở local (cụm 1 của P-56, chưa deploy): 28/32 khớp, vừa chạm ngưỡng. Cùng ngày sửa L-90 ở local (cụm 2): 29/32 khớp. Cùng ngày sửa L-85, L-86, L-89 ở local (cụm 3): 32/32 khớp. Tối cùng ngày cả ba cụm lên host (PR #33). 02/12/2026: 32/32 khớp trên host |
 | TC2.2 | Lỗi chặn khi demo | Ghi nhận của hội đồng | ≤ 1 | Chưa demo |
-| TC2.2 | Môi trường sản phẩm | URL công khai | Staging công khai | `grocerly-v2.onrender.com`, chạy từ 15/10/2026 |
+| TC2.2 | Môi trường sản phẩm | URL công khai | Staging công khai | `grocerly-v2.onrender.com`, chạy từ 15/10/2026. Từ 05/12/2026 là `grocerly-v2-kltn.onrender.com`, địa chỉ cũ tự chuyển sang (D-072) |
 | TC2.2 | Thời gian tải trang chính | Như NFR-02 (`SRS.md` §5): năm trang chính, mỗi trang 20 request `curl` nối tiếp khi host đang thức, thời gian tới khi nhận xong mã HTML, lấy phân vị 95 | ≤ 3 giây ở cả năm trang | 29/11/2026: đạt cả năm. Chậm nhất là trang chủ, 1,02 giây; nhanh nhất là trang danh mục, 0,38 giây. 100 request, không lỗi |
 | TC2.2 | Thời gian hoạt động của môi trường demo | Tỉ lệ lần chạy theo lịch của `health.yml` thấy host trả `ok` trong 10 phút, kể cả lúc phải đánh thức | ≥ 90% | 02/12/2026: 84/87 (96,6%) từ 04/11/2026 (29/11: 80/83). Ba lần đỏ đều ngày 08/11, Render không trả lời gần một ngày (L-73) |
 | TC2.2 | Thời gian trả lời của trợ lý AI | 20 tin nhắn gửi vào `/api/v1/chat/` trên host, nối tiếp, mỗi tin một cuộc chat mới; tính từ lúc gửi tới khi nhận xong câu trả lời, lấy phân vị 95 | ≤ 15 giây | 29/11/2026: đạt, 8,1 giây. Trung vị 1,7 giây, lâu nhất 10,4 giây; 20/20 trả về 200 |
@@ -273,8 +274,8 @@ metric thời gian đo ngày 29/11/2026, riêng thời gian hoạt động đế
 | TC2.6 | Thời gian từ merge tới khi host chạy commit mới | Log CI, health trả SHA | ≤ 30 phút | Khoảng 4 phút |
 | TC2.6 | Giám sát sau deploy | Cấu hình | Health check | Health check, log lỗi ra Render, `health.yml` gọi mỗi giờ và gửi thư khi đỏ |
 | TC2.7 | Người dùng thật thuộc nhóm đối tượng | Danh sách ẩn danh, biên bản | ≥ 3, nhắm 5 | Chưa làm, dự kiến trước 20/12/2026 |
-| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | Chưa làm, dự kiến trước 20/12/2026; trùng KPI thứ hai ở §5.2 |
-| TC2.7 | Điểm SUS | Phiếu SUS 10 câu | ≥ 55 | Chưa làm, dự kiến trước 20/12/2026 |
+| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | Chưa làm, dự kiến trước 20/12/2026; mỗi người một tác vụ nên trùng KPI thứ hai ở §5.2 |
+| TC2.7 | Đánh giá của người thử | Nhận xét ghi trong biên bản, kèm một câu chấm 1 - 10 | Có ghi chép cho mọi người thử; điểm 1 - 10 không đặt ngưỡng | Chưa làm, dự kiến trước 20/12/2026. Thay dòng SUS ≥ 55 từ 06/12/2026 (D-065) |
 | TC2.7 | Vòng cải tiến có đo lại | Báo cáo thực nghiệm | Không cam kết | Lỗi người thử gặp thì ghi vào `ISSUES.md` và sửa nếu kịp |
 | TC1 | Bên liên quan được phỏng vấn | Biên bản phần phỏng vấn của buổi thực nghiệm | ≥ 1, nhắm 3 | Chưa làm, dự kiến trước 20/12/2026 |
 | TC1 | Giải pháp hiện có được so sánh | `SRS.md` §1.1, báo cáo mục 1.1 | ≥ 2 | 3: Bách Hóa Xanh, Co.op Online, Shopee |
@@ -325,8 +326,8 @@ trong Django admin ở dạng gốc, L-85 làm trang đăng ký lỗi 500 khi t�
 chữ hoa. Cả bốn sửa và lên host ngày 01/12/2026 (PR #33); từ đó không còn lỗi mở.
 
 **Ý kiến bên liên quan** (D-013). Không làm đợt khảo sát riêng. Mỗi buổi thực
-nghiệm dành khoảng 5 phút đầu hỏi người thử về thói quen mua thực phẩm, rồi mới làm
-tác vụ và chấm SUS; biên bản ghi tách hai phần. Vì vậy số bên liên quan bằng số
+nghiệm dành vài phút đầu hỏi người thử về thói quen mua thực phẩm, rồi mới làm
+tác vụ; biên bản ghi tách hai phần. Vì vậy số bên liên quan bằng số
 người thử, và dữ liệu nhu cầu tới sau ngày chốt KPI: phần phỏng vấn dùng để kiểm
 chứng lại ba KPI ở §5.2, không dùng để chọn KPI.
 

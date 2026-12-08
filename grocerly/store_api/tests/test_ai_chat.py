@@ -880,3 +880,166 @@ def test_gemini_overloaded_or_too_slow_answers_connection_trouble(client, gemini
 
     assert response.status_code == 200
     assert response.json() == {"reply": "Mình đang gặp trục trặc kết nối. Bạn thử lại sau nhé!"}
+
+
+# ---------- several products in one message (UC-16, UC-17, AC-17.10, L-104) ----------
+
+
+def several_calls(*calls):
+    """One Gemini answer holding several tool calls, given as (tool, args) pairs."""
+    return SimpleNamespace(parts=[
+        SimpleNamespace(function_call=SimpleNamespace(name=tool, args=args)) for tool, args in calls
+    ])
+
+
+def add_call(product_or_pid, qty):
+    pid = getattr(product_or_pid, "p_id", product_or_pid)
+    return ("request_add_to_cart", {"product_url_id": pid, "qty": qty})
+
+
+def test_two_products_in_one_message_are_not_silently_dropped(client, product, watermelon, gemini_chat):
+    # L-104, found by tester NT1 on 07/12/2026: "cho tui 2 phần đùi bò và 1 phần
+    # dưa hấu nha" got a question about the beef only, with no word about the
+    # watermelon. Gemini asks for both in one answer: the first is proposed, and
+    # the question names the second so the customer asks for it next (AC-17.10).
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha").json()
+
+    assert body["action"] == "confirm_add_cart"
+    assert (body["product"]["pid"], body["product"]["qty"]) == (product.p_id, 2)
+    assert body["reply"].endswith(
+        "Bạn còn hỏi thêm **1x Dưa hấu đỏ**. Mình thêm từng sản phẩm một: "
+        "bạn xác nhận món này xong thì nhắn mình để thêm món tiếp theo nhé."
+    )
+    assert "cart_data_obj" not in client.session  # nothing added yet
+
+
+def test_one_product_in_a_message_has_no_note_about_other_products(client, product, gemini_chat):
+    # AC-17.1 unchanged: the note is only there when something is left.
+    propose(gemini_chat, product, 2)
+
+    body = ask(client, "Thêm 2 cà rốt").json()
+
+    assert body["reply"].endswith("thành tiền **50.000 ₫**.")
+
+
+def test_note_about_other_products_follows_page_language(client, product, watermelon, gemini_chat):
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, 1))]
+
+    body = ask(client, "2 carrots and 1 watermelon please", language="en").json()
+
+    assert "You also asked for **1x Dưa hấu đỏ**." in body["reply"]
+
+
+def test_second_product_that_does_not_exist_is_asked_again_by_name(client, product, gemini_chat):
+    # AC-17.10: an id that matches nothing cannot be named, but the customer
+    # still learns that one product was not found.
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call("khongtontai", 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 món lạ").json()
+
+    assert body["action"] == "confirm_add_cart"
+    assert body["reply"].endswith(
+        "Còn một sản phẩm bạn hỏi mà mình chưa tìm thấy, bạn nhắc lại tên giúp mình nhé."
+    )
+
+
+def test_second_product_out_of_stock_is_named_and_checked_when_asked(client, product, watermelon, gemini_chat):
+    # The note does not check the stock of the products still to come: the
+    # customer asks for them next, and the usual refusal (L-9) comes then.
+    Product.objects.filter(pk=watermelon.pk).update(stock_count=0)
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu").json()
+
+    assert body["product"]["pid"] == product.p_id
+    assert "**1x Dưa hấu đỏ**" in body["reply"]
+
+
+def test_first_product_refused_tells_gemini_the_others_wait(client, product, watermelon, gemini_chat):
+    # AC-17.10: the first product is out of stock. Gemini hears why, and hears
+    # that the watermelon was not proposed yet, so it can tell the customer both.
+    Product.objects.filter(pk=product.pk).update(stock_count=0)
+    gemini_chat.send_message.side_effect = [
+        several_calls(add_call(product, 2), add_call(watermelon, 1)),
+        gemini_reply("Cà rốt đã hết hàng. Bạn có muốn lấy 1 dưa hấu không?"),
+    ]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu").json()
+
+    answers = gemini_chat.send_message.call_args_list[1].args[0]
+    assert [a["function_response"]["response"] for a in answers] == [
+        {"error": "Product is out of stock"},
+        {"error": views.ONE_AT_A_TIME},
+    ]
+    assert "action" not in body
+
+
+def test_two_searches_in_one_answer_are_both_answered(client, product, watermelon, gemini_chat):
+    # L-104 on the real Gemini (probe of 08/12/2026): for two products it sends
+    # one search per product in the same answer. Only the first used to be
+    # answered, so Gemini searched again and again.
+    gemini_chat.send_message.side_effect = [
+        several_calls(("search_products", {"query": "cà rốt"}), ("search_products", {"query": "dưa hấu"})),
+        gemini_reply("Shop có Cà rốt Đà Lạt và Dưa hấu đỏ."),
+    ]
+
+    body = ask(client, "Có cà rốt với dưa hấu không?").json()
+
+    answers = gemini_chat.send_message.call_args_list[1].args[0]
+    assert [a["function_response"]["response"]["result"][0]["title"] for a in answers] == [
+        product.title, watermelon.title,
+    ]
+    # Both lists stay in the history, for "add both" in the next message.
+    assert product.p_id in body["hidden_context"]
+    assert watermelon.p_id in body["hidden_context"]
+
+
+def test_two_searches_then_two_products_proposes_the_first_and_names_the_second(
+    client, product, watermelon, gemini_chat
+):
+    # The whole flow of NT1's message: two searches in one answer, then two cart
+    # requests in the next.
+    gemini_chat.send_message.side_effect = [
+        several_calls(("search_products", {"query": "cà rốt"}), ("search_products", {"query": "dưa hấu"})),
+        several_calls(add_call(product, 2), add_call(watermelon, 1)),
+    ]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha").json()
+
+    assert (body["product"]["pid"], body["product"]["qty"]) == (product.p_id, 2)
+    assert "**1x Dưa hấu đỏ**" in body["reply"]
+    assert watermelon.p_id in body["hidden_context"]
+
+
+def test_choices_come_only_from_the_search_that_found_the_product(
+    client, product, baby_carrot, watermelon, gemini_chat
+):
+    # AC-17.3 with two searches in one answer: the carrot search, the last one,
+    # found two, but the watermelon came from the other search, so there is
+    # nothing to choose. Taking the last search would offer two carrots.
+    gemini_chat.send_message.side_effect = [
+        several_calls(("search_products", {"query": "dưa hấu"}), ("search_products", {"query": "cà rốt"})),
+        gemini_reply(tool="request_add_to_cart", product_url_id=watermelon.p_id, qty=1),
+    ]
+
+    body = ask(client, "Thêm 1 dưa hấu, à mà có cà rốt không?").json()
+
+    assert body["action"] == "confirm_add_cart"
+    assert body["product"]["pid"] == watermelon.p_id
+
+
+def test_choices_with_a_second_product_also_name_it(client, product, baby_carrot, watermelon, gemini_chat):
+    # AC-17.3 and AC-17.10 together: the customer picks a carrot by button, and
+    # the watermelon is named under the buttons' question.
+    gemini_chat.send_message.side_effect = [
+        several_calls(("search_products", {"query": "cà rốt"}), ("search_products", {"query": "dưa hấu"})),
+        several_calls(add_call(product, 2), add_call(watermelon, 1)),
+    ]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu").json()
+
+    assert body["action"] == "choose_product"
+    assert [c["pid"] for c in body["choices"]] == [product.p_id, baby_carrot.p_id]
+    assert "**1x Dưa hấu đỏ**" in body["reply"]
