@@ -2963,6 +2963,8 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 - Hai lần tìm trong một câu trả lời thì danh sách để chọn (AC-17.3) chỉ lấy từ lần tìm ra đúng sản phẩm Gemini chọn. Lấy lần tìm cuối như trước thì xin dưa hấu có thể bị đưa ra hai loại cà rốt để chọn.
 - SRS §6.1 thêm ràng buộc, §6.2 thêm AC-17.10; SDD §4.2 (PLAN §6 dòng 51). Test ở `store_api/tests/test_ai_chat.py`, mục "several products in one message".
 
+**Bổ sung 09/12/2026 (L-105).** Sinh viên thử trên host: bấm xác nhận đùi bò xong, khung chat tự in câu viết sẵn "Bạn có muốn thanh toán luôn không" và không nhắc dưa hấu. Câu này do JavaScript của khung chat viết, Gemini không được hỏi lại, nên câu nhắc ở bước trước bị câu mời thanh toán lấn đi. Bốn cách đã cân nhắc: (1) đổi câu sau xác nhận thành lời nhắc, khách tự gõ tiếp; (2) đổi câu và thêm nút "Thêm tiếp" gửi sẵn tin nhắn xin các món còn lại, như khách tự gõ; (3) bấm xác nhận xong khung chat tự hỏi trợ lý món tiếp, khách không làm gì, nhưng tốn thêm một lượt Gemini mỗi lần và nói thay khách; (4) để nguyên. Sinh viên chọn (2). Server gửi các món còn lại trong trường `later` của đề nghị; nút gửi một tin nhắn gộp mọi món còn lại, nên khách xin ba món thì món thứ ba lại được nhắc ở lượt sau. Gemini vẫn đề nghị món tiếp theo cách thường, vì kết quả tìm của tin nhắn trước nằm trong lịch sử chat. Bốn chuỗi dịch mới ở `templates/partials/base.html`; test ở `store_api/tests/test_ai_chat.py` và `grocerly/tests/e2e/test_page_requests.py` (PLAN §6 dòng 52).
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

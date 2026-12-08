@@ -100,6 +100,9 @@ msgstr "Thêm đánh giá"
 msgid "Add new product"
 msgstr "Thêm sản phẩm mới"
 
+msgid "Add next: {later}"
+msgstr "Thêm tiếp: {later}"
+
 msgid "Add product"
 msgstr "Thêm sản phẩm"
 
@@ -108,6 +111,9 @@ msgstr "Thêm vào giỏ"
 
 msgid "Add to wishlist"
 msgstr "Thêm vào yêu thích"
+
+msgid "Add {later} to my cart"
+msgstr "Thêm {later} vào giỏ giúp mình"
 
 msgid "Additional images"
 msgstr "Ảnh phụ"
@@ -1615,6 +1621,11 @@ msgstr ""
 "Bạn còn hỏi thêm **%(products)s**. Mình thêm từng sản phẩm một: bạn xác "
 "nhận món này xong thì nhắn mình để thêm món tiếp theo nhé."
 
+msgid ""
+"You also asked for **{later}**, tap the button below to add it next."
+msgstr ""
+"Bạn còn hỏi thêm **{later}**, bấm nút bên dưới để thêm tiếp nhé."
+
 msgid "You are already signed in."
 msgstr "Bạn đã đăng nhập rồi."
 
@@ -1803,6 +1814,9 @@ msgid ""
 msgstr ""
 "⏳ Hệ thống AI đang tạm nghỉ do giới hạn miễn phí. Vui lòng đợi khoảng 30 giây"
 " rồi thử lại nhé!"
+
+msgid "✅ Your cart now has **{qty}x {title}**."
+msgstr "✅ Giỏ hàng của bạn đã có **{qty}x {title}**."
 
 msgid ""
 "✅ Your cart now has **{qty}x {title}**. Would you like to **check out** now, "

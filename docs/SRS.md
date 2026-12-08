@@ -431,6 +431,8 @@ có mã AC-x.y để test dẫn tới.
   từng món một lúc. Máy chủ trả kết quả cho mọi lời gọi, không chỉ lời gọi đầu. Trợ
   lý vẫn đề nghị thêm vào giỏ từng sản phẩm một: hỏi xác nhận sản phẩm đầu, và câu
   hỏi kể ra các sản phẩm còn lại để khách nhắn tiếp sau khi xác nhận (L-104, D-075).
+  Bấm xác nhận xong, khung chat nhắc lại các sản phẩm đó và có nút gửi tiếp, không
+  mời thanh toán khi khách còn món chưa thêm (L-105).
   Gemini có đề nghị đủ các sản phẩm hay không thì dựa vào cách Gemini trả lời, đo
   bằng bộ đánh giá AI.
 - **UC-16:** tên sản phẩm trong cửa hàng viết bằng tiếng Việt. Khách hỏi trợ lý bằng
@@ -507,11 +509,13 @@ Tiêu chí dưới đây thêm sau buổi thực nghiệm NT1 (L-104, D-075).
 - **AC-17.10 Nhiều sản phẩm trong một tin nhắn.** Trong một câu trả lời, AI đề nghị
   thêm từ hai sản phẩm trở lên thì hệ thống hỏi xác nhận sản phẩm đầu như AC-17.1
   (hoặc cho chọn như AC-17.3), và câu hỏi ghi thêm số lượng và tên từng sản phẩm còn
-  lại, nhờ khách nhắn tiếp sau khi xác nhận. Sản phẩm còn lại không tìm thấy thì câu
-  hỏi nói có một sản phẩm chưa tìm thấy, nhờ khách nhắc lại tên. Sản phẩm đầu không
-  thêm được (hết hàng, vượt kho) thì AI được báo lý do như trước, và mỗi sản phẩm còn
-  lại được báo là sẽ hỏi sau, để AI nói với khách. Giỏ vẫn chỉ đổi khi khách bấm xác
-  nhận.
+  lại, nhờ khách nhắn tiếp sau khi xác nhận. Khách bấm xác nhận xong thì câu báo của
+  khung chat nhắc lại các sản phẩm còn lại thay cho lời mời thanh toán, kèm một nút
+  gửi tin nhắn xin thêm các sản phẩm đó, như khách tự gõ (L-105). Sản phẩm còn lại
+  không tìm thấy thì câu hỏi nói có một sản phẩm chưa tìm thấy, nhờ khách nhắc lại
+  tên. Sản phẩm đầu không thêm được (hết hàng, vượt kho) thì AI được báo lý do như
+  trước, và mỗi sản phẩm còn lại được báo là sẽ hỏi sau, để AI nói với khách. Giỏ vẫn
+  chỉ đổi khi khách bấm xác nhận.
 
 ### 6.3 Acceptance criteria của các use case còn lại
 

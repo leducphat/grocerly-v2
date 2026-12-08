@@ -277,10 +277,9 @@ def requested_product(fc):
     return p, qty
 
 
-def later_products_note(later_calls):
-    """The sentence naming the products asked for after the one being proposed
-    (AC-17.10). The customer confirms one product at a time, so these wait for
-    the next message, but the customer must know they were not forgotten."""
+def later_products(later_calls):
+    """The products asked for after the one being proposed, as "2x Title", and
+    whether one of them matched no product the customer could buy."""
     named = []
     missing = False
     for fc in later_calls:
@@ -289,6 +288,13 @@ def later_products_note(later_calls):
             missing = True
         else:
             named.append(f"{qty}x {p.title}")
+    return named, missing
+
+
+def later_products_note(named, missing):
+    """The sentence naming the products asked for after the one being proposed
+    (AC-17.10). The customer confirms one product at a time, so these wait for
+    the next message, but the customer must know they were not forgotten."""
     note = ""
     if named:
         note += " " + str(_(
@@ -312,7 +318,13 @@ def cart_proposal(p, qty, cart, searches, hidden_context, later_calls):
         reply = choose_product(choices, qty, hidden_context)
     else:
         reply = confirm_add_cart(p, qty, hidden_context)
-    reply["reply"] += later_products_note(later_calls)
+    named, missing = later_products(later_calls)
+    reply["reply"] += later_products_note(named, missing)
+    if named:
+        # The chat window answers the confirmation click by itself, without
+        # Gemini, so it needs the list to remind the customer and offer a
+        # button that asks for them (L-105).
+        reply["later"] = named
     return reply
 
 

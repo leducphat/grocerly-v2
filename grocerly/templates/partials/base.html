@@ -948,6 +948,10 @@
             checkoutButton: "{% trans 'Proceed to Checkout' as t %}{{ t|escapejs }}",
             yesAdd: "{% trans 'Yes, please add it.' as t %}{{ t|escapejs }}",
             added: "{% trans '✅ Your cart now has **{qty}x {title}**. Would you like to **check out** now, or look for something else?' as t %}{{ t|escapejs }}",
+            addedOnly: "{% trans '✅ Your cart now has **{qty}x {title}**.' as t %}{{ t|escapejs }}",
+            alsoAsked: "{% trans 'You also asked for **{later}**, tap the button below to add it next.' as t %}{{ t|escapejs }}",
+            nextButton: "{% trans 'Add next: {later}' as t %}{{ t|escapejs }}",
+            nextMessage: "{% trans 'Add {later} to my cart' as t %}{{ t|escapejs }}",
             lessAdded: "{% trans 'Only {qty} left in stock, so your cart now has **{qty}x {title}**.' as t %}{{ t|escapejs }}",
             soldOut: "{% trans 'Sorry, {title} has just sold out and was not added to your cart.' as t %}{{ t|escapejs }}",
             error: "{% trans 'Error:' as t %}{{ t|escapejs }}",
@@ -1066,7 +1070,7 @@
                         const proposals = data.action === "choose_product" ? data.choices : [data.product];
                         const buttons = [];
                         proposals.forEach(p => {
-                            buttons.push(appendButton(p.label || CHAT_TEXT.addButton, () => aiConfirmCartAdd(p.id, p.title, p.qty, buttons)));
+                            buttons.push(appendButton(p.label || CHAT_TEXT.addButton, () => aiConfirmCartAdd(p.id, p.title, p.qty, buttons, data.later || [])));
                         });
                     } else if (data.action === "confirm_checkout") {
                         appendButton(CHAT_TEXT.checkoutButton, () => {
@@ -1105,7 +1109,9 @@
         // cart adds to its line, so a second click would add the quantity again,
         // and the buttons stay off unless the request failed (L-18). `buttons`
         // are all the buttons of one reply, one per product offered (D-048).
-        function aiConfirmCartAdd(id, title, qty, buttons) {
+        // `later` lists the other products the customer asked for in the same
+        // message, as "1x Title" (AC-17.10); empty when there are none.
+        function aiConfirmCartAdd(id, title, qty, buttons, later) {
             buttons.forEach(b => { b.disabled = true; });
             appendMessage('user', CHAT_TEXT.yesAdd);
             chatHistory.push({role: 'user', content: CHAT_TEXT.yesAdd});
@@ -1138,13 +1144,31 @@
                         botReply = fillText(CHAT_TEXT.soldOut, {title: title});
                     } else if (line.qty < response.wanted_qty) {
                         botReply = fillText(CHAT_TEXT.lessAdded, {qty: line.qty, title: title});
+                    } else if (later.length) {
+                        // Products are still waiting: no invitation to check out (L-105).
+                        botReply = fillText(CHAT_TEXT.addedOnly, {qty: line.qty, title: title});
                     } else {
                         botReply = fillText(CHAT_TEXT.added, {qty: line.qty, title: title});
+                    }
+                    const laterText = later.join(', ');
+                    if (later.length) {
+                        botReply += ' ' + fillText(CHAT_TEXT.alsoAsked, {later: laterText});
                     }
                     appendMessage('bot', botReply);
 
                     chatHistory.push({role: 'assistant', content: botReply});
                     sessionStorage.setItem('grocerlyChatHistory', JSON.stringify(chatHistory));
+
+                    // The button sends the request for the other products as if
+                    // the customer had typed it, so Gemini proposes the next one
+                    // the usual way, with the search results already in the history.
+                    if (later.length) {
+                        const nextButton = appendButton(fillText(CHAT_TEXT.nextButton, {later: laterText}), () => {
+                            nextButton.disabled = true;
+                            document.getElementById('chat-input').value = fillText(CHAT_TEXT.nextMessage, {later: laterText});
+                            sendChatMessage();
+                        });
+                    }
                 },
                 error: function(xhr) {
                     buttons.forEach(b => { b.disabled = false; });
