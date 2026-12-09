@@ -305,24 +305,20 @@ def test_chat_choice_adds_only_the_product_clicked(sign_in, customer, product, l
     assert cart_quantity(page, live_server, product) is None
 
 
-def test_chat_reminds_the_other_products_and_asks_for_them(sign_in, customer, product, live_server):
-    # L-105, SRS AC-17.10: the customer asked for two products, the server
-    # proposed the first and listed the other in `later`. After the click, the
-    # window must not invite to check out: it names the watermelon, and its
-    # button sends the request for it as if the customer had typed it.
-    page = sign_in(customer).new_page()
-    page.goto(live_server.url + reverse("core:index"))
+def chat_two_products(page, product, later):
+    """Have the chat window ask for two products: the server proposes `product`
+    and lists `later`. Returns the messages the chat API received."""
     proposal = {
-        "reply": f"Thêm 1x {product.title}? Bạn còn hỏi thêm 1x Dưa hấu đỏ.",
+        "reply": f"Thêm 1x {product.title}? Bạn còn hỏi thêm {later[0]['text']}.",
         "action": "confirm_add_cart",
         "product": {"id": str(product.id), "pid": product.p_id, "title": product.title, "qty": 1},
-        "later": ["1x Dưa hấu đỏ"],
+        "later": later,
     }
     messages = []
 
     def answer(route):
         messages.append(json.loads(route.request.post_data)["message"])
-        body = proposal if len(messages) == 1 else {"reply": "Thêm 1x Dưa hấu đỏ?"}
+        body = proposal if len(messages) == 1 else {"reply": "Dưa hấu chỉ còn 2 trái."}
         route.fulfill(status=200, content_type="application/json", body=json.dumps(body))
 
     page.route("**/api/v1/chat/", answer)
@@ -331,17 +327,54 @@ def test_chat_reminds_the_other_products_and_asks_for_them(sign_in, customer, pr
     page.keyboard.press("Enter")
     with page.expect_response(lambda r: "add-to-cart" in r.url):
         page.locator("#chat-messages button.btn-success").first.click()
-    next_button = page.get_by_role("button", name="Thêm tiếp: 1x Dưa hấu đỏ")
-    next_button.wait_for()
+    return messages
 
-    after_click = page.locator("#chat-messages").inner_text().split("Giỏ hàng của bạn đã có")[-1]
-    assert "Bạn còn hỏi thêm 1x Dưa hấu đỏ" in after_click
-    assert "thanh toán" not in after_click
+
+def test_chat_adds_the_next_product_with_one_click(sign_in, customer, product, live_server):
+    # L-106, found by tester NT2: the "add next" button asked the assistant,
+    # which asked to confirm the second product again. After the first click
+    # the window names the second product, not the checkout (L-105), and its
+    # button adds it straight away, with no second question (AC-17.10).
+    other = Product.objects.create(
+        title="Cà rốt baby", category=product.category, price=product.price,
+        stock_count=10, product_status="published",
+    )
+    page = sign_in(customer).new_page()
+    page.goto(live_server.url + reverse("core:index"))
+    label = "Thêm tiếp: 1x Cà rốt baby - 25.000 ₫"
+    later = [{"text": "1x Cà rốt baby", "product": {
+        "id": str(other.id), "pid": other.p_id, "title": other.title, "qty": 1, "label": label,
+    }}]
+
+    messages = chat_two_products(page, product, later)
+    next_button = page.get_by_role("button", name=label)
+    next_button.wait_for()
+    after_first = page.locator("#chat-messages").inner_text().split("Giỏ hàng của bạn đã có")[-1]
+    with page.expect_response(lambda r: "add-to-cart" in r.url):
+        next_button.click()
+    chat_says(page, "đã có 1x Cà rốt baby")
+
+    assert "Bạn còn hỏi thêm 1x Cà rốt baby" in after_first
+    assert "thanh toán" not in after_first
+    assert messages == ["2 mon"]  # the assistant was not asked again
+    assert next_button.is_disabled()
+    assert cart_quantity(page, live_server, other) == 1
+
+
+def test_chat_asks_the_assistant_for_a_next_product_it_cannot_add(sign_in, customer, product, live_server):
+    # L-105 way, kept when the server sent no product data (stock short, or a
+    # large quantity): the button sends the request as if the customer had
+    # typed it, so the assistant explains or asks again.
+    page = sign_in(customer).new_page()
+    page.goto(live_server.url + reverse("core:index"))
+
+    messages = chat_two_products(page, product, [{"text": "3x Dưa hấu đỏ"}])
+    next_button = page.get_by_role("button", name="Thêm tiếp: 3x Dưa hấu đỏ")
     with page.expect_response(lambda r: "api/v1/chat" in r.url):
         next_button.click()
-    assert messages[-1] == "Thêm 1x Dưa hấu đỏ vào giỏ giúp mình"
-    assert next_button.is_disabled()
 
+    assert messages[-1] == "Thêm 3x Dưa hấu đỏ vào giỏ giúp mình"
+    assert next_button.is_disabled()
 
 
 def chat_says(page, text):

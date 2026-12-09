@@ -217,10 +217,14 @@ Gemini xin thêm nhiều sản phẩm trong một câu trả lời thì server �
 đầu như trên, và `later_products_note` thêm vào câu hỏi số lượng, tên các sản phẩm
 còn lại để khách nhắn tiếp (AC-17.10). Sản phẩm đầu không thêm được thì các lời gọi
 còn lại nhận `ONE_AT_A_TIME`, để Gemini nói với khách cả hai việc. Các sản phẩm còn
-lại cũng đi kèm đề nghị trong trường `later` (danh sách "1x Tên"). Khách bấm xác nhận
-thì khung chat tự trả lời mà không hỏi Gemini, nên nó dùng `later` để nhắc lại các
-sản phẩm đó thay cho lời mời thanh toán, và hiện nút "Thêm tiếp" điền sẵn tin nhắn
-xin chúng rồi gửi như khách tự gõ (L-105).
+lại cũng đi kèm đề nghị trong trường `later`: mỗi phần tử có `text` ("1x Tên") và,
+nếu sản phẩm thêm được đúng số lượng xin (qua `cart_problem`, không trên `LARGE_QTY`),
+`product` là một đề nghị như trên với `label` "Thêm tiếp: 1x Tên - thành tiền". Khách
+bấm xác nhận thì khung chat tự trả lời mà không hỏi Gemini, nên nó dùng `later` để
+nhắc lại các sản phẩm đó thay cho lời mời thanh toán (L-105), rồi `showNextButton` hiện
+nút cho sản phẩm kế. Có `product` thì nút gọi thẳng `aiConfirmCartAdd` như nút xác
+nhận, với các sản phẩm sau nữa làm `later` mới (L-106); không có thì nút điền sẵn tin
+nhắn xin chúng rồi gửi như khách tự gõ.
 
 Mỗi đề nghị (`product` hay một phần tử của `choices`) có `id`, `pid`, `title`, `qty`,
 `price`, `total`, `large_qty` và `label` là chữ trên nút. Bộ kịch bản đánh giá AI

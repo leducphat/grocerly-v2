@@ -101,6 +101,9 @@ msgstr ""
 msgid "Add new product"
 msgstr ""
 
+msgid "Add next: %(qty)sx %(title)s - %(total)s ₫"
+msgstr ""
+
 msgid "Add next: {later}"
 msgstr ""
 
@@ -1511,7 +1514,7 @@ msgstr ""
 
 msgid ""
 "You also asked for **%(products)s**. I add one product at a time: once you "
-"have confirmed this one, send me a message for the next."
+"have confirmed this one, I will show a button to add the next."
 msgstr ""
 
 msgid ""

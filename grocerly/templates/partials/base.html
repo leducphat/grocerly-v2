@@ -1110,7 +1110,9 @@
         // and the buttons stay off unless the request failed (L-18). `buttons`
         // are all the buttons of one reply, one per product offered (D-048).
         // `later` lists the other products the customer asked for in the same
-        // message, as "1x Title" (AC-17.10); empty when there are none.
+        // message (AC-17.10), empty when there are none. Each has `text`
+        // ("1x Title") and, when the server found it can go into the cart as
+        // asked, `product`: the button adds that one with one click (L-106).
         function aiConfirmCartAdd(id, title, qty, buttons, later) {
             buttons.forEach(b => { b.disabled = true; });
             appendMessage('user', CHAT_TEXT.yesAdd);
@@ -1150,7 +1152,7 @@
                     } else {
                         botReply = fillText(CHAT_TEXT.added, {qty: line.qty, title: title});
                     }
-                    const laterText = later.join(', ');
+                    const laterText = later.map(item => item.text).join(', ');
                     if (later.length) {
                         botReply += ' ' + fillText(CHAT_TEXT.alsoAsked, {later: laterText});
                     }
@@ -1159,21 +1161,38 @@
                     chatHistory.push({role: 'assistant', content: botReply});
                     sessionStorage.setItem('grocerlyChatHistory', JSON.stringify(chatHistory));
 
-                    // The button sends the request for the other products as if
-                    // the customer had typed it, so Gemini proposes the next one
-                    // the usual way, with the search results already in the history.
                     if (later.length) {
-                        const nextButton = appendButton(fillText(CHAT_TEXT.nextButton, {later: laterText}), () => {
-                            nextButton.disabled = true;
-                            document.getElementById('chat-input').value = fillText(CHAT_TEXT.nextMessage, {later: laterText});
-                            sendChatMessage();
-                        });
+                        showNextButton(later);
                     }
                 },
                 error: function(xhr) {
                     buttons.forEach(b => { b.disabled = false; });
                     appendMessage('bot', cartErrorText(xhr));
                 }
+            });
+        }
+
+        // The button for the products still to come. When the server sent the
+        // next product's data, the click adds it straight away: its label shows
+        // quantity, name and total, so clicking it is the confirmation, and the
+        // assistant does not ask again (L-106, tester NT2). The ones after it
+        // are reminded once that one is in the cart. Otherwise (the stock is
+        // short, or the quantity is unusually large) the button sends the
+        // request as if the customer had typed it, and Gemini explains or asks
+        // again the usual way (L-105).
+        function showNextButton(later) {
+            const next = later[0].product;
+            if (next) {
+                const nextButton = appendButton(next.label, () => {
+                    aiConfirmCartAdd(next.id, next.title, next.qty, [nextButton], later.slice(1));
+                });
+                return;
+            }
+            const laterText = later.map(item => item.text).join(', ');
+            const askButton = appendButton(fillText(CHAT_TEXT.nextButton, {later: laterText}), () => {
+                askButton.disabled = true;
+                document.getElementById('chat-input').value = fillText(CHAT_TEXT.nextMessage, {later: laterText});
+                sendChatMessage();
             });
         }
     </script>

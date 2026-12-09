@@ -277,30 +277,44 @@ def requested_product(fc):
     return p, qty
 
 
-def later_products(later_calls):
-    """The products asked for after the one being proposed, as "2x Title", and
-    whether one of them matched no product the customer could buy."""
-    named = []
+def later_products(later_calls, cart):
+    """The products asked for after the one being proposed, and whether one of
+    them matched no product the customer could buy.
+
+    Each product is {"text": "2x Title"}, plus "product" when the chat window
+    may add it with one click (L-106): the click on the "add next" button is
+    the customer's confirmation, as the button shows quantity, name and total.
+    A product the stock cannot cover, or a quantity above LARGE_QTY, has no
+    "product": its button asks the assistant, which explains the problem or
+    asks again about the quantity (AC-17.2, AC-17.7)."""
+    later = []
     missing = False
     for fc in later_calls:
         p, qty = requested_product(fc)
         if p is None:
             missing = True
-        else:
-            named.append(f"{qty}x {p.title}")
-    return named, missing
+            continue
+        item = {"text": f"{qty}x {p.title}"}
+        if cart_problem(p, qty, cart) is None and qty <= LARGE_QTY:
+            item["product"] = {
+                **proposal(p, qty),
+                "label": str(_("Add next: %(qty)sx %(title)s - %(total)s ₫")) % money_text(p, qty),
+            }
+        later.append(item)
+    return later, missing
 
 
-def later_products_note(named, missing):
+def later_products_note(later, missing):
     """The sentence naming the products asked for after the one being proposed
     (AC-17.10). The customer confirms one product at a time, so these wait for
-    the next message, but the customer must know they were not forgotten."""
+    the button shown after this one is confirmed, but the customer must know
+    they were not forgotten."""
     note = ""
-    if named:
+    if later:
         note += " " + str(_(
             "You also asked for **%(products)s**. I add one product at a time: "
-            "once you have confirmed this one, send me a message for the next."
-        )) % {'products': ", ".join(named)}
+            "once you have confirmed this one, I will show a button to add the next."
+        )) % {'products': ", ".join(item["text"] for item in later)}
     if missing:
         note += " " + str(_("I could not find one more product you asked for, please tell me its name again."))
     return note
@@ -318,13 +332,13 @@ def cart_proposal(p, qty, cart, searches, hidden_context, later_calls):
         reply = choose_product(choices, qty, hidden_context)
     else:
         reply = confirm_add_cart(p, qty, hidden_context)
-    named, missing = later_products(later_calls)
-    reply["reply"] += later_products_note(named, missing)
-    if named:
+    later, missing = later_products(later_calls, cart)
+    reply["reply"] += later_products_note(later, missing)
+    if later:
         # The chat window answers the confirmation click by itself, without
-        # Gemini, so it needs the list to remind the customer and offer a
-        # button that asks for them (L-105).
-        reply["later"] = named
+        # Gemini, so it needs the list to remind the customer (L-105) and to
+        # add the next product with one more click (L-106).
+        reply["later"] = later
     return reply
 
 

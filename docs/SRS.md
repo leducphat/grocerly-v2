@@ -430,9 +430,12 @@ có mã AC-x.y để test dẫn tới.
   hấu") thì Gemini có thể gọi nhiều công cụ trong cùng một câu trả lời, ví dụ tìm
   từng món một lúc. Máy chủ trả kết quả cho mọi lời gọi, không chỉ lời gọi đầu. Trợ
   lý vẫn đề nghị thêm vào giỏ từng sản phẩm một: hỏi xác nhận sản phẩm đầu, và câu
-  hỏi kể ra các sản phẩm còn lại để khách nhắn tiếp sau khi xác nhận (L-104, D-075).
-  Bấm xác nhận xong, khung chat nhắc lại các sản phẩm đó và có nút gửi tiếp, không
-  mời thanh toán khi khách còn món chưa thêm (L-105).
+  hỏi kể ra các sản phẩm còn lại (L-104, D-075). Bấm xác nhận xong, khung chat nhắc
+  lại các sản phẩm đó, không mời thanh toán khi khách còn món chưa thêm (L-105), và có
+  nút "Thêm tiếp" ghi số lượng, tên, thành tiền của sản phẩm kế; bấm nút là sản phẩm
+  đó vào giỏ, trợ lý không hỏi lại (L-106). Sản phẩm kế hết hàng, không đủ tồn kho
+  hay số lượng lớn bất thường thì nút gửi tin nhắn xin nó, để trợ lý báo lý do hay hỏi
+  lại số lượng.
   Gemini có đề nghị đủ các sản phẩm hay không thì dựa vào cách Gemini trả lời, đo
   bằng bộ đánh giá AI.
 - **UC-16:** tên sản phẩm trong cửa hàng viết bằng tiếng Việt. Khách hỏi trợ lý bằng
@@ -509,9 +512,12 @@ Tiêu chí dưới đây thêm sau buổi thực nghiệm NT1 (L-104, D-075).
 - **AC-17.10 Nhiều sản phẩm trong một tin nhắn.** Trong một câu trả lời, AI đề nghị
   thêm từ hai sản phẩm trở lên thì hệ thống hỏi xác nhận sản phẩm đầu như AC-17.1
   (hoặc cho chọn như AC-17.3), và câu hỏi ghi thêm số lượng và tên từng sản phẩm còn
-  lại, nhờ khách nhắn tiếp sau khi xác nhận. Khách bấm xác nhận xong thì câu báo của
-  khung chat nhắc lại các sản phẩm còn lại thay cho lời mời thanh toán, kèm một nút
-  gửi tin nhắn xin thêm các sản phẩm đó, như khách tự gõ (L-105). Sản phẩm còn lại
+  lại. Khách bấm xác nhận xong thì câu báo của khung chat nhắc lại các sản phẩm còn
+  lại thay cho lời mời thanh toán (L-105), kèm nút "Thêm tiếp" ghi số lượng, tên và
+  thành tiền của sản phẩm kế. Bấm nút này là xác nhận: sản phẩm đó vào giỏ ngay, trợ lý
+  không hỏi lại, rồi khung chat nhắc sản phẩm sau nữa nếu còn (L-106). Sản phẩm kế hết
+  hàng, không đủ tồn kho cho số lượng xin, hay số lượng trên mức thường (AC-17.2) thì
+  nút gửi tin nhắn xin nó như khách tự gõ, để trợ lý báo lý do hay hỏi lại. Sản phẩm còn lại
   không tìm thấy thì câu hỏi nói có một sản phẩm chưa tìm thấy, nhờ khách nhắc lại
   tên. Sản phẩm đầu không thêm được (hết hàng, vượt kho) thì AI được báo lý do như
   trước, và mỗi sản phẩm còn lại được báo là sẽ hỏi sau, để AI nói với khách. Giỏ vẫn

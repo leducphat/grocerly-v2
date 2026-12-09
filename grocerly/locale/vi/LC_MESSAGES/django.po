@@ -100,6 +100,9 @@ msgstr "Thêm đánh giá"
 msgid "Add new product"
 msgstr "Thêm sản phẩm mới"
 
+msgid "Add next: %(qty)sx %(title)s - %(total)s ₫"
+msgstr "Thêm tiếp: %(qty)sx %(title)s - %(total)s ₫"
+
 msgid "Add next: {later}"
 msgstr "Thêm tiếp: {later}"
 
@@ -1616,10 +1619,10 @@ msgstr "Có, thêm giúp mình nhé."
 
 msgid ""
 "You also asked for **%(products)s**. I add one product at a time: once you "
-"have confirmed this one, send me a message for the next."
+"have confirmed this one, I will show a button to add the next."
 msgstr ""
 "Bạn còn hỏi thêm **%(products)s**. Mình thêm từng sản phẩm một: bạn xác "
-"nhận món này xong thì nhắn mình để thêm món tiếp theo nhé."
+"nhận món này xong thì mình hiện nút để thêm món tiếp theo nhé."
 
 msgid ""
 "You also asked for **{later}**, tap the button below to add it next."
