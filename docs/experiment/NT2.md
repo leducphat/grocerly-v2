@@ -38,8 +38,8 @@
   Hai câu trả lời đầu của trợ lý lâu.
 - Đối chiếu đơn trên host (09/12/2026, tài khoản nt2, chỉ đọc): Đùi bò 150g x2,
   80.000 ₫; Dưa hấu đỏ trái khoảng 3kg x1, 33.000 ₫; tổng 113.000 ₫; Đang xử lý,
-  chưa thanh toán. Phương thức trả tiền khi nhận hàng kiểm trên trang nhân viên
-  lúc hủy đơn, như NT1.
+  chưa thanh toán. Đọc database của host ngày 09/12/2026 (chỉ đọc) thấy đơn trả
+  tiền khi nhận hàng.
 
 ## Cảm nhận
 - Nhận xét: thêm hai món phải xác nhận hai lần cho món thứ hai, bấm nút thêm tiếp
@@ -52,4 +52,10 @@
   đúng với đặc tả lúc đó (nút gửi tin nhắn như khách tự gõ), nhưng NT2 thấy thừa ->
   `ISSUES.md` L-106, đã sửa ngày 09/12/2026: bấm nút thêm tiếp là sản phẩm vào giỏ
   luôn.
-- Trợ lý trả lời chậm ở hai lượt đầu: không phải lỗi, ghi vào hạn chế.
+- Trợ lý trả lời chậm ở hai lượt đầu: không phải lỗi, ghi vào hạn chế (SRS §8
+  mục 11). Log của host lúc 00:41 cho thấy nguyên nhân ở câu đầu: gemini-3.5-flash-lite
+  treo hết 8 giây giới hạn (504), gemini-3.1-flash-lite báo quá tải (503), hai model
+  flash đã hết lượt miễn phí trong ngày (429), nên trợ lý thử lần lượt cả bốn model
+  (D-060) và câu trả lời đến sau gần 20 giây. Theo thứ tự thử, model trả lời sau cùng
+  vẫn là gemini-3.5-flash-lite, model trả lời thường ngày; log không ghi tên model
+  trả lời. Câu trả lời vẫn đúng, chỉ chậm. Tin nhắn thứ hai không có model nào lỗi.

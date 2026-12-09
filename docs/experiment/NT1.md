@@ -25,8 +25,8 @@
   chỉ hỏi một món, phải tự gõ thêm câu thứ hai để xin dưa hấu.
 - Đối chiếu đơn trên host (08/12/2026, tài khoản nt1, chỉ đọc): Đùi bò 150g x2,
   80.000 ₫; Dưa hấu đỏ trái khoảng 3kg x1, 33.000 ₫; tổng 113.000 ₫; Đang xử lý,
-  chưa thanh toán. Trang của khách không hiện phương thức thanh toán, nên trả tiền
-  khi nhận hàng sẽ được kiểm trên trang nhân viên lúc hủy đơn.
+  chưa thanh toán. Trang của khách không hiện phương thức thanh toán; đọc database
+  của host ngày 09/12/2026 (chỉ đọc) thấy đơn trả tiền khi nhận hàng.
 
 ## Cảm nhận
 - Nhận xét: thấy cũng ổn, chỉ bị mỗi chỗ nhờ trợ lý thêm 2 món cùng lúc mà trợ lý
