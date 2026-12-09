@@ -910,7 +910,7 @@ def test_two_products_in_one_message_are_not_silently_dropped(client, product, w
     assert (body["product"]["pid"], body["product"]["qty"]) == (product.p_id, 2)
     assert body["reply"].endswith(
         "Bạn còn hỏi thêm **1x Dưa hấu đỏ**. Mình thêm từng sản phẩm một: "
-        "bạn xác nhận món này xong thì nhắn mình để thêm món tiếp theo nhé."
+        "bạn xác nhận món này xong thì mình hiện nút để thêm món tiếp theo nhé."
     )
     assert "cart_data_obj" not in client.session  # nothing added yet
 
@@ -923,7 +923,36 @@ def test_other_products_go_to_the_chat_window_as_data(client, product, watermelo
 
     body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha").json()
 
-    assert body["later"] == ["1x Dưa hấu đỏ"]
+    assert [item["text"] for item in body["later"]] == ["1x Dưa hấu đỏ"]
+
+
+def test_next_product_comes_with_what_one_click_adds(client, product, watermelon, gemini_chat):
+    # L-106, found by tester NT2 on 08/12/2026: the "add next" button asked the
+    # assistant, which asked to confirm the watermelon once more. The button
+    # now adds it itself, so it needs the product and shows the total.
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, 1))]
+
+    body = ask(client, "Cho tui 2 cà rốt và 1 dưa hấu nha").json()
+
+    next_product = body["later"][0]["product"]
+    assert (next_product["id"], next_product["qty"]) == (str(watermelon.id), 1)
+    assert next_product["label"] == "Thêm tiếp: 1x Dưa hấu đỏ - 45.000 ₫"
+    assert "cart_data_obj" not in client.session  # still nothing added
+
+
+@pytest.mark.parametrize("stock, qty", [(0, 1), (2, 3), (15, 11)], ids=["sold out", "short", "large qty"])
+def test_next_product_that_cannot_go_in_as_asked_is_left_to_the_assistant(
+    client, product, watermelon, gemini_chat, stock, qty
+):
+    # AC-17.2, AC-17.7: what the stock cannot cover, or a quantity above
+    # LARGE_QTY, is not added with one click; its button asks the assistant,
+    # which explains or asks about the quantity again (L-105 way).
+    Product.objects.filter(pk=watermelon.pk).update(stock_count=stock)
+    gemini_chat.send_message.side_effect = [several_calls(add_call(product, 2), add_call(watermelon, qty))]
+
+    body = ask(client, "Cho tui 2 cà rốt và dưa hấu").json()
+
+    assert body["later"] == [{"text": f"{qty}x Dưa hấu đỏ"}]
 
 
 def test_no_other_products_means_no_list_for_the_chat_window(client, product, gemini_chat):
