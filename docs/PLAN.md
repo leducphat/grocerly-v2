@@ -67,7 +67,8 @@ lần, và bản cam kết chốt "từ tuần 7 đến tuần 10".
 | Phản biện | Tuần 15 | 21/12/2026 – 26/12/2026 | Khoa thông báo 10/12/2026: từ 21/12 tới 24/12 sinh viên gửi báo cáo qua email cho GVHD để duyệt và chuyển GVPB; từ 21/12 tới 26/12 phản biện và sửa báo cáo, chương trình theo yêu cầu. Trước đó portal chỉ ghi một mốc 23/12 |
 | Nộp hồ sơ giấy | Tuần 15 | Trước 28/12/2026 | Khoa thông báo 10/12/2026: nộp đủ hồ sơ, gồm 02 quyển báo cáo toàn văn có chữ ký GVHD, tại Văn phòng Khoa CNTT. 28/12 là Thứ Hai, nên ngày làm việc cuối là Thứ Sáu 25/12 |
 | Đăng ký bài kiểm tra đạo văn | Tuần 15 | 20/12/2026 – 25/12/2026 | Mail bộ môn 08/12/2026; đăng ký ở trang Đợt báo cáo trên portal |
-| Báo cáo hội đồng | — | 30/12/2026 | Mốc trên portal từ 08/12/2026, trước đó là 11/01/2027 |
+| Báo cáo hội đồng | — | 07:30 30/12/2026 | Mốc trên portal từ 08/12/2026, trước đó là 11/01/2027. Khoa thông báo 10/12/2026: chuyên ngành Công nghệ phần mềm bắt đầu 07:30 ngày 30/12/2026; lịch từng hội đồng thông báo sau |
+| Nộp bản sửa sau bảo vệ | — | Trước 20/01/2027 | Khoa thông báo 10/12/2026: sửa khóa luận theo góp ý của hội đồng, nộp Thư viện theo hướng dẫn, nộp phiếu xác nhận về Văn phòng Khoa trước 20/01/2027. Source code, demo và các file mềm nộp lại cho GVHD |
 
 **Hạn nộp hồ sơ trên portal (SV chép ngày 02/11/2026).** Portal mở 13 mục hồ sơ
 chấm điểm, hạn từ 20/11 tới 08/12/2026: mục tiêu đề tài 20/11, bản cam kết và metric
