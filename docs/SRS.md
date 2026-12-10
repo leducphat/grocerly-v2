@@ -778,12 +778,12 @@ Ghi nhận thêm sau lượt chạy thử 32 use case trên host ngày 08/12/202
     Trang quản trị Django còn lẫn chữ tiếng Anh. Sản phẩm thêm mà không có ảnh thì
     hiện ảnh lỗi trên host.
 
-Ghi nhận thêm sau thực nghiệm người dùng 07/12 - 09/12/2026:
+Ghi nhận thêm sau thực nghiệm người dùng 07/12 - 10/12/2026:
 
 11. Trợ lý AI có lúc trả lời chậm, tới khoảng 20 giây, khi Google quá tải hay các
     model hết lượt miễn phí: mỗi model được chờ tối đa 8 giây rồi mới chuyển sang
-    model kế (D-060). Câu trả lời vẫn đúng. Người thử NT2 gặp ở câu đầu; với NT1, NT3
-    và NT4 trợ lý trả lời nhanh.
+    model kế (D-060). Câu trả lời vẫn đúng. Người thử NT2 gặp ở câu đầu; với NT1, NT3,
+    NT4 và NT5 trợ lý trả lời nhanh.
 12. Trang thông tin giao hàng chỉ có một ô địa chỉ, khách gõ số nhà, phường, tỉnh vào
     cùng một dòng, không chọn theo từng cấp như các trang thương mại điện tử lớn.
     Người thử NT4 thấy như vậy chưa hay. Giữ nguyên, rủi ro chấp nhận vì đồ án có quy
