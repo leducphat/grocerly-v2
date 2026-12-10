@@ -782,8 +782,12 @@ Ghi nhận thêm sau thực nghiệm người dùng 07/12 - 09/12/2026:
 
 11. Trợ lý AI có lúc trả lời chậm, tới khoảng 20 giây, khi Google quá tải hay các
     model hết lượt miễn phí: mỗi model được chờ tối đa 8 giây rồi mới chuyển sang
-    model kế (D-060). Câu trả lời vẫn đúng. Người thử NT2 gặp ở câu đầu; NT1 và NT3
-    thấy trợ lý trả lời nhanh.
+    model kế (D-060). Câu trả lời vẫn đúng. Người thử NT2 gặp ở câu đầu; với NT1, NT3
+    và NT4 trợ lý trả lời nhanh.
+12. Trang thông tin giao hàng chỉ có một ô địa chỉ, khách gõ số nhà, phường, tỉnh vào
+    cùng một dòng, không chọn theo từng cấp như các trang thương mại điện tử lớn.
+    Người thử NT4 thấy như vậy chưa hay. Giữ nguyên, rủi ro chấp nhận vì đồ án có quy
+    mô nhỏ.
 
 ---
 
