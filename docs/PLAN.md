@@ -62,9 +62,10 @@ lần, và bản cam kết chốt "từ tuần 7 đến tuần 10".
 | **Chốt cam kết sản phẩm + bộ metric** | **Tuần 7 → hết Tuần 10** | 26/10/2026 – **22/11/2026** | **Gate G1 — trễ là *không đủ điều kiện bảo vệ*.** Rubric ghi "từ tuần 7 đến tuần 10", mail của khoa ghi "trước tuần thứ 11"; portal mở mục nộp bản cam kết, hạn 16:49 Thứ Hai 23/11/2026, cần GVHD xác nhận. Hạn cũ 25/10/2026 giữ làm mốc nội bộ để trình GVHD bản đủ metric |
 | Xong thực nghiệm người dùng | Tuần 13 | 07/12/2026 – 13/12/2026 | Dời từ Tuần 11 ngày 06/12/2026: tới hết Tuần 12 mới tìm được người thử đầu tiên. Ngày 07/12/2026 dồn vào Tuần 13 cho kịp mốc GVHD ở dòng dưới: hai người tối 07/12, một hoặc hai người ngày 08/12 |
 | **Gửi GVHD báo cáo hoàn thiện** | Tuần 13, chậm nhất Tuần 14 | 13/12/2026, chậm nhất 20/12/2026 | GVHD nhắn ngày 07/12/2026: "Các em khẩn trương hoàn thành để cuối tuần này hoặc tuần sau báo cáo hoàn thiện KLTN cho GVHD." Sinh viên nhắm xong trong Tuần 13, Tuần 14 để sửa theo góp ý trước phản biện |
-| Hoàn tất báo cáo | Tuần 15 | Trước 23/12/2026 | Bản đã sửa theo góp ý GVHD, nộp cho phản biện. Dời từ Tuần 14 về Tuần 12 ngày 05/11/2026 vì hạn portal 08/12; ngày 06/12/2026 dời sang Tuần 15, vì portal đã dời hạn (đoạn dưới) và chương 5 chờ thực nghiệm |
-| Kết thúc | Tuần 15 | 21/12/2026 – 27/12/2026 | Tính 15 tuần từ mốc mới; khoa chưa thông báo ngày kết thúc |
-| Phản biện | Tuần 15 | 23/12/2026 | Mốc trên dòng thời gian của portal |
+| Hoàn tất báo cáo | Tuần 15 | 21/12/2026 – 24/12/2026 | Bản đã sửa theo góp ý GVHD, gửi GVHD qua email trong đợt gửi (dòng Phản biện). Dời từ Tuần 14 về Tuần 12 ngày 05/11/2026 vì hạn portal 08/12; ngày 06/12/2026 dời sang Tuần 15, vì portal đã dời hạn (đoạn dưới) và chương 5 chờ thực nghiệm; ngày 10/12/2026 đổi từ "trước 23/12" sang 21/12 - 24/12 theo thông báo của khoa |
+| Kết thúc | Tuần 15 | 21/12/2026 – 27/12/2026 | Tính 15 tuần từ mốc mới. Khoa thông báo 10/12/2026: hồ sơ nộp trước 28/12/2026 (dòng Nộp hồ sơ giấy) |
+| Phản biện | Tuần 15 | 21/12/2026 – 26/12/2026 | Khoa thông báo 10/12/2026: từ 21/12 tới 24/12 sinh viên gửi báo cáo qua email cho GVHD để duyệt và chuyển GVPB; từ 21/12 tới 26/12 phản biện và sửa báo cáo, chương trình theo yêu cầu. Trước đó portal chỉ ghi một mốc 23/12 |
+| Nộp hồ sơ giấy | Tuần 15 | Trước 28/12/2026 | Khoa thông báo 10/12/2026: nộp đủ hồ sơ, gồm 02 quyển báo cáo toàn văn có chữ ký GVHD, tại Văn phòng Khoa CNTT. 28/12 là Thứ Hai, nên ngày làm việc cuối là Thứ Sáu 25/12 |
 | Đăng ký bài kiểm tra đạo văn | Tuần 15 | 20/12/2026 – 25/12/2026 | Mail bộ môn 08/12/2026; đăng ký ở trang Đợt báo cáo trên portal |
 | Báo cáo hội đồng | — | 30/12/2026 | Mốc trên portal từ 08/12/2026, trước đó là 11/01/2027 |
 

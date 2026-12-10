@@ -52,7 +52,7 @@ chuyên ngành (TLCN)** cùng đề tài, cùng GVHD, đã nộp và đã có đ
 | Bắt đầu | Tuần 1 | 14/09/2026 – 20/09/2026 |
 | **Hạn chốt cam kết sản phẩm + bộ metric** | **Tuần 7 → hết Tuần 10** | 26/10/2026 – **22/11/2026**; mục nộp trên portal hạn 16:49 23/11/2026 |
 | Kết thúc | Tuần 15 | 21/12/2026 – 27/12/2026 |
-| Phản biện | — | Dự kiến tháng 12/2026 |
+| Phản biện | Tuần 15 | 21/12/2026 – 26/12/2026; hồ sơ giấy (02 quyển có chữ ký GVHD) nộp Văn phòng Khoa trước 28/12/2026 |
 
 Lịch đầy đủ 15 tuần và hạn nộp từng tuần: [`docs/PLAN.md`](docs/PLAN.md) §2.
 
