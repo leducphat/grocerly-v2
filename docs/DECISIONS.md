@@ -2967,6 +2967,39 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 
 **Bổ sung 09/12/2026 (L-106).** Người thử NT2 (tối 08/12/2026) bấm nút "Thêm tiếp" và tưởng dưa hấu vào giỏ luôn, nhưng nút chỉ gửi tin nhắn, trợ lý lại hỏi xác nhận dưa hấu thêm một lần; NT2 thấy cồng kềnh. Hai cách đã cân nhắc: (1) giữ như L-105, ghi vào hạn chế; (2) nút thêm thẳng sản phẩm kế. Sinh viên chọn (2). Nút ghi số lượng, tên và thành tiền lấy từ database, nên bấm nút là khách xác nhận, giỏ vẫn chỉ đổi khi khách bấm (AC-17.6). Server chỉ gửi dữ liệu thêm thẳng cho sản phẩm qua được `cart_problem` và không trên `LARGE_QTY`; sản phẩm khác giữ nút gửi tin nhắn của L-105, để trợ lý báo hết hàng hay hỏi lại số lượng lớn như với sản phẩm đầu. Tồn kho đổi giữa lúc hỏi và lúc bấm thì giỏ vẫn hạ dòng về tồn kho như mọi cú bấm xác nhận (D-024). Từ đây mỗi buổi thử chạy trên một bản khác nhau: NT1 trước L-104, NT2 sau L-105, các buổi sau có L-106; chương thực nghiệm của báo cáo ghi rõ điều này.
 
+## D-076 · Giữ Django 5.2.17 tới sau bảo vệ, pip-audit bỏ qua chín lỗ hổng đã xem xét
+
+- **Ngày:** 12/12/2026
+- **Trạng thái:** Đã chốt
+
+**Bối cảnh.** Lần chạy CI ngày 12/12/2026 trên `develop` đỏ ở job `dependency-audit` dù chỉ có tài liệu đổi. pip-audit báo chín lỗ hổng của Django 5.2.17. Django công bố hai lỗ hổng ngày 03/11 (sửa ở 5.2.19) và bảy lỗ hổng ngày 02/12 (sửa ở 5.2.20), nhưng GitHub tới sáng 12/12 mới duyệt xong cả chín, nên lần chạy ngày 10/12 vẫn xanh. CI đỏ thì không deploy được, và Pull Request không tính là có review (COMMITMENT §5.3). Đồ án đang đóng băng để nộp báo cáo.
+
+**Phương án đã cân nhắc**
+1. *Nâng lên 5.2.20.* Hết cả chín lỗ hổng. Chạy thử ngoài repo: 646 test thường và 65 test trình duyệt đều qua, không có migration mới. Nhưng bộ test chạy SQLite, không chạm PostgreSQL và Cloudinary của host, nên vẫn phải thử tay lại trên host sát ngày nộp.
+2. *Giữ 5.2.17, bỏ qua đúng chín mã* bằng `--ignore-vuln` kèm lý do, cách D-052 đã nêu sẵn.
+3. *Để CI đỏ.* Không phải sửa gì, nhưng mất luôn việc phát hiện lỗ hổng khác và không deploy được khi cần.
+
+**Quyết định.** Phương án 2, sinh viên chọn. Chín mã ghi thẳng trong `ci.yml`; lỗ hổng nào ngoài chín mã này vẫn làm CI đỏ.
+
+**Lý do.** Đã đối chiếu từng lỗ hổng với mã nguồn:
+
+| Lỗ hổng | Nằm ở đâu trong Django | Dự án |
+|---|---|---|
+| CVE-2026-111211, 111362, 132809, 124827 | `django.contrib.gis` (dữ liệu bản đồ) | Không dùng |
+| CVE-2026-132092 (critical, chèn SQL) | Lookup `range` và `in` khi alias hay khóa JSON chứa ký tự phần trăm | Không có `JSONField`; alias đều viết cứng trong code (`month`, `count`, `total_revenue`); các lookup `__in` đều trên trường thường |
+| CVE-2026-115868 (XSS) | `truncatechars_html`, `Truncator.chars(html=True)` | Không dùng |
+| CVE-2026-125673 | `cache_page`, `UpdateCacheMiddleware` | Không dùng |
+| CVE-2026-119642 | Django admin, model có khóa chính là `OneToOneField` | Không có model nào như vậy |
+| CVE-2026-127929 | Django admin, nhân viên có quyền xem một model dò được giá trị của model liên quan qua URL | Có dính, nhưng phải đăng nhập Django admin với quyền xem. Nhân viên (`is_staff`) mở được `/admin/` nhưng code không cấp cho họ quyền xem model nào; chỉ quản trị viên cấp tay được, và quản trị viên vốn đã xem được các dữ liệu đó |
+
+Khách vào trang không khai thác được lỗ hổng nào trong chín cái. Đổi framework sát ngày nộp có rủi ro lớn hơn.
+
+**Hệ quả.**
+- NFR-03 (c) trong SRS ghi phần thư viện không còn đạt từ 12/12/2026, không hạ ràng buộc xuống cho vừa số đo.
+- Không cấp tay quyền xem model nào trong Django admin cho nhân viên khi còn ở 5.2.17.
+- Viết thêm code dùng một trong các chỗ ở bảng trên thì phải xem lại quyết định này.
+- Sau bảo vệ: nâng Django lên 5.2.20 trở lên và xóa cả danh sách trong `ci.yml`.
+
 <!--
 Mẫu cho quyết định mới — sao chép xuống dưới cùng:
 

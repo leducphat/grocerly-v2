@@ -65,7 +65,8 @@ deploy lên Render khi `main` có commit mới.
 
 Đặc tả ở [`docs/SRS.md`](docs/SRS.md), thiết kế ở [`docs/SDD.md`](docs/SDD.md),
 kế hoạch ở [`docs/PLAN.md`](docs/PLAN.md), các quyết định kỹ thuật ở
-[`docs/DECISIONS.md`](docs/DECISIONS.md), nhật ký dùng AI ở
+[`docs/DECISIONS.md`](docs/DECISIONS.md), quy ước mã nguồn ở
+[`docs/CODING_CONVENTION.md`](docs/CODING_CONVENTION.md), nhật ký dùng AI ở
 [`docs/AI_USAGE_LOG.md`](docs/AI_USAGE_LOG.md).
 
 Giấy phép MIT.
