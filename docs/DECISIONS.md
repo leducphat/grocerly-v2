@@ -2990,13 +2990,13 @@ Về địa chỉ: Render không cho đổi tên miền `onrender.com` của m�
 | CVE-2026-115868 (XSS) | `truncatechars_html`, `Truncator.chars(html=True)` | Không dùng |
 | CVE-2026-125673 | `cache_page`, `UpdateCacheMiddleware` | Không dùng |
 | CVE-2026-119642 | Django admin, model có khóa chính là `OneToOneField` | Không có model nào như vậy |
-| CVE-2026-127929 | Django admin, nhân viên có quyền xem một model dò được giá trị của model liên quan qua URL | Có dính, nhưng phải đăng nhập Django admin với quyền xem. Trang này dành cho quản trị viên, vốn đã xem được các dữ liệu đó |
+| CVE-2026-127929 | Django admin, nhân viên có quyền xem một model dò được giá trị của model liên quan qua URL | Có dính, nhưng phải đăng nhập Django admin với quyền xem. Nhân viên (`is_staff`) mở được `/admin/` nhưng code không cấp cho họ quyền xem model nào; chỉ quản trị viên cấp tay được, và quản trị viên vốn đã xem được các dữ liệu đó |
 
 Khách vào trang không khai thác được lỗ hổng nào trong chín cái. Đổi framework sát ngày nộp có rủi ro lớn hơn.
 
 **Hệ quả.**
 - NFR-03 (c) trong SRS ghi phần thư viện không còn đạt từ 12/12/2026, không hạ ràng buộc xuống cho vừa số đo.
-- Không cấp quyền vào Django admin cho tài khoản nào ngoài quản trị viên khi còn ở 5.2.17.
+- Không cấp tay quyền xem model nào trong Django admin cho nhân viên khi còn ở 5.2.17.
 - Viết thêm code dùng một trong các chỗ ở bảng trên thì phải xem lại quyết định này.
 - Sau bảo vệ: nâng Django lên 5.2.20 trở lên và xóa cả danh sách trong `ci.yml`.
 

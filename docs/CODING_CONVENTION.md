@@ -59,8 +59,8 @@ Class `vnpay` và các biến như `inputData`, `vnp_ResponseCode` giữ kiểu 
   nhập bằng email, lấy qua `settings.AUTH_USER_MODEL` hoặc `get_user_model()`. Trong
   `core/models.py` có import thẳng `userauths.models.User`, vẫn là model đó.
 - Tiền lưu bằng `DecimalField(max_digits=20, decimal_places=2)`, đơn vị VND, và tính
-  bằng `Decimal`. `float` chỉ dùng khi đọc khoảng giá của bộ lọc và khi đưa số liệu
-  ra biểu đồ.
+  bằng `Decimal`. Với tiền, `float` chỉ dùng khi đọc khoảng giá của bộ lọc và khi đưa
+  số liệu ra biểu đồ.
 - Trang khách xem dùng mã ShortUUID trên URL (`p_id`, `c_id`, `v_id`, `oid`), không
   dùng khóa chính số. Còn một ngoại lệ từ TLCN là đường dẫn gửi đánh giá.
 - `Category`, `Vendor`, `Product`, `Coupon` chỉ xóa mềm. Cần thấy bản ghi đã xóa thì
@@ -97,6 +97,6 @@ thật (D-018).
 
 Làm trên nhánh `develop`, đưa vào `main` qua Pull Request (D-016). Commit message theo
 dạng `loại: mô tả`, loại là một trong `feat`, `fix`, `refactor`, `docs`, `test`, `ci`,
-`chore`; sửa lỗi trong sổ thì ghi mã ở cuối, ví dụ
+`chore`, `style`; sửa lỗi trong sổ thì ghi mã ở cuối, ví dụ
 `fix: remind the products still to come after the chat confirmation click (L-105)`.
 Quy ước này có từ khi bắt đầu KLTN, commit thời TLCN không theo.
