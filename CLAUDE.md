@@ -231,7 +231,7 @@ Rubric yêu cầu kiểm thử tự động kèm báo cáo độ phủ. Bộ tes
   (D-029) và jscpd đo trùng lặp theo `grocerly/.jscpd.json` (D-031); `secret-scan`
   chạy gitleaks trên toàn bộ lịch sử Git (D-030); `dependency-audit` chạy
   pip-audit trên `requirements.txt` (D-052), thư viện có lỗ hổng đã biết thì CI đỏ
-  và không deploy được. Chạy `ruff check .` và `jscpd .`
+  và không deploy được, trừ chín lỗ hổng của Django 5.2.17 đã xem xét ở D-076. Chạy `ruff check .` và `jscpd .`
   trước khi đẩy lên; còn một lỗi lint, hoặc trùng lặp quá 3%, là CI đỏ.
 
 ---

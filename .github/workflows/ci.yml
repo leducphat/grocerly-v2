@@ -151,11 +151,23 @@ jobs:
       # checked too, and looks each one up in the PyPI advisory database. The
       # step fails when any of them has a known vulnerability. With no finding
       # pip-audit writes no file, only "No known vulnerabilities found".
+      # D-076: the ignored IDs are all in Django 5.2.17, each one read against
+      # this code before being accepted. Any other ID still fails the step.
+      # Remove the whole list when Django goes to 5.2.20 or later.
       - name: Audit requirements.txt
         id: audit
         run: |
           pip-audit -r requirements.txt --progress-spinner off \
-            --format markdown --output pip-audit.md
+            --format markdown --output pip-audit.md \
+            --ignore-vuln CVE-2026-111211 \
+            --ignore-vuln CVE-2026-111362 \
+            --ignore-vuln CVE-2026-132809 \
+            --ignore-vuln CVE-2026-124827 \
+            --ignore-vuln CVE-2026-132092 \
+            --ignore-vuln CVE-2026-115868 \
+            --ignore-vuln CVE-2026-125673 \
+            --ignore-vuln CVE-2026-119642 \
+            --ignore-vuln CVE-2026-127929
 
       # When pip-audit found something, its table goes to the log and to the
       # run summary.
@@ -164,7 +176,7 @@ jobs:
         run: |
           echo "## Dependency audit" >> "$GITHUB_STEP_SUMMARY"
           if [ "${{ steps.audit.outcome }}" = "success" ]; then
-            echo "pip-audit: no known vulnerabilities in requirements.txt" >> "$GITHUB_STEP_SUMMARY"
+            echo "pip-audit: no known vulnerabilities in requirements.txt besides the nine accepted in D-076" >> "$GITHUB_STEP_SUMMARY"
           elif [ -s pip-audit.md ]; then
             tee -a "$GITHUB_STEP_SUMMARY" < pip-audit.md
           else
