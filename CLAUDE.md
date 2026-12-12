@@ -33,6 +33,7 @@ chuyên ngành (TLCN)** cùng đề tài, cùng GVHD, đã nộp và đã có đ
 |---|---|
 | Sản phẩm phải làm được gì? | [`docs/SRS.md`](docs/SRS.md) |
 | Hệ thống được xây thế nào? | [`docs/SDD.md`](docs/SDD.md) |
+| Mã nguồn viết theo quy ước nào? | [`docs/CODING_CONVENTION.md`](docs/CODING_CONVENTION.md) |
 | Sắp làm gì, đang tới đâu? | [`docs/PLAN.md`](docs/PLAN.md) |
 | Vì sao lại làm theo cách này? | [`docs/DECISIONS.md`](docs/DECISIONS.md) |
 | Lỗi nào đã biết, sửa tới đâu? | [`docs/ISSUES.md`](docs/ISSUES.md) |
@@ -159,7 +160,7 @@ grocerly-ecom/
 ├── AGENTS.md, CLAUDE.md      # hướng dẫn agent (hai bản song sinh)
 ├── .github/workflows/ci.yml  # CI trên GitHub Actions (D-019)
 ├── .github/workflows/health.yml  # gọi health của host mỗi giờ (D-053)
-├── docs/                     # SRS, SDD, PLAN, DECISIONS, COMMITMENT, ISSUES, AI_USAGE_LOG
+├── docs/                     # SRS, SDD, PLAN, DECISIONS, COMMITMENT, ISSUES, AI_USAGE_LOG, CODING_CONVENTION
 │   └── diagrams/, weekly_report/   # bản nháp sơ đồ, báo cáo tuần: gitignore (D-046, D-021)
 └── grocerly/                 # thư mục gốc Django — manage.py nằm ở ĐÂY
     ├── grocerly/             # settings, urls gốc, wsgi/asgi, middleware
