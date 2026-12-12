@@ -4,7 +4,7 @@
 > chức năng (§2) đã đối chiếu với mã nguồn; phần metric và KPI (§5) có mục chất
 > lượng mã nguồn (§5.1, soạn ngày 24/09/2026), KPI nghiệp vụ (§5.2, 12/11/2026; số đo
 > trợ lý AI cập nhật 01/12/2026) và các metric còn lại (§5.3, 16/11/2026; thêm ba
-> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 02/12/2026; dòng SUS thay
+> metric thời gian ngày 29/11/2026, D-067; số đo cập nhật 12/12/2026; dòng SUS thay
 > bằng nhận xét ghi chép ngày 06/12/2026, D-065). Bản trình
 > ký là file Word soạn từ file này, viết lại cho GVHD đọc, không dùng mã tra cứu của
 > repo.
@@ -43,7 +43,7 @@ Sản phẩm gồm:
 - **Trang quản trị cho quản trị viên** (Django admin): danh mục, người dùng, mã
   giảm giá, nhà cung cấp, toàn bộ sản phẩm và đơn hàng.
 
-Sản phẩm được triển khai trên **hạ tầng riêng của KLTN** (D-002), truy cập công
+Sản phẩm được triển khai trên **dịch vụ và cơ sở dữ liệu riêng của KLTN** (D-002, D-072), truy cập công
 khai qua Internet, kèm pipeline CI/CD.
 
 ---
@@ -127,7 +127,7 @@ về `Có` sau khi sửa L-43 (P-44). Ngày 13/11/2026 CN-08 thành `Lệch (L-7
 CN-14 trước đây có thêm "đặt địa chỉ mặc định"; chức năng đó không có giao diện
 nên đã bỏ khỏi cam kết (L-33, D-047). Các chức
 năng CN-03, 07, 23, 29, 30, 32 có trong mã nguồn nhưng đặc tả TLCN chưa có use case;
-báo cáo KLTN mục 3.2 bổ sung sáu use case đó, trong repo mang mã UC-27 → UC-32 (D-061).
+báo cáo KLTN mục 4.2 bổ sung sáu use case đó, trong repo mang mã UC-27 → UC-32 (D-061).
 
 ---
 
@@ -160,11 +160,11 @@ Ba con số của TC2.4 đều đo bằng công cụ chạy trong CI ở mỗi l
 có số đo cho từng commit chứ không chỉ một lần cuối kỳ. Ngưỡng đề xuất giữ đúng Mức
 5 của rubric, vì số đo hiện tại đã đạt.
 
-| Metric | Công cụ và cách đo | Ngưỡng | Số đo 24/09/2026 | Số đo 02/11/2026 | Số đo 16/11/2026 | Số đo 02/12/2026 |
-|---|---|---|---|---|---|---|
-| Lỗi lint | Ruff, bộ luật ghi trong `grocerly/ruff.toml` | 0 | 0 (30 trước khi sửa) | 0 | 0 | 0 |
-| Issue Blocker/Critical | Ruff, quy đổi theo danh sách dưới đây | 0 | 0 (5 trước khi sửa) | 0 | 0 | 0 |
-| Tỉ lệ dòng trùng lặp | jscpd, trên mã Python của ứng dụng | ≤ 3% | 1,09% | 0,71% | 0,63% | 0,24% |
+| Metric | Công cụ và cách đo | Ngưỡng | Số đo 24/09/2026 | Số đo 02/11/2026 | Số đo 16/11/2026 | Số đo 02/12/2026 | Số đo 12/12/2026 |
+|---|---|---|---|---|---|---|---|
+| Lỗi lint | Ruff, bộ luật ghi trong `grocerly/ruff.toml` | 0 | 0 (30 trước khi sửa) | 0 | 0 | 0 | 0 |
+| Issue Blocker/Critical | Ruff, quy đổi theo danh sách dưới đây | 0 | 0 (5 trước khi sửa) | 0 | 0 | 0 | 0 |
+| Tỉ lệ dòng trùng lặp | jscpd, trên mã Python của ứng dụng | ≤ 3% | 1,09% | 0,71% | 0,63% | 0,24% | 0,23% |
 
 **Quy đổi Blocker/Critical.** Ruff không chia mức nghiêm trọng, mọi vi phạm đều là
 một lỗi như nhau. Rubric cũng không định nghĩa hai mức này, nên đồ án quy đổi theo
@@ -195,15 +195,15 @@ Kiểm tra lại được bằng hai lệnh chạy trong `grocerly/`: `ruff chec
 ### 5.2 KPI nghiệp vụ (TC1)
 
 Ba KPI, nhắm Mức 3-4 của TC1. Cả ba đo cái khách nhận được khi mua hàng, không đo
-mã nguồn. KPI đầu đã có số đo; hai KPI sau đo trong buổi thực nghiệm người dùng
-(P-25, dự kiến trước 20/12/2026), nên hiện chỉ có ngưỡng. Ngưỡng ở đây là đề xuất, chốt khi
+mã nguồn. KPI đầu đo bằng bộ câu mẫu; hai KPI sau đo trong năm buổi thực nghiệm
+người dùng từ 07/12 tới 10/12/2026 (P-25). Cả ba đều đạt. Ngưỡng ở đây là đề xuất, chốt khi
 trình GVHD.
 
 | KPI | Cách đo | Ngưỡng | Số đo |
 |---|---|---|---|
 | Trợ lý AI đề nghị đúng sản phẩm và số lượng | 30 câu mẫu trên một danh mục 14 sản phẩm cố định, Gemini thật, `python ai_eval/run_eval.py` (D-062); tính trên mọi lượt chạy trong kỳ | ≥ 85% câu đúng, và ≤ 2/30 câu có đề nghị sai | 12/11/2026: 28/30 (93,3%) ở cả hai lượt, 1/30 đề nghị sai. 28/11/2026: 28/30 ở cả hai lượt, 2/30 đề nghị sai (L-82). 29/11/2026, sau khi sửa L-82: 29/30 (96,7%) ở cả hai lượt, 1/30 đề nghị sai. 30/11/2026, sau khi sửa L-83: 29/30, 1/30 đề nghị sai. Cùng ngày, khi sửa L-84: 29/30 (1/30 đề nghị sai) và 30/30 với lời dặn đầu tiên, 26/28 (92,9%) với lời dặn giữ lại, 0 đề nghị sai. 01/12/2026: 30/30 (100%), 0 đề nghị sai |
-| Người thử tự đặt xong đơn | Mỗi người thử làm một tác vụ mua hàng có trợ lý AI, không được ai chỉ; đơn tạo ra trong database là xong | ≥ 60% số người thử | Chưa đo |
-| Thời gian từ lúc tìm sản phẩm tới lúc đặt hàng | Bấm giờ trong cùng tác vụ trên, từ khi mở trang tới khi thấy trang đặt hàng thành công; lấy trung vị | ≤ 5 phút | Chưa đo |
+| Người thử tự đặt xong đơn | Mỗi người thử làm một tác vụ mua hàng có trợ lý AI, không được ai chỉ; đơn tạo ra trong database là xong | ≥ 60% số người thử | 10/12/2026: 5/5 người (100%), [`experiment/README.md`](experiment/README.md) |
+| Thời gian từ lúc tìm sản phẩm tới lúc đặt hàng | Thời gian của cùng tác vụ trên, từ khi mở trang tới khi thấy trang đặt hàng thành công; lấy trung vị | ≤ 5 phút | 10/12/2026: trung vị dưới 2 phút; ghi theo ước lượng lúc thử, không bấm giây |
 
 Vài điều về KPI đầu. "Đề nghị sai" là khi khách thấy nút xác nhận với sai sản phẩm
 hay sai số lượng; đó là lỗi đáng ngại, nên có ngưỡng riêng. Câu trượt vì Gemini hỏi
@@ -228,10 +228,10 @@ trong `grocerly/ai_eval/results/`.
 
 KPI thứ hai lấy ngưỡng theo Mức 3 của TC2.7 (tác vụ thành công ≥ 60%), vì buổi thực
 nghiệm có khoảng 3-5 người, mỗi người lệch một là 20-33%. Ngưỡng 5 phút của KPI thứ
-ba là ước lượng, chưa có ai bấm giờ cả tác vụ: số đo gần nhất chỉ là mỗi tin nhắn
+ba là ước lượng đặt trước khi có người thử: lúc đó số đo gần nhất chỉ là mỗi tin nhắn
 với trợ lý trên host mất 1 - 15 giây (lượt đối chiếu 12/11/2026), phần lớn thời gian
-còn lại là người lần đầu dùng trang tự tìm đường. Số đo lệch
-xa ngưỡng thì ghi vào hạn chế, không đổi ngưỡng sau khi đã đo.
+còn lại là người lần đầu dùng trang tự tìm đường. Số đo của
+thực nghiệm thấp hơn ngưỡng khá xa, nhưng không đổi ngưỡng sau khi đã đo.
 
 ### 5.3 Các metric còn lại
 
@@ -242,45 +242,45 @@ chắc chắn giữ được tới ngày bảo vệ, nên nhiều số đo hôm 
 ngưỡng không nâng theo. Ba metric ở §5.1 giữ Mức 5 vì CI chặn ngay khi vượt: còn
 một lỗi lint hay trùng lặp quá 3% là không merge được.
 
-Số đo cập nhật ngày 02/12/2026, cùng số với bản Word nộp lại; lần đo trước là ngày
-16/11/2026. Bộ test, độ phủ và trùng lặp lấy từ lần chạy CI cuối trên `develop`
-(01/12/2026, commit `5de848a`); CI, deploy và PR đếm bằng `gh` trên GitHub. Ba
-metric thời gian đo ngày 29/11/2026, riêng thời gian hoạt động đếm lại ngày 02/12.
+Số đo cập nhật ngày 12/12/2026, cùng số với bản Word; các lần đo trước là ngày 16/11
+và 02/12/2026. Bộ test, độ phủ và trùng lặp lấy từ lần chạy CI cuối trên `main`
+(10/12/2026, commit `35f8670`); CI, deploy và PR đếm bằng `gh` trên GitHub. Ba
+metric thời gian đo ngày 29/11/2026, riêng thời gian hoạt động đếm lại ngày 12/12.
 
-| Nhóm | Metric | Cách đo | Ngưỡng | Số đo 02/12/2026 |
+| Nhóm | Metric | Cách đo | Ngưỡng | Số đo 12/12/2026 |
 |---|---|---|---|---|
-| TC2.1 | Use case có acceptance criteria | `SRS.md` §6.2, §6.3 | ≥ 80% | 32/32 (100%), 94 tiêu chí; 91 ngày 16/11, thêm AC-16.3, AC-19.7, AC-28.2 |
+| TC2.1 | Use case có acceptance criteria | `SRS.md` §6.2, §6.3 | ≥ 80% | 32/32 (100%), 97 tiêu chí; 94 ngày 02/12, 91 ngày 16/11 |
 | TC2.1 | Loại sơ đồ thiết kế, khớp mã nguồn | Báo cáo KLTN chương 3; hội đồng đối chiếu 5 điểm | ≥ 3 loại, khớp ≥ 80% | 4 loại: lớp, tuần tự (cho cả 32 use case), kiến trúc tổng thể, triển khai. Use case và trạng thái đơn hàng có vẽ nhưng không tính |
 | TC2.1 | Yêu cầu phi chức năng có ràng buộc định lượng | `SRS.md` §5 | ≥ 3 | 3, cả ba đạt khi đo trên host ngày 05/11/2026 |
 | TC2.2 | Chức năng cam kết hoạt động | 32 chức năng ở §2, chạy trên host | ≥ 85% (≥ 28/32) | 32/32 chạy được; 28/32 khớp đặc tả, 4 lệch ở chi tiết (cột Hiện trạng). Ngày 17/11/2026 sửa xong bốn chỗ lệch (PR #29): 32/32 khớp. Ngày 18/11/2026 chạy thử cả 32 use case trên host thấy ba chỗ lệch mới (L-77, L-78, L-80), sửa ngày 19/11/2026: 32/32 khớp. Ngày 30/11/2026 lượt rà giao diện thấy năm chỗ lệch mới (L-85, L-86, L-89, L-90, L-92): 27/32 khớp, dưới ngưỡng, sửa ở P-56. Ngày 01/12/2026 sửa L-92 ở local (cụm 1 của P-56, chưa deploy): 28/32 khớp, vừa chạm ngưỡng. Cùng ngày sửa L-90 ở local (cụm 2): 29/32 khớp. Cùng ngày sửa L-85, L-86, L-89 ở local (cụm 3): 32/32 khớp. Tối cùng ngày cả ba cụm lên host (PR #33). 02/12/2026: 32/32 khớp trên host |
 | TC2.2 | Lỗi chặn khi demo | Ghi nhận của hội đồng | ≤ 1 | Chưa demo |
 | TC2.2 | Môi trường sản phẩm | URL công khai | Staging công khai | `grocerly-v2.onrender.com`, chạy từ 15/10/2026. Từ 05/12/2026 là `grocerly-v2-kltn.onrender.com`, địa chỉ cũ tự chuyển sang (D-072) |
 | TC2.2 | Thời gian tải trang chính | Như NFR-02 (`SRS.md` §5): năm trang chính, mỗi trang 20 request `curl` nối tiếp khi host đang thức, thời gian tới khi nhận xong mã HTML, lấy phân vị 95 | ≤ 3 giây ở cả năm trang | 29/11/2026: đạt cả năm. Chậm nhất là trang chủ, 1,02 giây; nhanh nhất là trang danh mục, 0,38 giây. 100 request, không lỗi |
-| TC2.2 | Thời gian hoạt động của môi trường demo | Tỉ lệ lần chạy theo lịch của `health.yml` thấy host trả `ok` trong 10 phút, kể cả lúc phải đánh thức | ≥ 90% | 02/12/2026: 84/87 (96,6%) từ 04/11/2026 (29/11: 80/83). Ba lần đỏ đều ngày 08/11, Render không trả lời gần một ngày (L-73) |
+| TC2.2 | Thời gian hoạt động của môi trường demo | Tỉ lệ lần chạy theo lịch của `health.yml` thấy host trả `ok` trong 10 phút, kể cả lúc phải đánh thức | ≥ 90% | 12/12/2026: 103/106 (97,2%) từ 04/11/2026 (02/12: 84/87). Ba lần đỏ đều ngày 08/11, Render không trả lời gần một ngày (L-73) |
 | TC2.2 | Thời gian trả lời của trợ lý AI | 20 tin nhắn gửi vào `/api/v1/chat/` trên host, nối tiếp, mỗi tin một cuộc chat mới; tính từ lúc gửi tới khi nhận xong câu trả lời, lấy phân vị 95 | ≤ 15 giây | 29/11/2026: đạt, 8,1 giây. Trung vị 1,7 giây, lâu nhất 10,4 giây; 20/20 trả về 200 |
 | TC2.3 | AI Usage Log | `AI_USAGE_LOG.md` | Đủ các mục, đối chiếu được với commit | Có từ phiên đầu tiên (10/09/2026), mỗi dòng ghi commit chứa nó |
-| TC2.3 | Lỗi của AI tự phát hiện và sửa | `AI_USAGE_LOG.md` §2 | ≥ 3, có phân tích nguyên nhân | 114 |
-| TC2.4 | Tuần có commit | Lịch sử Git | ≥ 75% (≥ 12/15 tuần) | 12/12 tuần đã qua (Tuần 1 → Tuần 12), cộng tuần chuẩn bị |
-| TC2.4 | Thay đổi đi qua Pull Request có review | Lịch sử PR trên GitHub, theo cách hiểu ở dưới bảng | ≥ 60% | 22/33 PR (67%); tính từ PR #8, lúc bắt đầu review, là 22/26. PR #32 merge không có review |
+| TC2.3 | Lỗi của AI tự phát hiện và sửa | `AI_USAGE_LOG.md` §2 | ≥ 3, có phân tích nguyên nhân | 122 |
+| TC2.4 | Tuần có commit | Lịch sử Git | ≥ 75% (≥ 12/15 tuần) | 13/13 tuần tới nay (Tuần 1 → Tuần 13), cộng tuần chuẩn bị |
+| TC2.4 | Thay đổi đi qua Pull Request có review | Lịch sử PR trên GitHub, theo cách hiểu ở dưới bảng | ≥ 60% | 25/43 PR (58%), **chưa đạt** (02/12: 22/33, 67%); tính từ PR #8, lúc bắt đầu review, là 25/36 (69%). Từ PR #34 tới PR #43 có bảy PR merge không có review: #34, #38 → #43 |
 | TC2.4 | Secret lộ trong repository | gitleaks trên toàn bộ lịch sử, mỗi lần CI chạy | 0 | 0 |
 | TC2.5 | Độ phủ dòng lệnh của mô-đun cốt lõi | `pytest --cov` trên bốn app `core`, `userauths`, `useradmin`, `store_api`, không tính migration và test (như NFR-04) | ≥ 70% | 94%; bốn file `views.py`: 91%, 97%, 94%, 95% |
 | TC2.5 | Số tầng kiểm thử | Mã test | ≥ 2 | 3: unit và tích hợp (pytest-django), API (gọi endpoint `/api/v1/` qua test client, Gemini giả lập), trình duyệt thật (Playwright) |
 | TC2.5 | Tỉ lệ test case tự động | Bộ test | ≥ 50% | 100%: năm kịch bản thủ công của TLCN đều đã thành test tự động |
-| TC2.5 | Test pass ở lần chạy CI cuối | Log CI | ≥ 95% | 100% ở lần chạy 01/12/2026 trên `develop` (commit `5de848a`). Bộ test thường: 607 passed, không còn `xfail`; 33 test trình duyệt chạy ở bước riêng |
-| TC2.5 | Defect Critical/Blocker còn tồn | `ISSUES.md` | ≤ 1 | 0 (định nghĩa ở dưới bảng). Ngày 18/11/2026 có một lỗi Blocker mới (L-77, trang tìm kiếm sập), sửa ngày 19/11/2026. Ngày 30/11/2026 có bốn lỗi nặng mới (L-85, L-86, L-88, L-90), sửa và lên host ngày 01/12/2026 |
+| TC2.5 | Test pass ở lần chạy CI cuối | Log CI | ≥ 95% | 100% ở lần chạy 10/12/2026 trên `main` (commit `35f8670`). Bộ test thường: 646 passed, không còn `xfail`; 65 test trình duyệt chạy ở bước riêng |
+| TC2.5 | Defect Critical/Blocker còn tồn | `ISSUES.md` | ≤ 1 | 0 (định nghĩa ở dưới bảng). Ngày 18/11/2026 có một lỗi Blocker mới (L-77, trang tìm kiếm sập), sửa ngày 19/11/2026. Ngày 30/11/2026 có bốn lỗi nặng mới (L-85, L-86, L-88, L-90), sửa và lên host ngày 01/12/2026. Ngày 05/12/2026 có hai lỗi từ dịch vụ ngoài (L-98, L-99), xử lý xong ngày 05 và 06/12 |
 | TC2.6 | Số chặng của pipeline | `.github/workflows/ci.yml` | ≥ 4 | 6: build (`check`, `makemigrations --check`), lint và phân tích tĩnh, test kèm độ phủ, quét secret, quét thư viện có lỗ hổng, deploy. Không đóng gói Docker |
-| TC2.6 | Tỉ lệ build xanh | Lịch sử run của `ci.yml` | ≥ 80% | 146/150 (97%); một lần bị hủy tính là không xanh |
-| TC2.6 | Số lần deploy tự động | GitHub Deployments, môi trường `production` | ≥ 5 | 23 |
+| TC2.6 | Tỉ lệ build xanh | Lịch sử run của `ci.yml` | ≥ 80% | 192/196 (98%); một lần bị hủy tính là không xanh |
+| TC2.6 | Số lần deploy tự động | GitHub Deployments, môi trường `production` | ≥ 5 | 33 |
 | TC2.6 | Thời gian từ merge tới khi host chạy commit mới | Log CI, health trả SHA | ≤ 30 phút | Khoảng 4 phút |
 | TC2.6 | Giám sát sau deploy | Cấu hình | Health check | Health check, log lỗi ra Render, `health.yml` gọi mỗi giờ và gửi thư khi đỏ |
-| TC2.7 | Người dùng thật thuộc nhóm đối tượng | Danh sách ẩn danh, biên bản | ≥ 3, nhắm 5 | Chưa làm, dự kiến trước 20/12/2026 |
-| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | Chưa làm, dự kiến trước 20/12/2026; mỗi người một tác vụ nên trùng KPI thứ hai ở §5.2 |
-| TC2.7 | Đánh giá của người thử | Nhận xét ghi trong biên bản, kèm một câu chấm 1 - 10 | Có ghi chép cho mọi người thử; điểm 1 - 10 không đặt ngưỡng | Chưa làm, dự kiến trước 20/12/2026. Thay dòng SUS ≥ 55 từ 06/12/2026 (D-065) |
-| TC2.7 | Vòng cải tiến có đo lại | Báo cáo thực nghiệm | Không cam kết | Lỗi người thử gặp thì ghi vào `ISSUES.md` và sửa nếu kịp |
-| TC1 | Bên liên quan được phỏng vấn | Biên bản phần phỏng vấn của buổi thực nghiệm | ≥ 1, nhắm 3 | Chưa làm, dự kiến trước 20/12/2026 |
+| TC2.7 | Người dùng thật thuộc nhóm đối tượng | Danh sách ẩn danh, biên bản | ≥ 3, nhắm 5 | 5 người, thử từ 07/12 tới 10/12/2026 |
+| TC2.7 | Tỉ lệ hoàn thành tác vụ | Biên bản thực nghiệm | ≥ 60% | 100% (5/5 người); mỗi người một tác vụ nên trùng KPI thứ hai ở §5.2 |
+| TC2.7 | Đánh giá của người thử | Nhận xét ghi trong biên bản, kèm một câu chấm 1 - 10 | Có ghi chép cho mọi người thử; điểm 1 - 10 không đặt ngưỡng | Đủ nhận xét của 5 người, điểm trung bình 7,4/10. Thay dòng SUS ≥ 55 từ 06/12/2026 (D-065) |
+| TC2.7 | Vòng cải tiến có đo lại | Báo cáo thực nghiệm | Không cam kết | Không đo lại; ba lỗi của trợ lý tìm ra trong đợt thử (L-104, L-105, L-106) đã sửa trước buổi kế tiếp |
+| TC1 | Bên liên quan được phỏng vấn | Biên bản phần phỏng vấn của buổi thực nghiệm | ≥ 1, nhắm 3 | 5 người |
 | TC1 | Giải pháp hiện có được so sánh | `SRS.md` §1.1, báo cáo mục 1.1 | ≥ 2 | 3: Bách Hóa Xanh, Co.op Online, Shopee |
 | TC1 | KPI nghiệp vụ định lượng | §5.2 | ≥ 3 | 3 |
-| Quy trình | Báo cáo tiến độ | Portal | ≥ 1 lần/tuần | Mọi tuần từ tuần chuẩn bị tới Tuần 11 |
+| Quy trình | Báo cáo tiến độ | Portal | ≥ 1 lần/tuần | Mọi tuần từ tuần chuẩn bị tới Tuần 12 |
 
 Trong bảng có hai ngưỡng cao hơn Mức 4, cả hai để khớp NFR đã ghi từ 05/11/2026:
 secret lộ giữ 0 như NFR-03, độ phủ giữ 70% như NFR-04 thay vì 50%. Ba tiêu chí
@@ -323,7 +323,9 @@ nên tới ngày đó không còn lỗi mở nào. Lượt chạy thử mọi us
 là Blocker; L-78, L-79, L-80 là chi tiết. Cả bốn sửa ngày 19/11/2026, lại không còn lỗi mở. Lượt rà giao diện
 ngày 30/11/2026 thấy bốn lỗi nặng: L-86 và L-88 làm sai tiền, L-90 lưu mật khẩu tạo
 trong Django admin ở dạng gốc, L-85 làm trang đăng ký lỗi 500 khi tên miền email có
-chữ hoa. Cả bốn sửa và lên host ngày 01/12/2026 (PR #33); từ đó không còn lỗi mở.
+chữ hoa. Cả bốn sửa và lên host ngày 01/12/2026 (PR #33). Ngày 05/12/2026 có hai lỗi từ dịch
+vụ ngoài: Google từ chối lời gọi Gemini từ host (L-98) và VNPay chặn merchant thử nghiệm
+của KLTN (L-99); xử lý xong ngày 05 và 06/12. Tới ngày 12/12/2026 không còn lỗi mở.
 
 **Ý kiến bên liên quan** (D-013). Không làm đợt khảo sát riêng. Mỗi buổi thực
 nghiệm dành vài phút đầu hỏi người thử về thói quen mua thực phẩm, rồi mới làm

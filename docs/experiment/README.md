@@ -36,7 +36,8 @@ NT1 chỉ mua trực tiếp; NT2 tới NT5 hay đặt đồ ăn qua app.
 
 ## Lỗi và hạn chế tìm ra
 
-Ba buổi đầu, mỗi buổi tìm ra một chỗ của trợ lý, sửa xong trước buổi kế tiếp:
+Hai buổi đầu tìm ra lỗi của trợ lý, cộng một lỗi sinh viên thấy khi thử lại bản sửa
+trên host; cả ba sửa xong trước buổi kế tiếp:
 
 - NT1: xin hai món trong một tin nhắn thì trợ lý bỏ mất món thứ hai (L-104). Khi thử
   lại bản sửa trên host, sinh viên thấy khung chat không nhắc món còn lại sau khi
